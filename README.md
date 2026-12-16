@@ -20,26 +20,17 @@
 > ⚠️ 这是**第三方个人分支**，不是 PCL 官方或 PCL 社区版官方发布的产物。
 > 遇到问题请提到[本仓库 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，**不要**向 PCL 或 PCL CE 上游仓库反馈。
 
-> 本仓库 `CGZN/PCLCE-Lite-Release` 是完整发布仓库：`main` 分支保存 PCLCE Lite 当前发布版本（`1.3.3`）的全部源码，并附 `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md` 与 GitHub Releases / 发布产物；开发计划不随源码发布。
-
 ## 这是什么
 
 PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.com/PCL-Community/PCL-CE) 二次开发，而 PCL CE 本身源自 [Plain Craft Launcher 2](https://github.com/Meloong-Git/PCL)。
 
 本分支的定位是「在原版基础上做减法与加固，并持续迭代」：
 
+- **允许下载**：移除中国大陆地区不允许下载游戏的限制；
 - **做减法**：移除遥测上报、地区策略、Link / EasyTier 联机模块、社区提示卡与各类推广入口；
 - **做加固**：补齐上游缺失的启动安全防护（旧版 Log4j2 缓解、Minecraft2Shell 缓解、官方 `logging` 通道、版本文件校验与备份恢复）；
 - **调策略**：把加载器兼容性从「阻断」改为「只提示」，选择权交还给用户；
 - **积极开发**：在保持上述方向的前提下，持续修复缺陷、同步上游安全与严重缺陷修复，并接纳经过评估的新功能。
-
-## 版本号
-
-采用独立语义化版本 `X.Y.Z`（自 `1.0.0` 起不再沿用上游 `65534.` 前缀；更早记录不再列出），当前版本 `1.3.3`。
-
-当前分支从上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（#3839，位于 `v2.15.1` 之后 69 个提交），此后上游提交按需移植。
-
-> `metadata.json` 中的 `"upstream": "2.12.1"` 沿用上游字段语义，指原版 PCL2 的版本，并非本分支对应的 PCL CE 版本。
 
 ## 与上游的差异
 
@@ -80,7 +71,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - 标题栏与关于页显示名称为 `PCLCE Lite`。
 - 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon-mac.png`、`icon.svg` 与关于页内嵌图标同步更新。
 - 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
-- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite)（开发仓库）。
+- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite-Release)（开发仓库）。
 - 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
 
 ## 适合谁
@@ -93,7 +84,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 - 需要使用内置联机功能的用户；
 - 使用 Windows ARM64、Linux、macOS 或其他非 Windows x64 平台的用户；
-- 使用 Windows 8.1 / 7 及更早系统，或未安装 .NET 10 且不使用便携版的用户。
+- 使用 老 Windows 10 及更早系统，或未安装 .NET 10 且不使用便携版的用户。
 
 ## 支持平台与获取
 
