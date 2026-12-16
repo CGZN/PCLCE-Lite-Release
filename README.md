@@ -1,3 +1,5 @@
+**简体中文** | [English](README-EN.md) | [繁體中文](README-ZH_TW.md)
+
 # PCLCE Lite
 
 <div align="center">
@@ -71,7 +73,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - 标题栏与关于页显示名称为 `PCLCE Lite`。
 - 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon-mac.png`、`icon.svg` 与关于页内嵌图标同步更新。
 - 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
-- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite-Release)（开发仓库）。
+- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite-Release`](https://github.com/CGZN/PCLCE-Lite-Release)。
 - 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
 
 ## 适合谁
@@ -84,7 +86,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 - 需要使用内置联机功能的用户；
 - 使用 Windows ARM64、Linux、macOS 或其他非 Windows x64 平台的用户；
-- 使用 老 Windows 10 及更早系统，或未安装 .NET 10 且不使用便携版的用户。
+- 使用较老的 Windows 10 及更早系统，或未安装 .NET 10 且不使用便携版的用户。
 
 ## 支持平台与获取
 
