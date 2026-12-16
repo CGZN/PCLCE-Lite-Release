@@ -1,8 +1,97 @@
 # 更新日志
 
-本文件只记录 PCLCE-65534 分支自己的改动。上游 [PCL Community Edition](https://github.com/PCL-Community/PCL-CE) 的历史变更不在此列出，请查阅上游仓库。
+本文件只记录 PCLCE Lite 分支自己的改动。上游 [PCL Community Edition](https://github.com/PCL-Community/PCL-CE) 的历史变更不在此列出，请查阅上游仓库。
 
 版本号规则见 [README](README.md#版本号)。
+
+## 1.3.3 — 2026-12-16
+
+### 文档
+
+- **新增发布仓库 `README.md`**：重写为面向用户的 `PCLCE Lite` 说明，覆盖版本号规则与上游基线、启动安全（旧版 Log4j 缓解、官方 `logging` 通道、Minecraft2Shell 运行期原生库替换、FreeType 安全升级）、版本文件校验与 `.pclbak/` 多份备份/恢复、加载器组合只提示策略、品牌图标、支持平台与许可证合规要求。
+- 同步本文件：补齐 `1.0.0` 至 `1.3.3` 的变更记录，并将文档中的分支名称统一为 `PCLCE Lite`。
+- `CONTRIBUTING.md` 补充说明发布仓库同样保存 `README.md`。
+
+## 1.3.2 — 2026-12-16
+
+### 修复
+
+- **调试级 Log4j 配置开关统一配置键**：`ArgumentsJvm._AddDebugLog4jConfigJvmArgs` 与 `Log4jSecurity.CanMitigate` 改为按 `instance.PathInstance` 读取 `UseDebugLof4j2Config`，与实例设置页读写的键一致。修复未启用版本隔离的实例切换「使用调试级别 log4j 配置文件」不生效，以及缓解判定读不到该开关而漏掉「启用调试配置时不注入」判断的问题。
+- 同步修正 `Log4jSecurity` 注释与 `PLAN.md` 不变量 2 的键约定说明。
+
+## 1.3.1 — 2026-12-16
+
+### 文档
+
+- 校对 `PLAN.md` 与代码注释、语言包文案：修正提交统计、语言包键数统计、Log4j 配置布局映射（1.7–1.11.2 使用 `XMLLayout`）、路径包含判断的大小写语义、FreeType 安全阈值常量职责、FreeType 一键升级条目来源与返回条件、依赖审计输出说明与上游 tag 说明。
+- 四个完整语言包中过时的备份位置文案统一改为版本目录的 `.pclbak` 文件夹。
+- 修正 `Log4jSecurity` 注释中的发布时间回退阈值（Log4j 低于 2.10），以及 `VersionJsonSync` 中 `GetOutdatedFreeTypeVersion` 与 `BuildFreeTypeUpgrade` 的判定条件说明。
+
+## 1.3.0 — 2026-12-16
+
+### 新增
+
+- **依赖漏洞巡检**：新增 `scripts/audit-packages.sh`，对解决方案（含传递依赖）执行 `dotnet list package --vulnerable --include-transitive --format json`；发现已知漏洞时输出报告并以退出码 1 结束。
+- `build-test.yml` 增加 Ubuntu `audit` 任务；`release-publish.yml` 增加 `audit` 任务，`changelog` 任务依赖审计通过后才创建草稿 Release。
+
+### 说明
+
+- 当前全量依赖审计无已知漏洞；`PLAN.md` 的 SOP 与验收门禁加入依赖审计步骤。
+
+## 1.2.0 — 2026-12-16
+
+### 测试
+
+- 新增 `MetadataConsistencyTest` 门禁：校验 `metadata.json` 可解析、`PCL.Launcher.csproj` 四处版本字段与 `version.base` 一致、四个完整语言包不缺基准语言（`zh-CN`）的键。
+- 新增 `SecurityDetectionTest`、`Log4jSecurityTest`、`LoggingConfigTest`；`FreeTypeNativeOverrideTest` 补充 3.4.3 / 3.4.1 成对映射校验及覆盖表加载后库列表替换测试；`Log4jSecurity` 抽出 internal 纯判定重载供测试使用。
+
+### 修复
+
+- 版本文件备份恢复与轮转边界：恢复最旧备份时不被本次轮转删除、同秒备份按 `Sequence` 排序、文件名固定使用公历、`ReadJson` 校验字段类型、复制或写入失败清理残留文件、恢复后按 `PathInstance` 重载实例；`Log4jSecurity.CanMitigate` 恢复短路判定。
+
+## 1.1.1 — 2026-12-16
+
+### 安全
+
+- **Minecraft2Shell 3.3.3 原生库覆盖**：覆盖表新增 `lwjgl-freetype` 3.3.3 各平台原生库 classifier 的映射（`3.4.3-mojang-2.15.0`，x86 为 `3.4.1-mojang-2.15.0.3`，`natives-macos-patch` 映射到 `natives-macos`），核心 Java 绑定保持 3.3.3，避免与 3.4.x 核心 API 不兼容。
+- 修补检测改为扫描生效库列表中所有带 `-mojang-` 的条目（`SecurityDetection.GetPatchedLibraryVersion`），3.4.x 整体替换与 3.3.3 原生库替换均可识别；启动前日志显示声明版本与修补版本。
+
+### 测试
+
+- 新增 `FreeTypeNativeOverrideTest`。
+
+### 说明
+
+- 经核查 Mojang 未为 1.20.5–1.21.11 提供 3.3.3 修补分支，仅在 3.4.x 上发布 `-mojang-` 修补版；覆盖表未命中的本地库或加载器声明实例仍由启动前提示兜底。
+
+## 1.1.0 — 2026-12-16
+
+### 新增
+
+- **版本文件差异对比增强**：覆盖 `libraries`、`assetIndex`、`downloads`、`logging` 四个同步字段的全部子字段与库条目内容（含 `sha1` / `rules` 等）。
+- **多份版本文件备份**：新增 `VersionFileBackupStore`，备份存于版本目录 `.pclbak/` 子目录，按 `yyyyMMdd-HHmmss-<sync|freetype|pre-restore>[-n].json` 命名，保留最近 5 份，并识别旧版单份 `<原版>.json.pclbak`。
+- 新增实例设置子页「版本文件备份」：列出全部备份、展示所选备份相对当前版本文件的差异摘要，确认后恢复并在恢复前自动生成 `pre-restore` 备份。
+
+### 测试
+
+- 新增 `VersionJsonSyncTest`、`VersionFileBackupStoreTest`；`PageCatalogTest` 子页数更新为 40。
+
+## 1.0.1 — 2026-12-16
+
+### 变更
+
+- 标题栏与关于页显示名改为 `PCLCE Lite`；关于页内嵌图标换为 512px 新字标图标，`brand-wordmark.svg` 同步更新。
+
+## 1.0.0 — 2026-12-16
+
+### 新增
+
+- **版本号改用独立语义化版本 `X.Y.Z`**：自 `1.0.0` 起不再沿用 `65534.` 前缀，历史 `65534.*` 记录保留在本文件下方。
+- **FreeType 安全升级**：实例概览页检测到生效的 `lwjgl-freetype` 低于 3.4 且非 `-mojang-` 时显示「FreeType 安全升级」卡片；确认后只把最底层原版 JSON 中 `org.lwjgl:lwjgl-freetype` 整组条目替换为官方清单声明的 3.4.x 条目（官方仍为 3.3.3 时提示无法升级），其余库与字段、加载器段原样保留，写入前生成本地 `.pclbak` 备份。
+
+### 测试
+
+- 新增 `FreeTypeUpgradeTest`。
 
 ## 65534.11.3.3 — 2026-12-16
 
