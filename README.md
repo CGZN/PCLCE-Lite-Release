@@ -35,7 +35,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 ## 版本号
 
-采用独立语义化版本 `X.Y.Z`（自 `1.0.0` 起不再沿用上游 `65534.` 前缀；历史 `65534.*` 版本条目保留在下方 `CHANGELOG.md` 中），当前版本 `1.3.3`。
+采用独立语义化版本 `X.Y.Z`（自 `1.0.0` 起不再沿用上游 `65534.` 前缀；更早记录不再列出），当前版本 `1.3.3`。
 
 当前分支从上游 `dev` 分支的 [`5f4dbc2e`](https://github.com/PCL-Community/PCL-CE/commit/5f4dbc2e5dc870929c26f09491a3dafe184c7680) 分出（#3839，位于 `v2.15.1` 之后 69 个提交），此后上游提交按需移植。
 
