@@ -1,6 +1,6 @@
 # 如何为项目做贡献
 
-> **本分支说明：** 本仓库 `CGZN/PCLCE-Lite-Release` 是下游发布仓库，仅保存 README、变更记录、贡献指南与发布产物，不接收 Issue 与 Pull Request。开发仓库为 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite)（`dev` 分支），问题反馈与 PR 请提交至该仓库的 `dev` 分支。旧仓库 [`CGZN/PCLCE-65534`](https://github.com/CGZN/PCLCE-65534) 已冻结保留，仅在出现严重问题时维护。
+> **本分支说明：** 本仓库 `CGZN/PCLCE-Lite-Release` 是 PCLCE Lite 的完整发布仓库，`main` 分支保存当前发布版本的完整源码，以及 `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md` 与 GitHub Releases / 发布产物；问题反馈请提交至本仓库 Issues。旧仓库 [`CGZN/PCLCE-65534`](https://github.com/CGZN/PCLCE-65534) 已冻结保留，仅在出现严重问题时维护。
 
 > **重要：** 提交 Issue 或 Pull Request 前，请先阅读 [生成式人工智能使用方针](https://docs.pclc.cc/ce/developers/ai-policy)。使用生成式 AI 工具时，必须按方针披露使用情况，并对提交内容的正确性承担全部责任。不符合方针的贡献可能会被要求修改或关闭。
 
@@ -60,7 +60,7 @@
    ```
 
 6. 创建 Pull Request
-   - 指向开发仓库 `CGZN/PCLCE-Lite` 的 `dev` 分支
+   - 指向本仓库的 `main` 分支
    - 详细填写 PR 信息
    - 关联 Issue（如有）
 

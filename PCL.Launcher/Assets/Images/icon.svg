@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="PCLCE Lite">
+  <rect width="1024" height="1024" fill="#1171D1"/>
+  <text transform="translate(202 620.5) rotate(-90)" text-anchor="start"
+        font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', Arial, sans-serif"
+        font-size="64" font-weight="700" letter-spacing="20" fill="#FFFFFF">PCLCE</text>
+  <text x="219" y="624" text-anchor="start"
+        font-family="'HarmonyOS Sans SC', 'Noto Sans SC', 'Microsoft YaHei', 'Segoe UI', Arial, sans-serif"
+        font-size="428" font-weight="400" fill="#FFFFFF">Lite</text>
+</svg>

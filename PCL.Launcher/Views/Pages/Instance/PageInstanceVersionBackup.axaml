@@ -1,0 +1,63 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="using:PCL.UI.Controls"
+                xmlns:loc="using:PCL.Core.UI"
+                x:Class="PCL.Views.Pages.Instance.PageInstanceVersionBackup">
+    <ui:MyScrollViewer x:Name="PanBack"
+                       HorizontalScrollBarVisibility="Disabled"
+                       VerticalScrollBarVisibility="Auto">
+        <StackPanel x:Name="PanMain"
+                    Margin="25,10,25,10">
+            <ui:MyCard Margin="0,15"
+                       Title="{loc:Loc Instance.Backup.List.Title}">
+                <StackPanel Margin="25,40,25,15">
+                    <TextBlock x:Name="TextVanilla"
+                               Margin="0,0,0,12"
+                               TextWrapping="Wrap" />
+                    <ui:MyComboBox x:Name="ComboBackups"
+                                   HorizontalAlignment="Stretch" />
+                    <TextBlock x:Name="TextEmpty"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Instance.Backup.List.Empty}"
+                               IsVisible="False" />
+                    <TextBlock x:Name="TextUnavailable"
+                               Margin="0,12,0,0"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Instance.Backup.List.Unavailable}"
+                               IsVisible="False" />
+                    <TextBlock Margin="0,12,0,0"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Instance.Backup.List.Tip}" />
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard x:Name="CardSummary"
+                       Margin="0,0,0,15"
+                       Title="{loc:Loc Instance.Backup.Summary.Title}"
+                       IsVisible="False">
+                <StackPanel Margin="25,40,25,15">
+                    <TextBlock x:Name="TextMeta"
+                               Margin="0,0,0,12"
+                               TextWrapping="Wrap"
+                               FontWeight="SemiBold" />
+                    <TextBlock x:Name="TextHeading"
+                               Margin="0,0,0,6"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Instance.Backup.Summary.Heading}" />
+                    <TextBlock x:Name="TextDiff"
+                               Margin="0,0,0,14"
+                               TextWrapping="Wrap" />
+                    <ui:MyButton x:Name="BtnRestore"
+                                 HorizontalAlignment="Left"
+                                 MinWidth="140"
+                                 Height="35"
+                                 Padding="13,0"
+                                 ColorType="Highlight"
+                                 Text="{loc:Loc Instance.Backup.Restore.Button}"
+                                 ToolTip.Tip="{loc:Loc Instance.Backup.Restore.ToolTip}" />
+                </StackPanel>
+            </ui:MyCard>
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

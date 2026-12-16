@@ -1,0 +1,56 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:PCL"
+                xmlns:ui="using:PCL.UI.Controls"
+                xmlns:svg="using:PCL.UI.Controls.SvgIcon"
+                xmlns:loc="using:PCL.Core.UI"
+                x:DataType="vm:PageSetupLauncherLanguageViewModel"
+                x:CompileBindings="True"
+                x:Class="PCL.Views.Pages.Setup.PageSetupLauncherLanguage">
+    <ui:MyScrollViewer x:Name="PanBack"
+                       HorizontalScrollBarVisibility="Disabled"
+                       VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25,10">
+            <ui:MyCard Margin="0,15,0,10"
+                       Title="{loc:Loc Setup.Language.CardTitle}">
+                <StackPanel Margin="25,40,25,15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"
+                                              SharedSizeGroup="Name" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="60" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="28" />
+                            <RowDefinition Height="9" />
+                            <RowDefinition Height="28" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,0,25,0"
+                                   Text="{loc:Loc Setup.Language.UiLanguage}" />
+                        <ui:MyComboBox x:Name="ComboUiLanguage"
+                                       Grid.Row="0"
+                                       Grid.Column="1"
+                                       Grid.ColumnSpan="2"
+                                       HorizontalAlignment="Stretch"
+                                       SelectedIndex="{Binding UiLanguageIndex, Mode=TwoWay}" />
+                        <TextBlock Grid.Row="2"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,0,25,0"
+                                   Text="{loc:Loc Setup.Language.FormatCulture}" />
+                        <ui:MyComboBox x:Name="ComboUiFormatCulture"
+                                       Grid.Row="2"
+                                       Grid.Column="1"
+                                       Grid.ColumnSpan="2"
+                                       HorizontalAlignment="Stretch"
+                                       SelectedIndex="{Binding FormatCultureIndex, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </ui:MyCard>
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

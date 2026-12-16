@@ -10,17 +10,17 @@
 
 [下载](https://github.com/CGZN/PCLCE-Lite-Release/releases) |
 [更新日志](CHANGELOG.md) |
-[提交问题](https://github.com/CGZN/PCLCE-Lite/issues) |
-[源码仓库](https://github.com/CGZN/PCLCE-Lite) |
+[提交问题](https://github.com/CGZN/PCLCE-Lite-Release/issues) |
+[源码](https://github.com/CGZN/PCLCE-Lite-Release) |
 [上游 PCL CE](https://github.com/PCL-Community/PCL-CE) |
 [PCL 原版](https://github.com/Meloong-Git/PCL)
 
 </div>
 
 > ⚠️ 这是**第三方个人分支**，不是 PCL 官方或 PCL 社区版官方发布的产物。
-> 遇到问题请提到[源码仓库 Issues](https://github.com/CGZN/PCLCE-Lite/issues)，**不要**向 PCL 或 PCL CE 上游仓库反馈。
+> 遇到问题请提到[本仓库 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，**不要**向 PCL 或 PCL CE 上游仓库反馈。
 
-> 本仓库 `CGZN/PCLCE-Lite-Release` 是发布仓库，只保存 `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md` 与 GitHub Releases / 发布产物；源码与开发计划在 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite)（`dev` 分支）。
+> 本仓库 `CGZN/PCLCE-Lite-Release` 是完整发布仓库：`main` 分支保存 PCLCE Lite 当前发布版本（`1.3.3`）的全部源码，并附 `README.md`、`CHANGELOG.md`、`CONTRIBUTING.md` 与 GitHub Releases / 发布产物；开发计划不随源码发布。
 
 ## 这是什么
 
@@ -80,7 +80,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - 标题栏与关于页显示名称为 `PCLCE Lite`。
 - 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon-mac.png`、`icon.svg` 与关于页内嵌图标同步更新。
 - 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
-- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite)。
+- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite`](https://github.com/CGZN/PCLCE-Lite)（开发仓库）。
 - 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
 
 ## 适合谁
@@ -104,13 +104,13 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 - 下载：[Releases](https://github.com/CGZN/PCLCE-Lite-Release/releases)。每个版本提供**框架依赖版**（需要 [.NET 10 Desktop Runtime](https://get.dot.net/10)）与**自带运行时便携版**两个包。
 - 更新日志：[CHANGELOG.md](CHANGELOG.md)。
-- 问题反馈：[源码仓库 Issues](https://github.com/CGZN/PCLCE-Lite/issues)，请不要提交到上游仓库。
+- 问题反馈：[本仓库 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，请不要提交到上游仓库。
 - 贡献与开发：[CONTRIBUTING.md](CONTRIBUTING.md)（开发文档链接指向 `docs.pclc.cc`）。
 
 ## 许可证与合规
 
-- `PCL.Launcher/`、`PCL.Launcher.Core/` 沿用 [PCL 自定义许可证](https://github.com/CGZN/PCLCE-Lite/blob/dev/PCL.Launcher.Core/LICENCE)。
-- 其余目录使用 [Apache License 2.0](https://github.com/CGZN/PCLCE-Lite/blob/dev/LICENSE)。
+- `PCL.Launcher/`、`PCL.Launcher.Core/` 沿用 [PCL 自定义许可证](https://github.com/CGZN/PCLCE-Lite-Release/blob/main/PCL.Launcher.Core/LICENCE)。
+- 其余目录使用 [Apache License 2.0](https://github.com/CGZN/PCLCE-Lite-Release/blob/main/LICENSE)。
 
 按 PCL 许可证的要求，本分支：
 
