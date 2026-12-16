@@ -1404,9 +1404,7 @@
 
     <!-- Instance.Server -->
 
-
     <!-- Instance.Server.Card -->
-
 
     <!-- Instance.Setup -->
 
@@ -1760,17 +1758,13 @@
 
     <!-- Link -->
 
-
     <!-- Link.Lobby -->
 
-
     <!-- Link.Mod -->
-
 
     <!-- Link.Nat -->
 
     <!-- Link.Nat.Type -->
-
 
     <!-- LogPage -->
 
@@ -2418,6 +2412,9 @@
     <sys:String x:Key="Setup.About.Community.Name">PCL Community</sys:String>
     <sys:String x:Key="Setup.About.Contributors.Title">Contributors</sys:String>
     <sys:String x:Key="Setup.About.Contributors.ViewMore">View more</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Cgzn.Info">The developer of PCLCE Lite!</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Cgzn.Name">CGZN</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Title">Developer</sys:String>
     <sys:String x:Key="Setup.About.Error.LoadContributorsFailed">Failed to load contributor information</sys:String>
     <sys:String x:Key="Setup.About.GitHubHome">GitHub page</sys:String>
     <sys:String x:Key="Setup.About.Licenses.Title">Licences and copyrights</sys:String>
@@ -2425,6 +2422,11 @@
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">Source website</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">The original author of Plain Craft Launcher!</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Name">LTCat (龙腾猫跃)</sys:String>
+    <sys:String x:Key="Setup.About.Projects.OpenWebsite">Open website</sys:String>
+    <sys:String x:Key="Setup.About.Projects.Pcl2.Info">The original launcher by LTCat (龙腾猫跃) and the origin of Plain Craft Launcher Community Edition and PCLCE Lite.</sys:String>
+    <sys:String x:Key="Setup.About.Projects.PclCe.Info">The community edition maintained by PCL Community based on Plain Craft Launcher 2, and the direct upstream of PCLCE Lite.</sys:String>
+    <sys:String x:Key="Setup.About.Projects.Pclce65534.Info">CGZN's early personal branch of Plain Craft Launcher Community Edition and the predecessor of PCLCE Lite, now frozen.</sys:String>
+    <sys:String x:Key="Setup.About.Projects.PclceLite.Info">CGZN's personal branch based on Plain Craft Launcher Community Edition that succeeds PCLCE-65534 - this application.</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">Source code</sys:String>
     <sys:String x:Key="Setup.About.SponsorOriginalAuthor">Sponsor original author</sys:String>
     <sys:String x:Key="Setup.About.Title">About</sys:String>
@@ -2433,36 +2435,7 @@
     <sys:String x:Key="Setup.About.UpstreamLegal.PrivacyText">The User Agent of this software includes the launcher version number to count the number of users on each version.&#xD;Other than this, this software will not upload any other information to the developers.</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.TermsAndDisclaimer">ToS &amp; Disclaimer</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.Title">Upstream legal information</sys:String>
-    <sys:String x:Key="Setup.About.Version.Info">Current version: %VERSION% (%BRANCH%, %VERSIONCODE%, %COMMIT_HASH%)</sys:String>
-
-    <!-- Setup.About.EasterEgg -->
-
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">Are you really that bored?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.No">Not really</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">Then why are you still clicking... I don't get it.</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Title">Coo coo coo?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">Yes</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">Still clicking? Click again and I'll disable clicking...</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">Uh, keep going, uh...</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">The hidden theme 'Chaos Yellow' has been unlocked... wait, this is PCL CE, probably not...</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">Is this fun to click...</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">There's nothing behind this!</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">Still clicking?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">How are you still so bored?</sys:String>
-
-    <!-- Setup.About.EasterEgg.Tired -->
-
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">I'm exhausted</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.FinallyGiveUp">Alright... but there really is nothing behind this, no need to keep clicking, seriously.</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">Aren't you tired?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">Aren't you really, really tired?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">Aren't you really, really, really tired?</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">Not really tired</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">Really really really not tired</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.StopClicking">Then stop clicking... There's really, really, really nothing behind this!</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title1">Friendly reminder</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title2">Super friendly reminder</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title3">SUPER SUPER FRIENDLY REMINDER</sys:String>
+    <sys:String x:Key="Setup.About.Version.Info">Current version: %VERSION% (%BRANCH%, %COMMIT_HASH%)</sys:String>
 
     <!-- Setup.About.Legal -->
 
@@ -2494,15 +2467,11 @@
 
     <!-- Setup.Feedback -->
 
-
     <!-- Setup.Feedback.Status -->
-
 
     <!-- Setup.GameLink -->
 
-
     <!-- Setup.GameLink.NetworkTest -->
-
 
     <!-- Setup.GameManage -->
 
@@ -3039,15 +3008,11 @@
 
     <!-- Setup.Update -->
 
-
     <!-- Setup.Update.Auto -->
-
 
     <!-- Setup.Update.Channel -->
 
-
     <!-- Setup.Update.Channel.Dev -->
-
 
     <!-- Speed -->
 
@@ -3088,7 +3053,6 @@
     <sys:String x:Key="Tools.Error.OperationFailed">A utilities operation failed. See the details below.</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">Utilities</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">Toolbox</sys:String>
-
 
     <!-- Tools.Test -->
 
@@ -3202,7 +3166,6 @@
     <sys:String x:Key="Announcement.Service">PCL CE service</sys:String>
 
     <!-- Update.Task -->
-
 
     <!-- Watcher -->
 

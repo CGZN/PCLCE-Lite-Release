@@ -35,11 +35,9 @@ public class MetadataConsistencyTest
             Regex.IsMatch(baseVersion!, @"^\d+\.\d+\.\d+$"),
             $"metadata.json 的 version.base 不符合 X.Y.Z 格式：{baseVersion}");
 
-        var codeNode = version["code"];
-        Assert.IsNotNull(codeNode, "metadata.json 缺少 version.code");
-        Assert.IsTrue(
-            int.TryParse(codeNode!.ToString(), out var code) && code > 0,
-            $"metadata.json 的 version.code 必须是正整数：{codeNode}");
+        Assert.IsNull(
+            version["code"],
+            "metadata.json 不应包含 version.code：版本号不使用递增代号");
 
         Assert.IsFalse(
             string.IsNullOrWhiteSpace(version["upstream"]?.ToString()),

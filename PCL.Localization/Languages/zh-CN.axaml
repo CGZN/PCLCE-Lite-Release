@@ -1296,7 +1296,6 @@
     <sys:String x:Key="Instance.Resource.Mod.Disabled.SelectInstance">实例选择</sys:String>
     <sys:String x:Key="Instance.Resource.Mod.Disabled.Title">该实例不可使用模组</sys:String>
 
-
     <!-- Instance.Resource.Update -->
 
     <sys:String x:Key="Instance.Resource.Update">更新</sys:String>
@@ -1447,9 +1446,7 @@
 
     <!-- Instance.Server -->
 
-
     <!-- Instance.Server.Card -->
-
 
     <!-- Instance.Setup -->
 
@@ -1811,17 +1808,13 @@
 
     <!-- Link -->
 
-
     <!-- Link.Lobby -->
 
-
     <!-- Link.Mod -->
-
 
     <!-- Link.Nat -->
 
     <!-- Link.Nat.Type -->
-
 
     <!-- LogPage -->
 
@@ -2475,6 +2468,9 @@
     <sys:String x:Key="Setup.About.Community.Name">PCL Community</sys:String>
     <sys:String x:Key="Setup.About.Contributors.Title">贡献者们</sys:String>
     <sys:String x:Key="Setup.About.Contributors.ViewMore">查看更多</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Cgzn.Info">PCLCE Lite 的开发者！</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Cgzn.Name">CGZN</sys:String>
+    <sys:String x:Key="Setup.About.Developer.Title">开发者</sys:String>
     <sys:String x:Key="Setup.About.Error.LoadContributorsFailed">加载贡献者信息失败</sys:String>
     <sys:String x:Key="Setup.About.GitHubHome">GitHub 主页</sys:String>
     <sys:String x:Key="Setup.About.Licenses.Title">许可与版权声明</sys:String>
@@ -2482,6 +2478,11 @@
     <sys:String x:Key="Setup.About.Licenses.ViewWebsite">查看来源网站</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Info">Plain Craft Launcher 的原作者！</sys:String>
     <sys:String x:Key="Setup.About.OriginalAuthor.Name">龙腾猫跃</sys:String>
+    <sys:String x:Key="Setup.About.Projects.OpenWebsite">打开官网</sys:String>
+    <sys:String x:Key="Setup.About.Projects.Pcl2.Info">由龙腾猫跃开发的原版启动器，也是 Plain Craft Launcher Community Edition 与 PCLCE Lite 的源头。</sys:String>
+    <sys:String x:Key="Setup.About.Projects.PclCe.Info">PCL Community 基于 Plain Craft Launcher 2 开发的社区版，是 PCLCE Lite 的直接上游。</sys:String>
+    <sys:String x:Key="Setup.About.Projects.Pclce65534.Info">CGZN 早期的 Plain Craft Launcher Community Edition 个人分支，PCLCE Lite 的前身，现已冻结。</sys:String>
+    <sys:String x:Key="Setup.About.Projects.PclceLite.Info">CGZN 基于 Plain Craft Launcher Community Edition 二次开发并接替 PCLCE-65534 的个人分支，即本软件。</sys:String>
     <sys:String x:Key="Setup.About.SourceCode">查看源代码</sys:String>
     <sys:String x:Key="Setup.About.SponsorOriginalAuthor">赞助原作者</sys:String>
     <sys:String x:Key="Setup.About.Title">关于</sys:String>
@@ -2490,36 +2491,7 @@
     <sys:String x:Key="Setup.About.UpstreamLegal.PrivacyText">本软件的 User Agent 中包含启动器的版本号，以统计各版本的用户数量。&#xD;除此之外，本软件不会向开发者上传任何其他信息。</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.TermsAndDisclaimer">用户协议与免责声明</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.Title">上游版权与法律信息</sys:String>
-    <sys:String x:Key="Setup.About.Version.Info">当前版本: %VERSION% (%BRANCH%, %VERSIONCODE%, %COMMIT_HASH%)</sys:String>
-
-    <!-- Setup.About.EasterEgg -->
-
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Message">你现在是不是超无聊的？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.No">并不是</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Response">那你还点啥……真是搞不懂。</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Title">咕咕咕？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Bored.Yes">是的</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.ClickDisabled">还点，还点就不让你点了……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Encouragement">嗯，加油吧，嗯……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.HiddenTheme">隐藏主题 混乱黄 已……嗯不对，这是 PCL CE，应该没有这玩意……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NiceClick">点这个很好玩么……</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.NothingBehind">后面什么都没有了哦！</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillClicking">还点？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.StillStaring">你咋还这么无聊啊？</sys:String>
-
-    <!-- Setup.About.EasterEgg.Tired -->
-
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Exhausted">累死了</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.FinallyGiveUp">好吧……不过后面是真的啥也没了，不用点了真的。</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message1">你真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message2">你真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Message3">你真的真的真的不累么？</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.NotTired">真的不累</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.ReallyNotTired">真的真的真的不累</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.StopClicking">那你就别点了喂……后面真的真的真的什么都没有了！</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title1">温馨提示</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title2">超温馨的温馨提示</sys:String>
-    <sys:String x:Key="Setup.About.EasterEgg.Tired.Title3">超超超温馨的温馨提示</sys:String>
+    <sys:String x:Key="Setup.About.Version.Info">当前版本: %VERSION% (%BRANCH%, %COMMIT_HASH%)</sys:String>
 
     <!-- Setup.About.Legal -->
 
@@ -2551,15 +2523,11 @@
 
     <!-- Setup.Feedback -->
 
-
     <!-- Setup.Feedback.Status -->
-
 
     <!-- Setup.GameLink -->
 
-
     <!-- Setup.GameLink.NetworkTest -->
-
 
     <!-- Setup.GameManage -->
 
@@ -3105,15 +3073,11 @@
 
     <!-- Setup.Update -->
 
-
     <!-- Setup.Update.Auto -->
-
 
     <!-- Setup.Update.Channel -->
 
-
     <!-- Setup.Update.Channel.Dev -->
-
 
     <!-- Speed -->
 
@@ -3154,7 +3118,6 @@
     <sys:String x:Key="Tools.Error.OperationFailed">工具页操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Tools.Left.Utilities">奇妙小工具</sys:String>
     <sys:String x:Key="Tools.Left.Utilities.Title">百宝箱</sys:String>
-
 
     <!-- Tools.Test -->
 
@@ -3269,7 +3232,6 @@
     <sys:String x:Key="Announcement.Service">PCL CE 服务</sys:String>
 
     <!-- Update.Task -->
-
 
     <!-- Watcher -->
 

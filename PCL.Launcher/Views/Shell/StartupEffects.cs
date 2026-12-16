@@ -161,20 +161,6 @@ public sealed class StartupEffects(
         {
             LogWrapper.Error(ex, "UI", "初始化加载池失败");
         }
-
-        try
-        {
-            var lastVersion = States.System.LastVersion;
-            if (lastVersion != Basics.VersionCode)
-            {
-                LogWrapper.Info("UI", $"版本号从 {lastVersion} 变更为 {Basics.VersionCode}");
-                States.System.LastVersion = Basics.VersionCode;
-            }
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Error(ex, "UI", "记录版本号失败");
-        }
     }
 
     private static async void ShowStartupDialogs()

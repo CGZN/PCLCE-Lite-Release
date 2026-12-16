@@ -21,13 +21,16 @@ public partial class PageSetupAbout : MyPageRight
         PanScroll = PanBack;
         DataContext = ViewModel;
 
-        // 本分支的显示名固定为品牌名，不再跟随 metadata.json 的上游名称
-        ItemAboutPcl.Title = "PCLCE Lite";
-
         BtnSponsorOriginalAuthor.Click += (_, _) => Basics.OpenPath("https://ifdian.net/a/LTCat");
         BtnGitHubHome.Click += (_, _) => Basics.OpenPath("https://github.com/PCL-Community");
-        BtnSourceCode.Click +=
-            (_, _) => Basics.OpenPath("https://github.com/CGZN/PCLCE-Lite");
+        BtnCgznGitHub.Click += (_, _) => Basics.OpenPath("https://github.com/CGZN");
+        BtnProjectPcl2.Click += (_, _) => Basics.OpenPath("https://afdian.com/a/LTCat");
+        BtnProjectPclCe.Click += (_, _) =>
+            Basics.OpenPath("https://github.com/PCL-community/PCL-CE");
+        BtnProjectPclce65534.Click += (_, _) =>
+            Basics.OpenPath("https://github.com/CGZN/PCLCE-65534");
+        BtnProjectPclceLite.Click += (_, _) =>
+            Basics.OpenPath("https://github.com/CGZN/PCLCE-Lite-Release");
         BtnContributors.Click += (_, _) =>
             Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE/graphs/contributors");
         BtnCommunitySource.Click +=
@@ -84,12 +87,6 @@ public partial class PageSetupAbout : MyPageRight
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
         PageSetupAboutViewModel.RotateCommunityLogo(sender);
-    }
-
-    private async void ImgPCLLogo_PointerPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        await ViewModel.HandleLogoClickAsync(sender);
     }
 
     #endregion

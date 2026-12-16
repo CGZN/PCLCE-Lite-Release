@@ -78,9 +78,6 @@ public static class Basics
     /// <summary>版本名称。</summary>
     public static string VersionName => Metadata.Version.BaseName;
 
-    /// <summary>版本内部代号。</summary>
-    public static int VersionCode => Metadata.Version.Code;
-
     /// <summary>版本分支名。</summary>
     public static string VersionBranch => Metadata.Version.BranchName;
 

@@ -78,6 +78,9 @@ jobs:
         run: |
           if [ "${{ runner.os }}" = "macOS" ]; then
             scripts/package-macos.sh "$RID" "$CONFIGURATION" "$VERSION" dist
+          elif [ "$RID" = "win-x64" ]; then
+            scripts/publish.sh "$RID" "$CONFIGURATION" dist framework
+            scripts/publish.sh "$RID" "$CONFIGURATION" dist portable
           else
             scripts/publish.sh "$RID" "$CONFIGURATION" dist
           fi
@@ -108,6 +111,11 @@ jobs:
           $source = Join-Path (Join-Path "dist" $env:RID) "*"
           $destination = Join-Path "dist" "$env:ASSET_NAME.zip"
           Compress-Archive -Path $source -DestinationPath $destination -Force
+          if ($env:RID -eq "win-x64") {
+            $portableSource = Join-Path (Join-Path "dist" ($env:RID + "-portable")) "*"
+            $portableDestination = Join-Path "dist" ($env:ASSET_NAME + "-portable.zip")
+            Compress-Archive -Path $portableSource -DestinationPath $portableDestination -Force
+          }
 
       - name: Package Linux
         if: runner.os == 'Linux'

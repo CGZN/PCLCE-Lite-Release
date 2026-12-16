@@ -5,7 +5,7 @@
 # 可选环境变量：
 #   CODESIGN_IDENTITY             Developer ID Application 证书名称
 #   APPLE_ID / APPLE_TEAM_ID / APPLE_APP_SPECIFIC_PASSWORD
-#   PCL_BUILD_VERSION             CFBundleVersion（默认读取 metadata.json 的 version.code）
+#   PCL_BUILD_VERSION             CFBundleVersion（默认由 <version> 去掉非数字字符得到）
 #   PCL_SKIP_CODESIGN=1           跳过签名
 #   PCL_SKIP_NOTARIZATION=1       跳过公证
 set -euo pipefail
@@ -63,15 +63,6 @@ LAUNCHER
 chmod 0755 "$APP/Contents/MacOS/launcher"
 
 BUILD_VERSION="${PCL_BUILD_VERSION:-}"
-if [ -z "$BUILD_VERSION" ]; then
-  BUILD_VERSION="$(python3 - "$ROOT/PCL.Launcher/Resources/metadata.json" <<'PY' 2>/dev/null || true
-import json
-import sys
-with open(sys.argv[1], encoding="utf-8") as f:
-    print(json.load(f)["version"]["code"])
-PY
-)"
-fi
 if [ -z "$BUILD_VERSION" ]; then
   BUILD_VERSION="$(printf '%s' "$VERSION" | tr -cd '0-9')"
 fi

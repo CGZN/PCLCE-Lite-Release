@@ -13,6 +13,124 @@
         <StackPanel Margin="25,10">
             <ui:MyCard Margin="0,15"
                        Title="{loc:Loc Setup.About.Title}">
+                <StackPanel Margin="21,40,21,16">
+                    <Grid Margin="0,0,0,10"
+                          ColumnDefinitions="40,*,150">
+                        <ui:MyImage Grid.Column="0"
+                                    Width="34"
+                                    Height="34"
+                                    Margin="3"
+                                    CornerRadius="17"
+                                    VerticalAlignment="Center"
+                                    Source="avares://PCL.Launcher/Assets/Images/Heads/Logo.png" />
+                        <StackPanel Grid.Column="1"
+                                    Margin="0,0,15,0"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock FontSize="14"
+                                       Text="Plain Craft Launcher 2" />
+                            <TextBlock FontSize="12"
+                                       LineHeight="16"
+                                       Opacity="0.6"
+                                       TextWrapping="Wrap"
+                                       Text="{loc:Loc Setup.About.Projects.Pcl2.Info}" />
+                        </StackPanel>
+                        <ui:MyButton x:Name="BtnProjectPcl2"
+                                     Grid.Column="2"
+                                     Height="35"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Setup.About.Projects.OpenWebsite}" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10"
+                          ColumnDefinitions="40,*,150">
+                        <ui:MyImage Grid.Column="0"
+                                    Width="34"
+                                    Height="34"
+                                    Margin="3"
+                                    CornerRadius="17"
+                                    VerticalAlignment="Center"
+                                    Source="avares://PCL.Launcher/Assets/Images/Heads/PCL-Community.png" />
+                        <StackPanel Grid.Column="1"
+                                    Margin="0,0,15,0"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock FontSize="14"
+                                       Text="Plain Craft Launcher Community Edition" />
+                            <TextBlock FontSize="12"
+                                       LineHeight="16"
+                                       Opacity="0.6"
+                                       TextWrapping="Wrap"
+                                       Text="{loc:Loc Setup.About.Projects.PclCe.Info}" />
+                        </StackPanel>
+                        <ui:MyButton x:Name="BtnProjectPclCe"
+                                     Grid.Column="2"
+                                     Height="35"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Setup.About.Projects.OpenWebsite}" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10"
+                          ColumnDefinitions="40,*,150">
+                        <ui:MyImage Grid.Column="0"
+                                    Width="34"
+                                    Height="34"
+                                    Margin="3"
+                                    VerticalAlignment="Center"
+                                    Source="avares://PCL.Launcher/Assets/Images/Heads/PCLCE-65534.png" />
+                        <StackPanel Grid.Column="1"
+                                    Margin="0,0,15,0"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock FontSize="14"
+                                       Text="PCLCE-65534" />
+                            <TextBlock FontSize="12"
+                                       LineHeight="16"
+                                       Opacity="0.6"
+                                       TextWrapping="Wrap"
+                                       Text="{loc:Loc Setup.About.Projects.Pclce65534.Info}" />
+                        </StackPanel>
+                        <ui:MyButton x:Name="BtnProjectPclce65534"
+                                     Grid.Column="2"
+                                     Height="35"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Setup.About.Projects.OpenWebsite}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="40,*,150">
+                        <ui:MyImage Grid.Column="0"
+                                    Width="34"
+                                    Height="34"
+                                    Margin="3"
+                                    CornerRadius="17"
+                                    VerticalAlignment="Center"
+                                    Source="avares://PCL.Launcher/Assets/Images/Heads/Logo-CE.png" />
+                        <StackPanel Grid.Column="1"
+                                    Margin="0,0,15,0"
+                                    VerticalAlignment="Center"
+                                    Spacing="2">
+                            <TextBlock FontSize="14"
+                                       Text="PCLCE Lite" />
+                            <TextBlock FontSize="12"
+                                       LineHeight="16"
+                                       Opacity="0.6"
+                                       TextWrapping="Wrap"
+                                       Text="{loc:Loc Setup.About.Projects.PclceLite.Info}" />
+                            <TextBlock FontSize="12"
+                                       Opacity="0.6"
+                                       Text="{Binding AboutInfo}" />
+                        </StackPanel>
+                        <ui:MyButton x:Name="BtnProjectPclceLite"
+                                     Grid.Column="2"
+                                     Height="35"
+                                     VerticalAlignment="Center"
+                                     Text="{loc:Loc Setup.About.Projects.OpenWebsite}" />
+                    </Grid>
+                </StackPanel>
+            </ui:MyCard>
+
+            <ui:MyCard Margin="0,0,0,15"
+                       Title="{loc:Loc Setup.About.Developer.Title}">
                 <Grid Margin="21,40,21,16"
                       ColumnDefinitions="40,*,150"
                       RowDefinitions="45,45,45">
@@ -31,16 +149,14 @@
                                 VerticalAlignment="Center"
                                 Source="avares://PCL.Launcher/Assets/Images/Heads/PCL-Community.png"
                                 PointerPressed="ImgPCLCommunity_PointerPressed" />
-                    <ui:MyImage x:Name="ImgPCLLogo"
+                    <ui:MyImage x:Name="ImgCgzn"
                                 Grid.Row="2"
                                 Width="34"
                                 Height="34"
                                 Margin="3"
                                 CornerRadius="17"
                                 VerticalAlignment="Center"
-                                IsHitTestVisible="{Binding IsLogoClickEnabled}"
-                                Source="avares://PCL.Launcher/Assets/Images/Heads/Logo-CE.png"
-                                PointerPressed="ImgPCLLogo_PointerPressed" />
+                                Source="avares://PCL.Launcher/Assets/Images/Heads/CGZN.png" />
 
                     <ui:MyListItem Grid.Row="0"
                                    Grid.Column="1"
@@ -54,12 +170,13 @@
                                    IsHitTestVisible="False"
                                    Info="{loc:Loc Setup.About.Community.Info}"
                                    Title="{loc:Loc Setup.About.Community.Name}" />
-                    <ui:MyListItem x:Name="ItemAboutPcl"
+                    <ui:MyListItem x:Name="ItemAboutCgzn"
                                    Grid.Row="2"
                                    Grid.Column="1"
                                    Margin="-5,0,15,0"
                                    IsHitTestVisible="False"
-                                   Info="{Binding AboutInfo}" />
+                                   Info="{loc:Loc Setup.About.Developer.Cgzn.Info}"
+                                   Title="{loc:Loc Setup.About.Developer.Cgzn.Name}" />
 
                     <ui:MyButton x:Name="BtnSponsorOriginalAuthor"
                                  Grid.Row="0"
@@ -71,11 +188,11 @@
                                  Grid.Column="2"
                                  Height="35"
                                  Text="{loc:Loc Setup.About.GitHubHome}" />
-                    <ui:MyButton x:Name="BtnSourceCode"
+                    <ui:MyButton x:Name="BtnCgznGitHub"
                                  Grid.Row="2"
                                  Grid.Column="2"
                                  Height="35"
-                                 Text="{loc:Loc Setup.About.SourceCode}" />
+                                 Text="{loc:Loc Setup.About.GitHubHome}" />
                 </Grid>
             </ui:MyCard>
 

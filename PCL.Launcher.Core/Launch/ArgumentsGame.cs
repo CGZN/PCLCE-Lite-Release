@@ -199,7 +199,7 @@ public static partial class GameLaunch
                 "${launcher_name}", "PCLCE"
             },
             {
-                "${launcher_version}", LauncherCommon.VersionCode.ToString()
+                "${launcher_version}", LauncherCommon.VersionBaseName
             },
             {
                 "${version_name}", instance.Name

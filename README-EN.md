@@ -6,7 +6,7 @@
 
 **A personal fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-1.3.3-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.3.8-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -73,7 +73,7 @@ The Manage card on the instance overview page provides **Verify version files**,
 - The display name in the title bar and About page is `PCLCE Lite`.
 - The icon is a flat brand-blue `#1171D1` square with a white `PCLCE Lite` wordmark (vertical `PCLCE` on the left, large `Lite` on the right); `icon.png`, `icon.ico`, `icon.icns`, `icon-mac.png`, `icon.svg`, and the embedded About page icon are updated together.
 - Fixed preset instance icons not showing; relative paths in existing configs are normalized to packaged resource URIs.
-- The About page "View source code" links to [`CGZN/PCLCE-Lite-Release`](https://github.com/CGZN/PCLCE-Lite-Release).
+- The About page's "About" card lists Plain Craft Launcher 2, Plain Craft Launcher Community Edition, PCLCE-65534, and PCLCE Lite with their relationships and official links, with the current version shown on the PCLCE Lite row; the "Developer" card lists LTCat (龙腾猫跃), PCL Community, and CGZN.
 - The Minecraft purchase prompt required by the PCL license is kept: `Beta` / `Release` builds prompt to support the game when no Microsoft profile is detected, and "maybe later" does not block launch; local `Debug` builds do not show it.
 
 ## Who is this for

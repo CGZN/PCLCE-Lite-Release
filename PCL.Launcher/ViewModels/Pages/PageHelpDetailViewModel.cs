@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -118,9 +117,6 @@ public partial class PageHelpDetailViewModel : ViewModelBase
     {
         text = text
             .Replace("{pcl_version}", LauncherCommon.VersionBaseName)
-            .Replace(
-                "{pcl_version_code}",
-                LauncherCommon.VersionCode.ToString(CultureInfo.InvariantCulture))
             .Replace("{pcl_version_branch}", LauncherCommon.VersionBranchName)
             .Replace("{pcl_branch}", LauncherCommon.VersionBranchName)
             .Replace("{identify}", Identify.LauncherId)

@@ -580,7 +580,7 @@ public static partial class GameLaunch
         var instance = InstanceList.McMcInstanceSelected!;
         McLaunchLog("");
         McLaunchLog("~ 基础参数 ~");
-        McLaunchLog($"PCL CE 版本：{LauncherCommon.VersionBaseName} ({LauncherCommon.VersionCode})");
+        McLaunchLog($"PCL CE 版本：{LauncherCommon.VersionBaseName}");
         McLaunchLog(
             $"游戏版本：{instance.Info.VanillaName}（{instance.Info.vanilla}，"
             + $"Drop {instance.Info.Drop}{(instance.Info.Reliable ? "" : "，无法完全确定")}）");
@@ -697,9 +697,6 @@ public static partial class GameLaunch
         text = text.Replace(
             "{pcl_version}",
             _ReplaceToken(LauncherCommon.VersionBaseName, escapeHandler));
-        text = text.Replace(
-            "{pcl_version_code}",
-            _ReplaceToken(LauncherCommon.VersionCode.ToString(), escapeHandler));
         text = text.Replace(
             "{pcl_version_branch}",
             _ReplaceToken(LauncherCommon.VersionBranchName, escapeHandler));

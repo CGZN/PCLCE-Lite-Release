@@ -6,7 +6,7 @@
 
 **PCL Community Edition 的个人分支**
 
-![Version](https://img.shields.io/badge/version-1.3.3-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.3.8-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -73,7 +73,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - 标题栏与关于页显示名称为 `PCLCE Lite`。
 - 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon-mac.png`、`icon.svg` 与关于页内嵌图标同步更新。
 - 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
-- 关于页「查看源代码」指向 [`CGZN/PCLCE-Lite-Release`](https://github.com/CGZN/PCLCE-Lite-Release)。
+- 关于页的「关于」卡片列出 Plain Craft Launcher 2、Plain Craft Launcher Community Edition、PCLCE-65534 与 PCLCE Lite 的相互关系与官网入口，PCLCE Lite 一行显示当前版本；「开发者」卡片列出龙腾猫跃、PCL Community 与 CGZN。
 - 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
 
 ## 适合谁
