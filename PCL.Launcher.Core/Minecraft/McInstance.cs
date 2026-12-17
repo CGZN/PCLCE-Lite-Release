@@ -27,6 +27,9 @@ public class McInstance
     /// <summary>是否已初始化从 JAR 中读取 version.json。</summary>
     private bool _jsonVersionInited;
 
+    /// <summary>是否正在执行 <see cref="Load" />，用于避免加载过程中再次触发加载。</summary>
+    private bool _isLoading;
+
     /// <summary>运行时描述文本的生成逻辑。每次访问时按当前语言求值。</summary>
     private Func<string>? _runtimeDescFactory;
 
@@ -81,7 +84,7 @@ public class McInstance
         {
             if (Config.Instance.IndieV2Config.IsDefault(PathInstance))
             {
-                if (!IsLoaded)
+                if (!IsLoaded && !_isLoading)
                     Load();
 
                 // 决定该实例是否应该被隔离
@@ -164,7 +167,7 @@ public class McInstance
     {
         get
         {
-            if (!IsLoaded)
+            if (!IsLoaded && !_isLoading)
                 Load();
             return Info.HasFabric
                 || Info.HasLegacyFabric
@@ -754,6 +757,7 @@ public class McInstance
     /// <summary>加载 Minecraft 实例的详细信息。不使用其缓存，且会更新缓存。</summary>
     public McInstance Load()
     {
+        _isLoading = true;
         try
         {
             // 检查实例，若出错则跳过数据确定阶段
@@ -863,6 +867,25 @@ public class McInstance
                         Info.HasNeoForge = true;
                         Info.NeoForge = FindArgumentValue(JsonObject, "--fml.neoForgeVersion")
                             ?? FindArgumentValue(JsonObject, "--fml.forgeVersion");
+                    }
+
+                    // 以模组形式安装的 OptiFine（例如 Forge 下放在 mods 文件夹里的 OptiFine jar）不会出现在版本 JSON 中，
+                    // 此时补充从实例实际使用的 mods 文件夹识别，避免只显示 Forge 等前置加载器
+                    if (!Info.HasOptiFine
+                        && state is McInstanceState.Forge
+                            or McInstanceState.NeoForge
+                            or McInstanceState.Cleanroom
+                            or McInstanceState.Fabric
+                            or McInstanceState.LegacyFabric
+                            or McInstanceState.Quilt
+                            or McInstanceState.LabyMod)
+                    {
+                        var optiFineMod = FindOptiFineModVersion(Path.Combine(PathIndie, "mods"));
+                        if (optiFineMod is not null)
+                        {
+                            Info.HasOptiFine = true;
+                            Info.OptiFine = optiFineMod;
+                        }
                     }
 
                     break;
@@ -1025,10 +1048,66 @@ public class McInstance
         }
         finally
         {
+            _isLoading = false;
             IsLoaded = true;
         }
 
         return this;
+    }
+
+    /// <summary>
+    ///     从模组文件名中解析 OptiFine 版本号，例如 <c>OptiFine_1.12.2_HD_U_G5.jar</c> 返回 <c>G5</c>。
+    ///     无法识别时返回 <see langword="null" />。
+    /// </summary>
+    public static string? ParseOptiFineModVersion(string fileName)
+    {
+        var name = Path.GetFileNameWithoutExtension(fileName);
+        const string prefix = "OptiFine_";
+        if (!name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            return null;
+        var rest = name[prefix.Length..];
+        // 跳过 Minecraft 版本段（如 1.12.2、1.7.10），取后续的 OptiFine 版本段
+        var sep = rest.IndexOf('_');
+        if (sep < 0 || sep == rest.Length - 1)
+            return null;
+        var version = rest[(sep + 1)..];
+        // 标准命名 HD_U_G5 只保留 G5，与版本 JSON 中 OptiFineVersion 的提取口径一致
+        const string hdPrefix = "HD_U_";
+        if (version.StartsWith(hdPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            version = version[hdPrefix.Length..];
+            if (version.Length > 0 && char.IsAsciiLetter(version[0]))
+                version = char.ToUpperInvariant(version[0]) + version[1..];
+        }
+
+        return version.Length == 0 ? null : version;
+    }
+
+    /// <summary>
+    ///     在指定 mods 文件夹中查找以模组形式安装的 OptiFine，并返回其版本号。
+    /// </summary>
+    public static string? FindOptiFineModVersion(string modsFolder)
+    {
+        try
+        {
+            if (!Directory.Exists(modsFolder))
+                return null;
+            string? result = null;
+            foreach (var file in Directory.EnumerateFiles(modsFolder, "*.jar"))
+            {
+                var version = ParseOptiFineModVersion(Path.GetFileName(file));
+                if (version is not null
+                    && (result is null || string.CompareOrdinal(version, result) > 0))
+                    result = version;
+            }
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, $"检查 mods 文件夹中的 OptiFine 失败（{modsFolder}）", LauncherLogLevel.Debug);
+            return null;
+        }
     }
 
     private bool IsSnapshot()

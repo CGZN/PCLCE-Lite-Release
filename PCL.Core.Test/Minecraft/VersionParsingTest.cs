@@ -81,6 +81,35 @@ public class VersionParsingTest
             "1.13.2".RegexSeek(RegexPatterns.MinecraftJsonVersion, RegexOptions.IgnoreCase));
     }
 
+    [TestMethod]
+    public void OptiFineModFileNameShouldProvideVersion()
+    {
+        Assert.AreEqual("G5", McInstance.ParseOptiFineModVersion("OptiFine_1.12.2_HD_U_G5.jar"));
+        Assert.AreEqual("G5_pre1", McInstance.ParseOptiFineModVersion("OptiFine_1.12.2_HD_U_G5_pre1.jar"));
+        Assert.AreEqual("D3", McInstance.ParseOptiFineModVersion("optifine_1.8.0_hd_u_d3.jar"));
+        Assert.AreEqual("HD_B3", McInstance.ParseOptiFineModVersion("OptiFine_1.7.10_HD_B3.jar"));
+        Assert.IsNull(McInstance.ParseOptiFineModVersion("OptiFine_1.12.2.jar"));
+        Assert.IsNull(McInstance.ParseOptiFineModVersion("HadEnoughItems_1.12.2-4.38.1.jar"));
+    }
+
+    [TestMethod]
+    public void FindOptiFineModShouldScanModsFolder()
+    {
+        var mods = Path.Combine(Path.GetTempPath(), "pcl-optifine-mods-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(mods);
+        try
+        {
+            File.WriteAllBytes(Path.Combine(mods, "HadEnoughItems_1.12.2-4.38.1.jar"), []);
+            Assert.IsNull(McInstance.FindOptiFineModVersion(mods));
+            File.WriteAllBytes(Path.Combine(mods, "OptiFine_1.12.2_HD_U_G5.jar"), []);
+            Assert.AreEqual("G5", McInstance.FindOptiFineModVersion(mods));
+        }
+        finally
+        {
+            Directory.Delete(mods, true);
+        }
+    }
+
     private static void AssertLibraryVersion(string expected, string library)
     {
         using var env = new TestEnvironment(
