@@ -1,8 +1,7 @@
-namespace PCL;
+﻿namespace PCL;
 
 public static class McVersionComparer
 {
-    public const string UNKNOWN_VERSION_KEY = "UnknownVersion";
 
     /// <summary>
     ///     比较两个版本名；等同 Left >= Right。

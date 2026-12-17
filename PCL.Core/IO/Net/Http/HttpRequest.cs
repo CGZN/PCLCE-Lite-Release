@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net.Http;
 using System.Threading.Tasks;
 
@@ -25,25 +25,5 @@ public static class HttpRequest
     public static HttpRequestMessage CreateDelete(string url)
     {
         return new HttpRequestMessage(HttpMethod.Delete, new Uri(url));
-    }
-
-    public static async Task<string> GetStringAsync(string url)
-    {
-        using var resp = await Create(url).SendAsync().ConfigureAwait(false);
-        return await resp.AsStringAsync().ConfigureAwait(false);
-    }
-
-    public static async Task<T?> GetJsonAsync<T>(string url)
-    {
-        using var resp = await Create(url).SendAsync().ConfigureAwait(false);
-        return await resp.AsJsonAsync<T>().ConfigureAwait(false);
-    }
-
-    public static async Task<HttpResponseMessage> PostJsonAsync<T>(string url, T data, string? contentType = null)
-    {
-        return await CreatePost(url)
-            .WithJsonContent(data, contentType)
-            .SendAsync()
-            .ConfigureAwait(false);
     }
 }

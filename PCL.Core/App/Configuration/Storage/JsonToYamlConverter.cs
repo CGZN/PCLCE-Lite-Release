@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -34,28 +34,6 @@ public static class JsonToYamlConverter
         using var writer = new StreamWriter(yamlOutput, new UTF8Encoding(false), 8192, leaveOpen);
         serializer.Serialize(writer, obj);
         writer.Flush();
-    }
-
-    /// <summary>
-    /// 异步从 jsonInput 读取 JSON，转换为 YAML 写入 yamlOutput。
-    /// </summary>
-    /// <param name="jsonInput">可读的 JSON 输入流</param>
-    /// <param name="yamlOutput">可写的 YAML 输出流</param>
-    /// <param name="leaveOpen">是否在返回时保留输出流打开</param>
-    public static async Task ConvertAsync(Stream jsonInput, Stream yamlOutput, bool leaveOpen = false)
-    {
-        ArgumentNullException.ThrowIfNull(jsonInput);
-        ArgumentNullException.ThrowIfNull(yamlOutput);
-        if (!jsonInput.CanRead) throw new ArgumentException("jsonInput must be readable", nameof(jsonInput));
-        if (!yamlOutput.CanWrite) throw new ArgumentException("yamlOutput must be writable", nameof(yamlOutput));
-
-        using var doc = await JsonDocument.ParseAsync(jsonInput, JsonCompat.DocumentOptions).ConfigureAwait(false);
-        var obj = _ConvertElement(doc.RootElement);
-
-        var serializer = new SerializerBuilder().Build();
-        await using var streamWriter = new StreamWriter(yamlOutput, new UTF8Encoding(false), 8192, leaveOpen);
-        serializer.Serialize(streamWriter, obj);
-        await streamWriter.FlushAsync().ConfigureAwait(false);
     }
 
     private static object? _ConvertElement(JsonElement element)

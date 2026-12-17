@@ -6,7 +6,7 @@
 
 **PCL Community Edition 的个人分支**
 
-![Version](https://img.shields.io/badge/version-1.3.8-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.2.6-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -56,7 +56,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 | 启动前安全预检查 | 启动前检测实例是否使用存在已知漏洞的 Log4j2（< 2.10）与 `lwjgl-freetype`（< 3.4）。只提示、不阻断，可勾选「不再提示」 |
 | 旧版 Log4j 缓解 | 为 1.7.2–1.16.5 注入 `-Dlog4j.configurationFile`，指向与 Mojang 官方一致的内置修补配置，按 17w15a 边界选择对应布局版本；可在「实例设置 → 高级」按实例关闭，全局开关为 `LaunchAdvanceDisableLegacyLog4jFix` |
 | 版本 JSON `logging` 字段 | 实现官方 `logging.client` 通道：下载配置到 `assets/log_configs` 并校验 SHA1 后注入参数；失败自动回退内置配置，不中断启动 |
-| Minecraft2Shell 缓解 | 装配库列表时把 `lwjgl-freetype` 的 3.4.3 / 3.4.1 整组替换为 Mojang 修补分支；3.3.3 只替换各平台原生库（核心 Java 绑定保持 3.3.3），覆盖表未命中时由启动前提示与实例页升级入口兜底 |
+| Minecraft2Shell 缓解 | 装配库列表时按 `lwjgl-freetype` 自身版本动态判定：任意 3.3.x / 3.4.x 及旧 `-mojang` 构建的原生库替换为 Mojang 2.15.0 修补分支；3.4.3 / 3.4.1 核心库同步整体替换，3.3.x 只替换各平台原生库（核心 Java 绑定保持原版本）；未命中时由启动前提示与实例页升级入口兜底 |
 | 参数优先级 | 用户 / 整合包自带 > 调试级 log4j 配置 > 版本 JSON 官方配置 > 内置修补配置 |
 
 ### 版本文件维护与备份
@@ -71,9 +71,9 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 ### 界面与品牌
 
 - 标题栏与关于页显示名称为 `PCLCE Lite`。
-- 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon-mac.png`、`icon.svg` 与关于页内嵌图标同步更新。
+- 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon.svg` 与关于页内嵌图标同步更新。
 - 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
-- 关于页的「关于」卡片列出 Plain Craft Launcher 2、Plain Craft Launcher Community Edition、PCLCE-65534 与 PCLCE Lite 的相互关系与官网入口，PCLCE Lite 一行显示当前版本；「开发者」卡片列出龙腾猫跃、PCL Community 与 CGZN。
+- 关于页的「关于」卡片列出 Plain Craft Launcher 2、PCL Community Edition、PCLCE-65534 与 PCLCE Lite 的相互关系与官网入口，PCLCE Lite 一行显示当前版本；「开发者」卡片列出龙腾猫跃、PCL Community 与 CGZN；「特别鸣谢」列出提供帮助的个人与组织。
 - 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
 
 ## 适合谁
@@ -118,4 +118,5 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 - [龙腾猫跃](https://github.com/Meloong-Git) —— Plain Craft Launcher 原作者
 - [PCL Community](https://github.com/PCL-Community) —— PCL Community Edition 维护团队
+- [MerlinKitsune](https://github.com/MerlinKitsune) —— 提供了部分高质量代码
 - `metadata.json` 中列出的所有第三方组件作者

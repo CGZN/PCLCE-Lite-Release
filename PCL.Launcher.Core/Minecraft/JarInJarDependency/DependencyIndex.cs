@@ -7,7 +7,6 @@ public partial class JarInJarIndex
 {
     private readonly List<CompFile> _allMods;
     private readonly Dictionary<(CompFile Owner, string Id), CompFile> _declaredSources = new();
-    private readonly Dictionary<CompFile, List<DepRow>> _deps = new();
     private readonly Dictionary<CompFile, List<CompFile>> _loadableNodes = new();
     private readonly Dictionary<CompFile, CompFile> _nodeHosts = new();
 
@@ -72,7 +71,6 @@ public partial class JarInJarIndex
         _selfBundled[mod] = bundled;
 
         _RegisterProviders(mod, nodes);
-        _deps[mod] = _BuildDependencies(mod, nodes);
     }
 
     private static void _AddSelfBundledEntries(
@@ -130,45 +128,6 @@ public partial class JarInJarIndex
         }
     }
 
-    private static List<DepRow> _BuildDependencies(CompFile mod, List<CompFile> nodes)
-    {
-        var rows = mod
-            .DependencyDeclarations
-            .Select(declaration => new DepRow
-            {
-                DepId = declaration.Id,
-                Raw = declaration.Raw,
-                Optional = declaration.Optional,
-                Loader = mod.DetectedLoader
-            })
-            .ToList();
-
-        rows.AddRange(
-            from node in nodes
-            from declaration in node.DependencyDeclarations
-            select new DepRow
-            {
-                DepId = declaration.Id,
-                Raw = declaration.Raw,
-                Optional = declaration.Optional,
-                Loader = node.JijLoader
-            });
-
-        return
-        [
-            .. rows
-                .GroupBy(row => (row.DepId, row.Raw, row.Loader, row.Optional))
-                .Select(group => group.First())
-        ];
-    }
-
-    /// <summary>某 Mod 的有效依赖（含其内嵌 mod 上浮的依赖）。用于缺失警告与级联。</summary>
-    public IReadOnlyList<DepRow> GetDependencies(CompFile mod)
-    {
-        return _deps.TryGetValue(mod, out var list)
-            ? list
-            : [];
-    }
 
     /// <summary>宿主的可加载内嵌节点（关系页遍历，把有依赖的内嵌 mod 单独成卡）。</summary>
     public IReadOnlyList<CompFile> GetLoadableEmbedded(CompFile host)
@@ -176,21 +135,6 @@ public partial class JarInJarIndex
         return _loadableNodes.TryGetValue(host, out var list)
             ? list
             : [];
-    }
-
-    public IReadOnlyList<string> GetProviderVersions(CompFile dependent, string depId)
-    {
-        if (!_providers.TryGetValue(_Norm(depId), out var providers))
-            return [];
-
-        return
-        [
-            .. providers
-                .Where(provider => provider.Source != dependent)
-                .Select(provider => provider.Version ?? "")
-                .Where(version => !string.IsNullOrWhiteSpace(version))
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-        ];
     }
 
     /// <summary>构造某 mod 自身声明的依赖行（不含内嵌上浮），供关系页按 mod 分卡展示。</summary>
@@ -351,57 +295,6 @@ public partial class JarInJarIndex
                     : hard;
             }
         }
-    }
-
-    /// <summary>
-    ///     移除 <paramref name="targets" /> 后，哪些仍启用的 Mod 会因此丢失依赖（传递闭包，
-    ///     "最后一个提供者"才算丢失）。返回不含 targets 自身。
-    /// </summary>
-    public List<CompFile> FindAffected(IEnumerable<CompFile> targets)
-    {
-        var targetSet = new HashSet<CompFile>(targets);
-        var removal = new HashSet<CompFile>(targetSet);
-        bool changed;
-
-        do
-        {
-            changed = false;
-
-            foreach (var mod in _allMods)
-            {
-                if (mod.State != CompFile.LocalFileStatus.Fine || removal.Contains(mod))
-                    continue;
-
-                foreach (var dependency in GetDependencies(mod))
-                {
-                    if (DependencyIds.IsPlatform(dependency.DepId)
-                        || dependency.Optional
-                        || _SelfBundleSatisfies(mod, dependency))
-                        continue;
-
-                    if (!_providers.TryGetValue(_Norm(dependency.DepId), out var providers))
-                        continue;
-
-                    var activeProviders = providers
-                        .Where(provider =>
-                            provider.Host.State == CompFile.LocalFileStatus.Fine
-                            && _VersionSatisfies(dependency, provider.Version))
-                        .ToList();
-
-                    if (activeProviders.Count == 0)
-                        continue;
-
-                    if (!activeProviders.All(provider => removal.Contains(provider.Host)))
-                        continue;
-
-                    removal.Add(mod);
-                    changed = true;
-                }
-            }
-        }
-        while (changed);
-
-        return [.. removal.Where(mod => !targetSet.Contains(mod))];
     }
 
     private void _AddProvider(

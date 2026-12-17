@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -180,11 +180,6 @@ public partial class MyLocalModItem : Grid
     public event Action<MyLocalModItem>? FolderEntered;
 
     public event Action<MyLocalModItem, bool>? CheckedChanged;
-
-    public void SuppressNextClick()
-    {
-        _suppressClick = true;
-    }
 
     public void Refresh()
     {

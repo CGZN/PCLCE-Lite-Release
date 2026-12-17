@@ -52,8 +52,7 @@ public static class LauncherPaths
     }
 
     /// <summary>
-    /// 官方启动器的默认 Minecraft 文件夹，以路径分隔符结尾。 Windows 为 <c>%APPDATA%\.minecraft</c>，macOS 为
-    /// <c>~/Library/Application Support/minecraft</c>， Linux 为 <c>~/.minecraft</c>。
+    /// 官方启动器的默认 Minecraft 文件夹，以路径分隔符结尾。位于 <c>%APPDATA%\.minecraft</c>。
     /// </summary>
     public static string OfficialMinecraftDirectory =>
         _WithTrailingSeparator(
@@ -64,7 +63,7 @@ public static class LauncherPaths
                 Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
                 ".minecraft"));
 
-    /// <summary>当前 Minecraft 文件夹路径，由 WPF 宿主同步设置。</summary>
+    /// <summary>当前 Minecraft 文件夹路径，由界面宿主同步设置。</summary>
     public static string? MinecraftFolder { get; set; }
 
     private static string _GetUserDataRoot()
@@ -72,12 +71,6 @@ public static class LauncherPaths
         var dataDirectory = Environment.GetEnvironmentVariable("PCL_DATA_DIR");
         if (!string.IsNullOrWhiteSpace(dataDirectory))
             return _WithTrailingSeparator(Paths.ExpandUserPath(dataDirectory));
-
-        if (!string.IsNullOrWhiteSpace(Paths.PackageKind))
-            return _WithTrailingSeparator(
-                Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                    "PCLCE"));
 
         return ExecutableDirectory;
     }
@@ -95,12 +88,6 @@ public static class LauncherPaths
                 Path.Combine(
                     Path.GetFullPath(Paths.ExpandUserPath(dataDirectory)),
                     ".minecraft"));
-
-        if (!string.IsNullOrWhiteSpace(Paths.PackageKind))
-            return Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-                "PCLCE",
-                ".minecraft");
 
         return Path.TrimEndingDirectorySeparator(
             Path.Combine(ExecutableDirectory, ".minecraft"));

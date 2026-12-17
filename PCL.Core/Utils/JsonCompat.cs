@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -60,14 +60,6 @@ public static class JsonCompat
     public static T? ToObject<T>(this JsonNode? node)
     {
         return node is null ? default : node.Deserialize<T>(SerializerOptions);
-    }
-
-    public static JsonArray FromObject<T>(IEnumerable<T> items)
-    {
-        var arr = new JsonArray();
-        foreach (var item in items)
-            arr.Add(JsonSerializer.SerializeToNode(item, SerializerOptions));
-        return arr;
     }
 
     public static bool TryGetDateTime(JsonNode? node, out DateTime dateTime)

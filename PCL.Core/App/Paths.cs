@@ -28,8 +28,6 @@ public static class Paths
         const string name = "PCLCE";
         const string oldName = ".PCLCE";
 #endif
-        PackageKind = _ReadPackageKind();
-
         // fill paths
         _data = Path.Combine(DefaultDirectory, "PCL");
         _sharedData = GetSpecialPath(Special.ApplicationData, name);
@@ -40,7 +38,7 @@ public static class Paths
         var dataOverride = Environment.GetEnvironmentVariable("PCL_DATA_DIR");
         if (!string.IsNullOrWhiteSpace(dataOverride))
             _data = Path.GetFullPath(ExpandUserPath(dataOverride));
-        else if (!string.IsNullOrWhiteSpace(PackageKind) || !_CanWriteDirectory(DefaultDirectory))
+        else if (!_CanWriteDirectory(DefaultDirectory))
             _data = Path.Combine(
                 Environment.GetFolderPath(Special.UserProfile),
                 "PCLCE");
@@ -61,9 +59,6 @@ public static class Paths
 
     /// <summary>The default directory used for relative path combining.</summary>
     public static string DefaultDirectory => Basics.ExecutableDirectory;
-
-    /// <summary>当前安装形态，例如 <c>deb</c>、<c>rpm</c>、<c>appimage</c>、<c>macos-app</c>。 便携构建为空。</summary>
-    public static string? PackageKind { get; }
 
     /// <summary>Per-instance data directory.</summary>
     public static string Data
@@ -134,33 +129,4 @@ public static class Paths
         return Directories.CanWrite(directory);
     }
 
-    private static string? _ReadPackageKind()
-    {
-        var kind = Environment.GetEnvironmentVariable("PCL_PACKAGE_KIND");
-        if (!string.IsNullOrWhiteSpace(kind))
-            return kind.Trim().ToLowerInvariant();
-
-        var candidates = new[]
-        {
-            Path.Combine(DefaultDirectory, ".package-kind"),
-            Path.Combine(DefaultDirectory, "..", "Resources", "package-kind")
-        };
-        try
-        {
-            foreach (var marker in candidates)
-            {
-                if (!File.Exists(marker)) continue;
-                var markerKind = File.ReadAllText(marker).Trim().ToLowerInvariant();
-                if (!string.IsNullOrEmpty(markerKind)) return markerKind;
-            }
-        }
-        catch
-        {
-            // 打包标记不可读时按便携构建处理。
-        }
-
-        return string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("APPIMAGE"))
-            ? null
-            : "appimage";
-    }
 }

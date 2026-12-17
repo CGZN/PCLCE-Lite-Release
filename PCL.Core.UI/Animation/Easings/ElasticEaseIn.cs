@@ -1,10 +1,8 @@
-namespace PCL.Core.UI.Animation.Easings;
+﻿namespace PCL.Core.UI.Animation.Easings;
 
 public class ElasticEaseIn(EasePower power = EasePower.Middle) : Easing
 {
     private readonly int _p = (int)power + 4;
-
-    public static ElasticEaseIn Shared { get; } = new();
 
     protected override double EaseCore(double progress)
     {

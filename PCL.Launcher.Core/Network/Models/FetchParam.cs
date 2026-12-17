@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 
 namespace PCL.Network;
 
@@ -18,7 +18,6 @@ public struct FetchParam
     public string? FallbackUrl { get; set; }
     public bool UseBrowserUserAgent { get; set; }
     public bool MakeLog { get; set; }
-    public bool DontRetryOnRefused { get; set; }
     public int Timeout { get; set; }
     public bool RequireContent { get; set; }
 }

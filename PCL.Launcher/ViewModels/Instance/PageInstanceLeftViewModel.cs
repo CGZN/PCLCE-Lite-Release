@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.UI.Dialogs;
@@ -35,7 +35,6 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
     [ObservableProperty] public partial bool ItemShaderVisible { get; set; } = true;
 
     [ObservableProperty] public partial bool ItemSchematicVisible { get; set; } = true;
-
 
     /// <summary>当前页面实例；由页面构造与导航生命周期维护。</summary>
     public static PageInstanceLeftViewModel? Current { get; private set; }
@@ -214,11 +213,6 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
             reset,
             visible,
             refresh ? descriptor.Id : null);
-    }
-
-    public static bool IsCurrentPage(SubPageId subPage)
-    {
-        return subPage == CurrentSubPage;
     }
 
     public static void ChangePage(SubPageId subPage)

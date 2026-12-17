@@ -142,12 +142,12 @@ public sealed class FilesSyncTest
     }
 
     [TestMethod]
-    public void PathWithinDirectoryFollowsPlatformCaseRule()
+    public void PathWithinDirectoryIgnoresCase()
     {
         var baseDir = Path.Combine(_root, "base");
         var child = Path.Combine(_root, "BASE", "b.txt");
 
-        Assert.AreEqual(OperatingSystem.IsWindows(), Files.IsPathWithinDirectory(child, baseDir));
+        Assert.IsTrue(Files.IsPathWithinDirectory(child, baseDir));
     }
 
     [TestMethod]

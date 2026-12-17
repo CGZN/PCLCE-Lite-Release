@@ -1,4 +1,4 @@
-using PCL.Navigation.Catalog;
+﻿using PCL.Navigation.Catalog;
 
 namespace PCL.Navigation;
 
@@ -42,11 +42,6 @@ public static class PageCatalog
     public static MainTab? TabOfPage(PageId page)
     {
         return MainTabs.FirstOrDefault(descriptor => descriptor.DefaultPage == page)?.Id;
-    }
-
-    public static SubPageDescriptor? FindSubPage(PageId page, SubPageId sub)
-    {
-        return GetPage(page)?.FindSubPage(sub);
     }
 
     public static bool TryParsePage(string? value, out PageId page)

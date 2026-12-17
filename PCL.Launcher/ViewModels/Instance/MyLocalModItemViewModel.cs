@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -77,15 +77,6 @@ public partial class MyLocalModItemViewModel : ViewModelBase
 
     /// <summary>本地化标签键；页面用这些键渲染标签以保证切换语言后自动刷新。</summary>
     public IReadOnlyList<string> TagKeys { get; private set; } = [];
-
-    /// <summary>“打开文件位置”按钮的提示文本。</summary>
-    public string OpenFolderToolTip => Lang.Text("Instance.Saves.OpenFileLocation");
-
-    /// <summary>“详情”按钮的提示文本。</summary>
-    public string InfoButtonToolTip => Lang.Text("Instance.Saves.Detail");
-
-    /// <summary>“删除”按钮的提示文本。</summary>
-    public string DeleteButtonToolTip => Lang.Text("Common.Action.Delete");
 
     public void Initialize(LocalComp.LocalCompFile entry, ILocalModItemHost? host)
     {
@@ -265,13 +256,6 @@ public partial class MyLocalModItemViewModel : ViewModelBase
         return lines.Count == 0 ? string.Empty : string.Join("\r\n", lines);
     }
 
-    private string BuildUpdateToolTip()
-    {
-        return Entry is { CanUpdate: true, UpdateFile: not null }
-            ? $"{GetUpdateCompareDescription()}\r\n{Lang.Text("Instance.Resource.Item.UpdateToolTip")}"
-            : string.Empty;
-    }
-
     /// <summary>构造更新对比说明；同时记录解析出的当前版本号。</summary>
     public string GetUpdateCompareDescription()
     {
@@ -376,35 +360,5 @@ public partial class MyLocalModItemViewModel : ViewModelBase
     {
         if (Entry is not null)
             Host?.ShowChangelog(Entry);
-    }
-
-    /// <summary>在页面没有提供宿主操作时直接打开更新日志。</summary>
-    public void OpenUpdateLog()
-    {
-        if (Entry is null)
-            return;
-        try
-        {
-            if (Entry.Comp is not null)
-            {
-                var isNumeric = long.TryParse(Entry.Comp.Id, out _);
-                var url = isNumeric
-                    ? Entry.ChangelogUrls.FirstOrDefault(item =>
-                        item.Contains("curseforge.com", StringComparison.OrdinalIgnoreCase))
-                    : Entry.ChangelogUrls.FirstOrDefault(item =>
-                        item.Contains("modrinth.com", StringComparison.OrdinalIgnoreCase));
-                if (!string.IsNullOrEmpty(url))
-                {
-                    Basics.OpenPath(url);
-                    return;
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "打开更新日志失败", LauncherLogLevel.Developer);
-        }
-
-        HintService.Show(Hints.Info(Lang.Text("Instance.Resource.Item.OpenChangelogFailed")));
     }
 }

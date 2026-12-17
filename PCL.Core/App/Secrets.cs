@@ -1,4 +1,4 @@
-using PCL.Core.Utils.Exts;
+﻿using PCL.Core.Utils.Exts;
 using PCL.Core.Utils.OS;
 
 namespace PCL.Core.App;
@@ -15,9 +15,4 @@ public static class Secrets
     /// CurseForge API 的 Client ID
     /// </summary>
     public static string CurseForgeAPIKey { get; } = EnvironmentInterop.GetSecret("CURSEFORGE_API_KEY", readEnvDebugOnly: true).ReplaceNullOrEmpty();
-
-    /// <summary>
-    /// 当前版本的 Git 提交 SHA
-    /// </summary>
-    public static string CommitHash { get; } = EnvironmentInterop.GetSecret("GITHUB_SHA", readEnvDebugOnly: true).ReplaceNullOrEmpty();
 }

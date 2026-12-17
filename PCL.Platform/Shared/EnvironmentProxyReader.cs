@@ -2,7 +2,7 @@ using PCL.Core.Platform;
 
 namespace PCL.Platform;
 
-/// <summary>所有平台共享的代理环境变量读取。</summary>
+/// <summary>代理环境变量读取。</summary>
 internal static class EnvironmentProxyReader
 {
     public static IReadOnlyList<SystemProxyEntry> Read()
@@ -21,7 +21,7 @@ internal static class EnvironmentProxyReader
         }
     }
 
-    /// <summary>读取原始代理环境变量，由各平台决定回退策略。</summary>
+    /// <summary>读取原始代理环境变量。</summary>
     public static ProxyEnvironmentValues ReadRaw()
     {
         return new ProxyEnvironmentValues(

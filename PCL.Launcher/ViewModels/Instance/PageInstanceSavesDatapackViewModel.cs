@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -487,7 +487,7 @@ public partial class PageInstanceSavesDatapackViewModel : ViewModelBase
                 _selection.Remove(entry.path);
             else
                 _selection.Add(entry.path);
-        BuildList();
+        UpdateSelectionState();
     }
 
     private void UpdateSelectionState()
@@ -696,11 +696,6 @@ public partial class PageInstanceSavesDatapackViewModel : ViewModelBase
         {
             ReportError("Instance.Resource.Error.OperationFailed", ex);
         }
-    }
-
-    public Task UpdateEntryAsync(LocalComp.LocalCompFile entry)
-    {
-        return UpdateEntriesAsync([entry]);
     }
 
     public async Task UpdateEntriesAsync(IReadOnlyList<LocalComp.LocalCompFile> entries)

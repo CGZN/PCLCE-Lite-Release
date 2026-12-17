@@ -10,9 +10,6 @@ public static partial class LocalComp
 
         private List<LocalCompFile> _embeddedMods = [];
         private Exception? _fileUnavailableReason;
-        private bool _isInfoWithClassAvailable;
-        private bool _isInfoWithClassLoaded;
-        private bool _isInfoWithoutClassAvailable = false;
         private volatile bool _isLoaded;
         private long? _jijExpectedLastModified;
         private long? _jijExpectedSize;
@@ -113,95 +110,6 @@ public static partial class LocalComp
                 _providedVersions[kv.Key] = kv.Value;
         }
 
-        internal void CopyLoadedStateFrom(LocalCompFile? other)
-        {
-            if (other is null || !other._isLoaded)
-                return;
-
-            lock (_loadLock)
-            {
-                _CopyBasicMetadataFrom(other);
-                _CopyDependencyStateFrom(other);
-                _CopyProvidedStateFrom(other);
-                _CopyConflictStateFrom(other);
-                _CopyJijStateFrom(other);
-                _CopyNetworkStateFrom(other);
-                _fileUnavailableReason = other._fileUnavailableReason;
-                _isLoaded = true;
-            }
-        }
-
-        private void _CopyBasicMetadataFrom(LocalCompFile other)
-        {
-            _name = other._name;
-            _description = other._description;
-            _version = other._version;
-            _modId = other._modId;
-            possibleModId = [.. other.possibleModId];
-        }
-
-        private void _CopyDependencyStateFrom(LocalCompFile other)
-        {
-            _dependencies = new Dictionary<string, string?>(other._dependencies);
-            _dependencyRaw.Clear();
-
-            foreach (var kv in other._dependencyRaw)
-                _dependencyRaw[kv.Key] = kv.Value;
-
-            _dependencyDeclarations.Clear();
-            foreach (var d in other._dependencyDeclarations)
-                _dependencyDeclarations.Add(
-                    new EmbeddedDependency
-                    {
-                        Id = d.Id,
-                        Raw = d.Raw,
-                        Optional = d.Optional
-                    });
-        }
-
-        private void _CopyProvidedStateFrom(LocalCompFile other)
-        {
-            _providedIds.Clear();
-            _providedIds.UnionWith(other._providedIds);
-            _providedVersions.Clear();
-
-            foreach (var kv in other._providedVersions)
-                _providedVersions[kv.Key] = kv.Value;
-        }
-
-        private void _CopyConflictStateFrom(LocalCompFile other)
-        {
-            _conflictDeclarations.Clear();
-            foreach (var c in other._conflictDeclarations)
-                _conflictDeclarations.Add(
-                    new EmbeddedConflict
-                    {
-                        DeclarerId = c.DeclarerId,
-                        Target = c.Target,
-                        Raw = c.Raw,
-                        Hard = c.Hard
-                    });
-        }
-
-        private void _CopyJijStateFrom(LocalCompFile other)
-        {
-            _embeddedMods = other._embeddedMods;
-            PreferredLoader = other.PreferredLoader;
-            JijLoader = other.JijLoader;
-            JijTargetMcVersion = other.JijTargetMcVersion;
-            JijIdentifier = other.JijIdentifier;
-            JijVersionRange = other.JijVersionRange;
-            JijArtifactVersion = other.JijArtifactVersion;
-            DetectedLoader = other.DetectedLoader;
-        }
-
-        private void _CopyNetworkStateFrom(LocalCompFile other)
-        {
-            Logo = other.Logo;
-            Url = other.Url;
-            Authors = other.Authors;
-        }
-
         private void Init()
         {
             _ResetMetadata();
@@ -209,8 +117,6 @@ public static partial class LocalComp
             _ResetJijState();
             _isLoaded = false;
             _fileUnavailableReason = null;
-            _isInfoWithClassLoaded = false;
-            _isInfoWithClassAvailable = false;
         }
 
         private void _ResetMetadata()

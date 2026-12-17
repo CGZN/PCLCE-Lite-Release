@@ -199,7 +199,7 @@ public class FileDialogService : IFileDialogService
         }
     }
 
-    /// <summary>把 WPF 风格的文件过滤器转换为 Avalonia 文件类型。</summary>
+    /// <summary>把竖线分隔的旧式文件过滤器（描述|模式）转换为 Avalonia 文件类型。</summary>
     protected static IReadOnlyList<FilePickerFileType>? ParseFilter(string? filter)
     {
         if (string.IsNullOrWhiteSpace(filter)) return null;

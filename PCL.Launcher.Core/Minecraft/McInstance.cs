@@ -209,7 +209,7 @@ public class McInstance
                 }
 
                 // 实验性快照
-                if ((string)(JsonObject["type"] ?? "") == "pending")
+                if ((JsonObject["type"] ?? "").ToString() == "pending")
                 {
                     field.VanillaName = "pending";
                     goto VersionSearchFinish;
@@ -218,54 +218,41 @@ public class McInstance
                 // 从 PCL 下载的版本信息中获取版本号
                 if (JsonObject["clientVersion"] is not null)
                 {
-                    field.VanillaName = (string)JsonObject["clientVersion"];
+                    field.VanillaName = JsonObject["clientVersion"]!.ToString();
                     goto VersionSearchFinish;
                 }
 
                 // 从 HMCL 下载的版本信息中获取版本号
-                if (JsonObject["patches"] is not null)
-                    foreach (var patchNode in JsonObject["patches"].AsArray())
+                if (JsonObject["patches"] is JsonArray patches)
+                {
+                    var gameVersion = patches
+                        .OfType<JsonObject>()
+                        .FirstOrDefault(patch => patch["id"]?.ToString() == "game")?["version"];
+                    if (gameVersion is not null)
                     {
-                        var patch = patchNode.AsObject();
-                        if ((patch["id"] ?? "").ToString() == "game"
-                            && patch["version"] is not null)
+                        field.VanillaName = gameVersion.ToString();
+                        goto VersionSearchFinish;
+                    }
+                }
+
+                // 从 Forge / NeoForge Arguments 中获取版本号
+                if (FindArgumentValue(JsonObject, "--fml.mcVersion") is { Length: > 0 } fmlVersion)
+                {
+                    field.VanillaName = fmlVersion;
+                    goto VersionSearchFinish;
+                }
+
+                // 从 LabyMod Arguments 中获取版本号
+                if (JsonObject["arguments"]?["jvm"] is JsonArray jvmArguments)
+                    foreach (var argument in jvmArguments)
+                    {
+                        var regexArgument = argument?.ToString().RegexSeek(RegexPatterns.LabyModVersion);
+                        if (regexArgument is not null)
                         {
-                            field.VanillaName = patch["version"].ToString();
+                            field.VanillaName = regexArgument;
                             goto VersionSearchFinish;
                         }
                     }
-
-                // 从 Forge / NeoForge / LabyMod Arguments 中获取版本号
-                if (JsonObject["arguments"] is not null)
-                {
-                    if (JsonObject["arguments"]["game"] is not null)
-                    {
-                        var mark = false;
-                        foreach (var Argument in JsonObject["arguments"]["game"].AsArray())
-                        {
-                            if (mark)
-                            {
-                                field.VanillaName = Argument.ToString();
-                                goto VersionSearchFinish;
-                            }
-
-                            if (Argument.ToString() == "--fml.mcVersion")
-                                mark = true;
-                        }
-                    }
-
-                    if (JsonObject["arguments"]["jvm"] is not null)
-                        foreach (var Argument in JsonObject["arguments"]["jvm"].AsArray())
-                        {
-                            var regexArgument =
-                                Argument.ToString().RegexSeek(RegexPatterns.LabyModVersion);
-                            if (regexArgument is not null)
-                            {
-                                field.VanillaName = regexArgument;
-                                goto VersionSearchFinish;
-                            }
-                        }
-                }
 
                 // 从继承实例中获取版本号
                 if (!string.IsNullOrEmpty(InheritInstanceName))
@@ -286,25 +273,11 @@ public class McInstance
                     goto VersionSearchFinish;
                 }
 
-                // 从 Forge 版本中获取版本号
-                var librariesString = JsonObject["libraries"].ToString();
-                regex = librariesString.RegexSeek(RegexPatterns.ForgeLibVersion);
-                if (regex is not null)
-                {
-                    field.VanillaName = regex;
-                    goto VersionSearchFinish;
-                }
-
-                // 从 OptiFine 版本中获取版本号
-                regex = librariesString.RegexSeek(RegexPatterns.OptiFineLibVersion);
-                if (regex is not null)
-                {
-                    field.VanillaName = regex;
-                    goto VersionSearchFinish;
-                }
-
-                // 从 Fabric / Quilt / Legacy Fabric 版本中获取版本号
-                regex = librariesString.RegexSeek(RegexPatterns.FabricLikeLibVersion);
+                // 从 Forge / OptiFine / Fabric / Quilt / Legacy Fabric 版本中获取版本号
+                var librariesString = JsonObject["libraries"]?.ToString() ?? "";
+                regex = librariesString.RegexSeek(RegexPatterns.ForgeMinecraftVersion)
+                    ?? librariesString.RegexSeek(RegexPatterns.OptiFineMinecraftVersion)
+                    ?? librariesString.RegexSeek(RegexPatterns.FabricLikeLibVersion);
                 if (regex is not null)
                 {
                     field.VanillaName = regex;
@@ -314,14 +287,14 @@ public class McInstance
                 // 从 jar 项中获取版本号
                 if (JsonObject["jar"] is not null)
                 {
-                    field.VanillaName = JsonObject["jar"].ToString();
+                    field.VanillaName = JsonObject["jar"]!.ToString();
                     goto VersionSearchFinish;
                 }
 
                 // 从 jar 文件的 version.json 中获取版本号
                 if (JsonVersion?["name"] is not null)
                 {
-                    var jsonVerName = JsonVersion["name"].ToString();
+                    var jsonVerName = JsonVersion["name"]!.ToString();
                     if (jsonVerName.Length < 32) // 因为 wiki 说这玩意儿可能是个 hash，虽然我没发现
                     {
                         field.VanillaName = jsonVerName;
@@ -332,7 +305,7 @@ public class McInstance
                 }
 
                 // 从 JSON 的 ID 中获取
-                regex = ((string)JsonObject["id"]).RegexSeek(
+                regex = (JsonObject["id"] ?? "").ToString().RegexSeek(
                     RegexPatterns.MinecraftJsonVersion,
                     RegexOptions.IgnoreCase);
                 if (regex is not null)
@@ -380,36 +353,29 @@ public class McInstance
 
             VersionSearchFinish: ;
 
-            if (field.VanillaName.StartsWithF("20.") || field.VanillaName.StartsWithF("21."))
-                field.VanillaName = "1." + field.VanillaName;
-
             field.VanillaName =
                 field.VanillaName.Replace("_unobfuscated", "").Replace(" Unobfuscated", "");
-            // 获取版本号
-            if (field.VanillaName.StartsWithF("1."))
-            {
-                var segments = field.VanillaName.Split(" _-.".ToCharArray());
-                field.vanilla = new Version(
-                    (int)Math.Round(LauncherText.Val(segments.Count() >= 2 ? segments[1] : "0")),
-                    0,
-                    (int)Math.Round(LauncherText.Val(segments.Count() >= 3 ? segments[2] : "0")));
-            }
-            else if (field.VanillaName.RegexCheck(@"^[2-9][0-9]\."))
-            {
-                var segments = field.VanillaName.Split(" _-.".ToCharArray());
-                field.vanilla = new Version(
-                    (int)Math.Round(LauncherText.Val(segments[0])),
-                    (int)Math.Round(LauncherText.Val(segments.Count() >= 2 ? segments[1] : "0")),
-                    (int)Math.Round(LauncherText.Val(segments.Count() >= 3 ? segments[2] : "0")));
-            }
-            else
-            {
-                field.vanilla = new Version(9999, 0, 0);
-            }
+            field.vanilla = McInstanceInfo.NameToVersion(field.VanillaName);
 
             return field;
         }
         set { field = value; }
+    }
+
+    /// <summary>
+    ///     读取 arguments.game 中指定参数的字符串值。
+    /// </summary>
+    private static string? FindArgumentValue(JsonObject json, string name)
+    {
+        if (json["arguments"]?["game"] is not JsonArray arguments)
+            return null;
+        for (var i = 0; i + 1 < arguments.Count; i++)
+        {
+            if (arguments[i]?.ToString() == name)
+                return arguments[i + 1]?.ToString();
+        }
+
+        return null;
     }
 
     /// <summary>该实例的 JSON 文本。</summary>
@@ -812,14 +778,18 @@ public class McInstance
                 default:
                 {
                     var realJson = JsonObject is not null ? JsonObject.ToString() : JsonText;
+                    var jsonType = (JsonObject["type"] ?? "").ToString();
+                    var fixedReleaseTime = releaseTime.ToUniversalTime().AddHours(2);
                     // 愚人节与快照版本
-                    if ((JsonObject["type"] ?? "").ToString() == "fool"
+                    if (jsonType == "fool"
                         || !string.IsNullOrEmpty(
-                            McVersionClassifier.GetMcFoolName(Info.VanillaName)))
+                            McVersionClassifier.GetMcFoolName(Info.VanillaName))
+                        || (fixedReleaseTime is { Month: 4, Day: 1 }
+                            && jsonType == "snapshot"))
                         state = McInstanceState.Fool;
                     else if (IsSnapshot()) state = McInstanceState.Snapshot;
                     // OptiFine
-                    if (realJson.Contains("optifine"))
+                    if (realJson.ContainsF("optifine", true))
                     {
                         state = McInstanceState.OptiFine;
                         Info.HasOptiFine = true;
@@ -827,7 +797,7 @@ public class McInstance
                     }
 
                     // LiteLoader
-                    if (realJson.Contains("liteloader"))
+                    if (realJson.ContainsF("liteloader", true))
                     {
                         state = McInstanceState.LiteLoader;
                         Info.HasLiteLoader = true;
@@ -840,7 +810,7 @@ public class McInstance
                         Info.HasLabyMod = true;
                         Info.LabyMod = (string)JsonObject["labymod_data"]["version"];
                     }
-                    else if (realJson.Contains("net.legacyfabric:intermediary"))
+                    else if (realJson.ContainsF("net.legacyfabric:intermediary", true))
                     {
                         state = McInstanceState.LegacyFabric;
                         Info.HasLegacyFabric = true;
@@ -849,7 +819,7 @@ public class McInstance
                                 .RegexSeek(RegexPatterns.LegacyFabricVersion)
                                 ?.Replace("+build", "");
                     }
-                    else if (realJson.Contains("net.fabricmc:fabric-loader"))
+                    else if (realJson.ContainsF("net.fabricmc:fabric-loader", true))
                     {
                         state = McInstanceState.Fabric;
                         Info.HasFabric = true;
@@ -858,7 +828,7 @@ public class McInstance
                                 .RegexSeek(RegexPatterns.FabricVersion)
                                 ?.Replace("+build", "");
                     }
-                    else if (realJson.Contains("org.quiltmc:quilt-loader"))
+                    else if (realJson.ContainsF("org.quiltmc:quilt-loader", true))
                     {
                         state = McInstanceState.Quilt;
                         Info.HasQuilt = true;
@@ -867,7 +837,7 @@ public class McInstance
                                 .RegexSeek(RegexPatterns.QuiltVersion)
                                 ?.Replace("+build", "");
                     }
-                    else if (realJson.Contains("com.cleanroommc:cleanroom:"))
+                    else if (realJson.ContainsF("com.cleanroommc:cleanroom:", true))
                     {
                         state = McInstanceState.Cleanroom;
                         Info.HasCleanroom = true;
@@ -876,21 +846,23 @@ public class McInstance
                                 .RegexSeek(RegexPatterns.CleanroomVersion)
                                 ?.Replace("+build", "");
                     }
-                    else if (realJson.Contains("minecraftforge")
-                             && !realJson.Contains("net.neoforge"))
+                    else if (realJson.ContainsF("minecraftforge", true)
+                             && !realJson.ContainsF("net.neoforge", true))
                     {
                         state = McInstanceState.Forge;
                         Info.HasForge = true;
                         Info.Forge = realJson.RegexSeek(RegexPatterns.ForgeMainVersion)
+                            ?? realJson.RegexSeek(RegexPatterns.ForgeLegacyLibVersion)
                             ?? realJson.RegexSeek(RegexPatterns.ForgeLibVersion);
                     }
-                    else if (realJson.Contains("net.neoforge"))
+                    else if (realJson.ContainsF("net.neoforge", true))
                     {
                         // 1.20.1 JSON 范例："--fml.forgeVersion", "47.1.99"
                         // 1.20.2+ JSON 范例："--fml.neoForgeVersion", "20.6.119-beta"
                         state = McInstanceState.NeoForge;
                         Info.HasNeoForge = true;
-                        Info.NeoForge = realJson.RegexSeek(RegexPatterns.NeoForgeVersion);
+                        Info.NeoForge = FindArgumentValue(JsonObject, "--fml.neoForgeVersion")
+                            ?? FindArgumentValue(JsonObject, "--fml.forgeVersion");
                     }
 
                     break;
@@ -1076,7 +1048,7 @@ public class McInstance
             return true;
         if (JsonObject is null) return false;
         var type = (JsonObject["type"] ?? "").ToString();
-        return type is "snapshot" or "pending";
+        return type is "snapshot" or "pending" or "fool";
     }
 
     /// <summary>获取实例的默认描述。</summary>

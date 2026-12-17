@@ -1,4 +1,4 @@
-namespace PCL;
+﻿namespace PCL;
 
 /// <summary>
 /// 安全检查共用的版本探测工具。
@@ -27,15 +27,6 @@ internal static class SecurityDetection
             if (_TryParseCoordinate(library.OriginalName, group, artifact, out var version))
                 return version;
         return null;
-    }
-
-    /// <summary>
-    /// 从实例的库列表中读取带 <c>-mojang-</c> 标记的修补版本号；没有则返回空。
-    /// 3.4.x 整体替换核心库，3.3.3 只替换原生库，因此不能只看首个条目的版本。
-    /// </summary>
-    internal static string? GetPatchedLibraryVersion(McInstance instance, string group, string artifact)
-    {
-        return GetPatchedLibraryVersion(Libraries.McLibListGet(instance, false), group, artifact);
     }
 
     /// <summary>从库列表中读取带 <c>-mojang-</c> 标记的修补版本号；没有则返回空。</summary>

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -60,9 +60,6 @@ public partial class PageDownloadCompDetailViewModel : ViewModelBase
     [ObservableProperty] public partial bool IsErrorVisible { get; set; }
 
     [ObservableProperty] public partial string ErrorMessage { get; set; } = "";
-
-    [LocalizedProperty("Download.Comp.Detail.FileList.VersionList")]
-    public partial string LoadText { get; }
 
     public ObservableCollection<CompFilterChip> InstanceFilterLabelChips { get; } = [];
 
@@ -198,11 +195,6 @@ public partial class PageDownloadCompDetailViewModel : ViewModelBase
         IntroItem = MyCompItemViewModel.Create(project);
         RefreshFavorite();
         IntroChanged?.Invoke();
-    }
-
-    public void SetFilterVisibility(bool visible)
-    {
-        FilterVisible = visible;
     }
 
     public void RefreshFavorite()
@@ -769,8 +761,6 @@ public sealed class CompFileItemViewModel(
     bool badDisplayName)
 {
     public Comp.CompFile File { get; } = file;
-
-    public bool BadDisplayName { get; } = badDisplayName;
 
     public string TitleText { get; } = badDisplayName
         ? file.FileName

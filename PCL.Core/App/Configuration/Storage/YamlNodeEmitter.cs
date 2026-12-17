@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using YamlDotNet.Core;
 using YamlDotNet.Core.Events;
@@ -13,8 +13,6 @@ public sealed class YamlNodeEmitter : IEmitter
     private readonly Stack<Container> _stack = new();
     private readonly Dictionary<string, YamlNode> _anchors = new(StringComparer.Ordinal);
     private bool _inStream;
-
-    public IReadOnlyList<YamlDocument> Documents => _documents;
 
     public YamlNode SingleRootNode => _documents.Count switch
     {

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
@@ -31,9 +31,6 @@ public class ExportOption
     public string DescriptionKey { get; init; } = string.Empty;
 
     public string DisplayTitle => string.IsNullOrEmpty(TitleKey) ? Title : Lang.Text(TitleKey);
-
-    public string DisplayDescription =>
-        string.IsNullOrEmpty(DescriptionKey) ? Description : Lang.Text(DescriptionKey);
 
     public string Rules { get; init; } = string.Empty;
 
@@ -133,8 +130,7 @@ public partial class PageInstanceExportViewModel : ViewModelBase
 
     public bool ModrinthEnabled => !BundleFiles;
 
-    public bool PclEnabled =>
-        !Modrinth && ApplicationRuntime.Current.Platform.Capabilities.SupportsBundledLauncher;
+    public bool PclEnabled => !Modrinth;
 
     public bool OptionsVisible => !HasOverrides;
 
@@ -994,8 +990,7 @@ public partial class PageInstanceExportViewModel : ViewModelBase
         if (launcher is null)
             return;
 
-        var canIncludeLauncher =
-            !Modrinth && ApplicationRuntime.Current.Platform.Capabilities.SupportsBundledLauncher;
+        var canIncludeLauncher = !Modrinth;
         launcher.IsEnabled = canIncludeLauncher;
         if (!canIncludeLauncher && IncludePcl)
             IncludePcl = false;
@@ -1262,7 +1257,7 @@ public partial class PageInstanceExportViewModel : ViewModelBase
         if (Directory.Exists(pclFolder))
             CopyDirectory(pclFolder, Path.Combine(overridesFolder, "PCL"));
 
-        if (includePcl && ApplicationRuntime.Current.Platform.Capabilities.SupportsBundledLauncher)
+        if (includePcl)
             try
             {
                 var launcherPath = Path.Combine(cacheFolder, "Plain Craft Launcher.exe");

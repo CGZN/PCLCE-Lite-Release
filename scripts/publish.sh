@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# 串行发布单个 RID，避免多个 publish 同时覆盖 obj/project.assets.json。
+# 串行发布 Windows x64，避免多个 publish 同时覆盖 obj/project.assets.json。
 # 用法：scripts/publish.sh <rid> [configuration] [output-root] [variant]
-#   variant: framework（默认，框架依赖版，输出 <output-root>/<rid>）
-#            portable （自带运行时便携版，输出 <output-root>/<rid>-portable）
+#   rid: 仅支持 win-x64
+#   variant: framework（默认，框架依赖版，输出 <output-root>/win-x64）
+#            portable （自带运行时便携版，输出 <output-root>/win-x64-portable）
 set -euo pipefail
 
 RID="${1:?usage: publish.sh <rid> [configuration] [output-root] [variant]}"
@@ -19,10 +20,8 @@ case "$VARIANT" in
 esac
 
 case "$RID" in
-  win-x64|win-arm64) PLATFORM=$([ "$RID" = win-arm64 ] && echo ARM64 || echo x64) ;;
-  linux-x64|linux-arm64) PLATFORM=$([ "$RID" = linux-arm64 ] && echo ARM64 || echo x64) ;;
-  osx-x64|osx-arm64) PLATFORM=$([ "$RID" = osx-arm64 ] && echo ARM64 || echo x64) ;;
-  *) echo "unsupported RID: $RID" >&2; exit 2 ;;
+  win-x64) PLATFORM=x64 ;;
+  *) echo "unsupported RID: $RID (only win-x64 is supported)" >&2; exit 2 ;;
 esac
 
 if [ "${OUT_ROOT#/}" != "$OUT_ROOT" ]; then

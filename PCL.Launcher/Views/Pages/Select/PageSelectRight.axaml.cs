@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
@@ -353,16 +353,6 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
             btnSettings.Click += (_, _) => PageSelectRightViewModel.OpenInstanceSettings(version);
 
         sender.Buttons = [btnStar, btnOpenFolder, btnDelete, btnSettings];
-    }
-
-    public static void OpenVersionFolder(McInstance version)
-    {
-        PageSelectRightViewModel.OpenVersionFolder(version);
-    }
-
-    public static void OpenInstanceSettings(McInstance version)
-    {
-        PageSelectRightViewModel.OpenInstanceSettings(version);
     }
 
     #endregion

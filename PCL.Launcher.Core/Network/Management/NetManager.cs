@@ -1,4 +1,4 @@
-using PCL.Network.Loaders;
+﻿using PCL.Network.Loaders;
 
 namespace PCL.Network;
 
@@ -10,7 +10,6 @@ public sealed class NetManager
     public Dictionary<string, DownloadFile> Files { get; } = new();
     public object LockFiles { get; } = new();
     public SafeList<LoaderDownload> Tasks { get; } = new();
-    public object LockRemain { get; } = new();
 
     public int FileRemain
     {
@@ -23,31 +22,9 @@ public sealed class NetManager
         }
     }
 
-    public object LockDone { get; } = new();
-
-    public long DownloadDone
-    {
-        get
-        {
-            lock (LockDone)
-            {
-                return field;
-            }
-        }
-        set
-        {
-            lock (LockDone)
-            {
-                field = value;
-            }
-        }
-    }
-
     public long Speed => DownloadResourceManager.DownloadSpeed;
 
     public int ConnectionCount => DownloadResourceManager.ActiveConnectionCount;
-
-    [Obsolete("请使用 ConnectionCount。")] public int ThreadCount => ConnectionCount;
 
     public void Start(LoaderDownload task)
     {

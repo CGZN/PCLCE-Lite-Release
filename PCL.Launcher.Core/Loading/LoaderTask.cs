@@ -61,8 +61,6 @@ public static partial class Loading
         protected internal Action<LoaderTask<InputType, OutputType>> loadDelegate;
         public OutputType? output = default;
 
-        protected internal ThreadPriority threadPriority;
-
         public LoaderTask(
             string name,
             Action<LoaderTask<InputType, OutputType>> loadDelegate,

@@ -1,4 +1,4 @@
-using PCL.Core.IO;
+﻿using PCL.Core.IO;
 using PCL.Network.Loaders;
 
 namespace PCL.Network;
@@ -27,8 +27,6 @@ public class DownloadFile
         UseBrowserUserAgent = useBrowserUserAgent;
         CustomUserAgent = customUserAgent;
     }
-
-    public int Id { get; } = LauncherCommon.GetUuid();
     public string LocalPath { get; set; }
     public string LocalName { get; }
     public List<string> Urls { get; }
@@ -40,30 +38,6 @@ public class DownloadFile
     public bool IsUnknownSize { get; set; } = true;
     public long DownloadedBytes { get; set; }
     public bool IsCopy { get; set; }
-
-    /// <summary>该文件下载过程中记录的错误（返回快照，线程安全）。</summary>
-    public IReadOnlyList<Exception> Errors
-    {
-        get
-        {
-            lock (_sync)
-            {
-                return _errors.ToArray();
-            }
-        }
-    }
-
-    /// <summary>已登记的下载加载器（返回快照，线程安全）。</summary>
-    public IReadOnlyList<LoaderDownload> Loaders
-    {
-        get
-        {
-            lock (_sync)
-            {
-                return _loaders.ToArray();
-            }
-        }
-    }
 
     public long Speed { get; set; }
     public int ActiveThreads { get; set; }

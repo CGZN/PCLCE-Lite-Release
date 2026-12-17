@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-
-namespace PCL.Core.Logging;
+﻿namespace PCL.Core.Logging;
 
 /// <summary>
 /// 日志等级。将十进制值 <c>% 100</c> 并显式转换可得到该等级默认对应的 <see cref="ActionLevel"/>
@@ -22,19 +20,8 @@ public enum LogLevel
 
 public static class LogLevelExtensions
 {
-    private static readonly Dictionary<LogLevel, string> _LevelNameMap = new()
-    {
-        [LogLevel.Trace] = "TRA",
-        [LogLevel.Debug] = "DBG",
-        [LogLevel.Info] = "INFO",
-        [LogLevel.Warning] = "WARN",
-        [LogLevel.Error] = "ERR!",
-        [LogLevel.Fatal] = "FTL!"
-    };
-
     extension(LogLevel level)
     {
-        public string PrintName() => _LevelNameMap[level];
         public ActionLevel DefaultActionLevel() => (ActionLevel)((int)level % 100);
 
         public LogLevel RealLevel() => (int)level switch
@@ -46,7 +33,5 @@ public static class LogLevelExtensions
             < 500 => LogLevel.Error,
             _ => LogLevel.Fatal,
         };
-
-        public int Header() => (int)level / 100 * 100;
     }
 }

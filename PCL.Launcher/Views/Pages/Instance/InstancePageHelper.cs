@@ -1,4 +1,4 @@
-using PCL.Core.App;
+﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
@@ -23,16 +23,6 @@ internal static class InstancePageHelper
     public static string ModsPath(McInstance instance)
     {
         return Path.Combine(instance.PathIndie, "mods");
-    }
-
-    public static string ScreenshotsPath(McInstance instance)
-    {
-        return Path.Combine(instance.PathIndie, "screenshots");
-    }
-
-    public static string DatapacksPath(string saveFolder)
-    {
-        return Path.Combine(saveFolder, "datapacks");
     }
 
     public static void EnsureDirectory(string path)

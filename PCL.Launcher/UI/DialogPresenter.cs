@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -41,10 +41,6 @@ public sealed class DialogPresenter : IDialogPresenter
     private bool _releasing;
 
     private Window? _window;
-
-    /// <summary>当前是否有弹窗正在显示或淡出。</summary>
-    public bool HasOpenDialog =>
-        _dialogs.Count > 0 || _windows.Count > 0 || _closing is not null || _releasing;
 
     /// <summary>
     /// 主窗口可见、未被最小化，且没有弹窗正在显示或淡出时才可呈现； 否则返回 <see langword="false" />，由

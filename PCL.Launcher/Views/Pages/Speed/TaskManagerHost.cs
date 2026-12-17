@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 
@@ -28,20 +28,5 @@ public sealed class TaskManagerHost(
     public Control GetRight(PageRoute stack)
     {
         return right;
-    }
-
-    public static void OnTaskAdded(Loading.LoaderBase loader)
-    {
-        PageSpeedRight.Current?.RefreshNow();
-    }
-
-    public static void OnTaskRemoved(Loading.LoaderBase loader)
-    {
-        PageSpeedRight.Current?.RemoveTask(loader);
-    }
-
-    public static void OnTaskRefreshed(Loading.LoaderBase loader)
-    {
-        PageSpeedRight.Current?.RefreshNow();
     }
 }

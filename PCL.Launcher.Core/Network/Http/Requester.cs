@@ -1,4 +1,4 @@
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Net.NetworkInformation;
 using System.Text;
 using PCL.Core.IO.Net;
@@ -42,20 +42,9 @@ public static class Requester
         return LauncherCommon.GetJson(await FetchStringAsync(url, param).ConfigureAwait(false));
     }
 
-    public static async Task<T> FetchJsonAsync<T>(string url, RequestParam param = default)
-        where T : JsonNode
-    {
-        return (T)await FetchJsonAsync(url, param).ConfigureAwait(false);
-    }
-
     public static JsonNode FetchJson(string url, RequestParam param = default)
     {
         return FetchJsonAsync(url, param).GetAwaiter().GetResult();
-    }
-
-    public static T FetchJson<T>(string url, RequestParam param = default) where T : JsonNode
-    {
-        return FetchJsonAsync<T>(url, param).GetAwaiter().GetResult();
     }
 
     public static async Task<string> FetchAsync(string url, FetchParam param)
@@ -172,18 +161,5 @@ public static class Requester
             || method == HttpMethod.Put
             || method == HttpMethod.Patch
             || method == HttpMethod.Delete;
-    }
-
-    public static int Ping(string ip)
-    {
-        try
-        {
-            var result = new Ping().Send(ip);
-            return result.Status == IPStatus.Success ? (int)result.RoundtripTime : -1;
-        }
-        catch
-        {
-            return -1;
-        }
     }
 }

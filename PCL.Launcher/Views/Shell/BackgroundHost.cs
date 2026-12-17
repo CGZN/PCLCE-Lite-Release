@@ -44,7 +44,6 @@ public sealed class BackgroundLayer
     private readonly Border _surface;
 
     private Bitmap? _bitmap;
-    private string? _currentPath;
     private ImageBrush? _imageBrush;
 
     public BackgroundLayer(Panel formPan, Image image)
@@ -160,7 +159,6 @@ public sealed class BackgroundLayer
             _imageBrush = new ImageBrush(bitmap);
             _surface.Background = _imageBrush;
             _surface.IsVisible = true;
-            _currentPath = path;
             ApplySuitMode(Config.Preference.Background.WallpaperSuitMode);
             LogWrapper.Info("UI", $"已加载背景图片：{Path.GetFileName(path)}");
             return true;
@@ -183,7 +181,6 @@ public sealed class BackgroundLayer
         _imageBrush = null;
         _bitmap?.Dispose();
         _bitmap = null;
-        _currentPath = null;
     }
 
     private void AnimateContentIn()

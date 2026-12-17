@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -137,7 +137,7 @@ public partial class PageInstanceCompResource
             HiddenFeatureState.ForceShow || !Config.Preference.Hide.PageDownload;
         BtnManageDownload.IsVisible &= ViewModel.ShowManageDownload;
         BtnHintDownload.IsVisible = ViewModel.ShowHintDownload;
-        BtnManageSelectAll.Click += (_, _) => ToggleSelectAll();
+        BtnManageSelectAll.Click += (_, _) => UpdateSelection(ViewModel.ToggleSelectAll);
         BtnManageInfoExport.Click += (_, _) => _ = ExportInfoAsync();
         BtnHintBack.Click += (_, _) => GoBackToParentFolder();
         BtnHintInstall.Click += (_, _) => InstallFromFiles();
@@ -173,11 +173,7 @@ public partial class PageInstanceCompResource
         PanSelect.FavoritesButton.Click += (_, _) => ShowFavoritesMenu();
         PanSelect.ShareButton.Click += (_, _) => ShareSelected();
         PanSelect.DeleteButton.Click += (_, _) => DeleteSelected();
-        PanSelect.CancelButton.Click += (_, _) =>
-        {
-            ViewModel.ClearSelection();
-            BuildList();
-        };
+        PanSelect.CancelButton.Click += (_, _) => UpdateSelection(ViewModel.ClearSelection);
 
         AddHandler(
             KeyDownEvent,
@@ -188,8 +184,7 @@ public partial class PageInstanceCompResource
                     return;
                 if (SearchBox.IsKeyboardFocusWithin && !string.IsNullOrEmpty(SearchBox.Text))
                     return;
-                ViewModel.SetAllSelected(true);
-                BuildList();
+                UpdateSelection(() => ViewModel.SetAllSelected(true));
                 e.Handled = true;
             },
             RoutingStrategies.Tunnel);
@@ -198,8 +193,6 @@ public partial class PageInstanceCompResource
         DetachedFromVisualTree += (_, _) => FileDragHandler.FileDropped -= OnFileDropped;
         LoaderInit();
     }
-
-    private string CompNameKey => ViewModel.CompNameKey;
 
     public PageInstanceCompResourceViewModel ViewModel { get; } = new();
 
@@ -243,7 +236,7 @@ public partial class PageInstanceCompResource
     public override void OnNavigatedFrom()
     {
         _searchTimer.Stop();
-        _swipeSelector.Cancel();
+        UpdateSelection(ViewModel.ClearSelection);
     }
 
     public void Refresh()
@@ -533,6 +526,8 @@ public partial class PageInstanceCompResource
 
         item.CheckedChanged += (_, value) =>
         {
+            if (ViewModel.IsSelected(entry) == value)
+                return;
             ViewModel.SetSelected(entry, value);
             RefreshSelectBar();
         };
@@ -649,14 +644,15 @@ public partial class PageInstanceCompResource
         PanSelect.UpdateSelection(
             true,
             ViewModel.SelectedPaths.Count,
-            ViewModel.SelectedText,
-            !PanSelect.IsSwipeActive);
+            ViewModel.SelectedText);
     }
 
-    private void ToggleSelectAll()
+    private void UpdateSelection(Action update)
     {
-        ViewModel.ToggleSelectAll();
-        BuildList();
+        _swipeSelector.Cancel();
+        update();
+        LocalCompPageSupport.RefreshSelection(PanList, ViewModel.IsSelected);
+        RefreshSelectBar();
     }
 
     private void SetSelectedEnabled(bool enabled)

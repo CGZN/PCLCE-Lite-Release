@@ -153,16 +153,6 @@ public sealed class ProfileManagement<TProfileModel>
         }
     }
 
-    public void Clear()
-    {
-        lock (_syncLock)
-        {
-            _EnsureLoaded();
-            _profiles = new ProfileJson<TProfileModel>();
-            _current = null;
-        }
-    }
-
     private void _SelectUnsafe(TProfileModel profile)
     {
         _current = profile;

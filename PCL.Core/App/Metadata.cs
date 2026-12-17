@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using PCL.Core.Utils.OS;
 
 namespace PCL.Core.App;
@@ -32,14 +32,8 @@ public sealed record LauncherVersionModel(
     /// <summary>发行分支名</summary>
     public string BranchName { get; } = _CompilationBranchInfo.Name;
 
-    /// <summary>发行分支代号</summary>
-    public int BranchCode { get; } = _CompilationBranchInfo.Code;
-
     /// <summary>标准版本号</summary>
     public string StandardVersion { get; } = BaseVersion + "." + _CompilationBranchInfo.Code;
-
-    /// <summary>代码提交版本 hash, 若不存在 (非 CI 构建) 则为 <c>native</c></summary>
-    public string Commit { get; } = _SecretCommitInfo ?? "native";
 
     /// <summary>代码提交版本 hash 的摘要 (取前 7 位), 若不存在 (非 CI 构建) 则为 <c>native</c></summary>
     public string CommitDigest { get; } = _SecretCommitInfo?[..7] ?? "native";

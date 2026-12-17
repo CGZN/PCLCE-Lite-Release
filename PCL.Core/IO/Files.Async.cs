@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -12,30 +12,6 @@ namespace PCL.Core.IO;
 
 public static partial class Files
 {
-    /// <summary>从剪切板粘贴文件或文件夹</summary>
-    /// <param name="dest">目标文件夹</param>
-    /// <param name="copyFile">是否粘贴文件</param>
-    /// <param name="copyDir">是否粘贴文件夹</param>
-    /// <returns>总共粘贴的数量</returns>
-    public static async Task<int> PasteFromClipboardAsync(
-        string dest,
-        bool copyFile,
-        bool copyDir,
-        bool skipExisting = false)
-    {
-        if (string.IsNullOrEmpty(dest))
-            throw new ArgumentException(
-                "Destination folder cannot be null or empty.",
-                nameof(dest));
-
-        if (!Directory.Exists(dest)) Directory.CreateDirectory(dest);
-
-        var clipboard = ApplicationRuntime.GetService<IClipboardService>();
-        if (clipboard is null) return 0;
-        var paths = await clipboard.GetFileDropListAsync();
-        if (paths is null || paths.Length == 0) return 0;
-        return await PastePathsAsync(paths, dest, copyFile, copyDir, skipExisting);
-    }
 
     /// <summary>粘贴指定的文件或文件夹路径，不读取剪贴板。</summary>
     public static async Task<int> PastePathsAsync(
@@ -233,39 +209,6 @@ public static partial class Files
         }
     }
 
-    /// <summary>异步读取文件到流。</summary>
-    /// <param name="filePath">文件路径（完整或相对）</param>
-    /// <param name="cancelToken">取消令牌</param>
-    /// <returns>包含文件内容的 MemoryStream，失败时返回空的 MemoryStream</returns>
-    public static async Task<MemoryStream> ReadFileToStreamOrEmptyAsync(
-        string filePath,
-        CancellationToken cancelToken = default)
-    {
-        try
-        {
-            var fullPath = GetFullPath(filePath);
-            if (!File.Exists(fullPath))
-                throw new FileNotFoundException(fullPath);
-
-            await using var fileStream = new FileStream(
-                fullPath,
-                FileMode.Open,
-                FileAccess.Read,
-                FileShare.Read,
-                4096,
-                true);
-            var memoryStream = new MemoryStream();
-            await fileStream.CopyToAsync(memoryStream, cancelToken);
-            memoryStream.Position = 0; // 重置流位置以便后续读取
-            return memoryStream;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Warn(ex, $"读取文件到流出错：{filePath}");
-            return new MemoryStream(); // 返回空的 MemoryStream
-        }
-    }
-
     /// <summary>写入字符串到文件，支持追加或覆盖，自动创建目录。</summary>
     /// <param name="filePath">文件路径（完整或相对）</param>
     /// <param name="text">要写入的文本</param>
@@ -304,68 +247,6 @@ public static partial class Files
         {
             encoding ??= new UTF8Encoding(false); // 无 BOM 的 UTF-8
             await File.WriteAllTextAsync(fullPath, text, encoding, cancelToken);
-        }
-    }
-
-    /// <summary>写入字节数组到文件，自动创建目录。</summary>
-    /// <param name="filePath">文件路径（完整或相对）</param>
-    /// <param name="content">要写入的字节数组</param>
-    /// <param name="append">追加到文件（true）或覆盖（false），默认为 false</param>
-    /// <param name="cancelToken">取消令牌</param>
-    /// <returns>一个 Task，表示异步写入操作</returns>
-    public static async Task WriteFileAsync(
-        string filePath,
-        byte[] content,
-        bool append = false,
-        CancellationToken cancelToken = default)
-    {
-        var fullPath = GetFullPath(filePath);
-        var directoryName = Path.GetDirectoryName(fullPath);
-        if (directoryName is null) throw new InvalidOperationException("无法获取目标目录");
-
-        Directory.CreateDirectory(directoryName);
-
-        var fileMode = append ? FileMode.Append : FileMode.Create;
-        await using var fileStream = new FileStream(
-            fullPath,
-            fileMode,
-            FileAccess.Write,
-            FileShare.Read);
-        await fileStream.WriteAsync(content.AsMemory(), cancelToken);
-    }
-
-    /// <summary>将流写入文件，自动创建目录。</summary>
-    /// <param name="filePath">文件路径（完整或相对）</param>
-    /// <param name="stream">要写入的流</param>
-    /// <param name="cancelToken">取消令牌</param>
-    /// <returns>写入是否成功</returns>
-    public static async Task<bool> WriteFileAsync(
-        string filePath,
-        Stream? stream,
-        CancellationToken cancelToken = default)
-    {
-        if (stream is null) return false;
-        try
-        {
-            var fullPath = GetFullPath(filePath);
-            var directoryName = Path.GetDirectoryName(fullPath);
-            if (directoryName is null) throw new InvalidOperationException("无法获取目标目录");
-
-            Directory.CreateDirectory(directoryName);
-
-            await using var fileStream = new FileStream(
-                fullPath,
-                FileMode.Create,
-                FileAccess.Write,
-                FileShare.None);
-            fileStream.SetLength(0);
-            await stream.CopyToAsync(fileStream, cancelToken).ConfigureAwait(false);
-            return true;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Warn(ex, "保存流出错");
-            return false;
         }
     }
 }

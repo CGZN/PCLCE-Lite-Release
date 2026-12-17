@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -22,11 +22,6 @@ public class CommandLine
     /// 子命令
     /// </summary>
     public CommandLine? Subcommand { get; init; } = null;
-
-    /// <summary>
-    /// 子命令文本
-    /// </summary>
-    public string? SubcommandText => Subcommand?.CommandText;
 
     /// <summary>
     /// 参数字典

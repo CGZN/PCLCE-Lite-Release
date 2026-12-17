@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading.Tasks;
 using PCL.Core.App.IoC;
 using PCL.Core.Platform;
@@ -28,21 +28,5 @@ public static class UiDispatcher
     public static void Invoke(Action action)
     {
         Dispatcher?.Invoke(action);
-    }
-
-    /// <summary>在 UI 线程同步执行指定操作并返回结果，UI 不可用时返回默认值。</summary>
-    public static T? Invoke<T>(Func<T> func)
-    {
-        return Dispatcher is null ? default : Dispatcher.Invoke(func);
-    }
-
-    public static Task InvokeAsync(Action action)
-    {
-        return Dispatcher?.InvokeAsync(action) ?? Task.CompletedTask;
-    }
-
-    public static Task<T> InvokeAsync<T>(Func<T> func)
-    {
-        return Dispatcher?.InvokeAsync(func) ?? Task.FromResult(default(T)!);
     }
 }

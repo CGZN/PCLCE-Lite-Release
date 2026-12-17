@@ -1,4 +1,4 @@
-using PCL.Core.App.Localization;
+﻿using PCL.Core.App.Localization;
 
 namespace PCL;
 
@@ -12,10 +12,6 @@ public static partial class Loading
     }
 
     public static SafeList<LoaderBase> loaderTaskbar = new();
-    public static double loaderTaskbarProgress;
-
-    private static TaskbarProgressState _loaderTaskbarProgressLast =
-        TaskbarProgressState.None;
 
     private static readonly Dictionary<LoaderBase, LoaderFolderDictionaryEntry>
         LoaderFolderDictionary = new();
@@ -25,72 +21,6 @@ public static partial class Loading
         LoadingUi.Current?.TaskAdded(loader);
         loaderTaskbar.Add(loader);
         LauncherCommon.Log($"[Taskbar] {loader.name} 已加入任务列表");
-    }
-
-    public static void LoaderTaskbarProgressRefresh()
-    {
-        try
-        {
-            TaskbarProgressState newState;
-            var newProgress = LoaderTaskbarProgressGet();
-            foreach (var task in loaderTaskbar.ToList())
-                if (loaderTaskbar.All(l => l.State != LoadState.Loading)
-                    || task.State == LoadState.Waiting
-                    || task.State == LoadState.Aborted)
-                {
-                    LoadingUi.Current?.TaskRefreshed(task);
-                    loaderTaskbar.Remove(task);
-                    LauncherCommon.Log($"[Taskbar] {task.name} 已移出任务列表");
-                }
-
-            if (newProgress <= 0d || newProgress >= 1d || loaderTaskbarProgress > newProgress)
-                loaderTaskbarProgress = newProgress;
-            else
-                loaderTaskbarProgress = loaderTaskbarProgress * 0.9d + newProgress * 0.1d;
-            LoadingUi.Current?.UpdateButtonProgress(loaderTaskbarProgress);
-            if (loaderTaskbar.Count == 0 || loaderTaskbarProgress == 1d)
-                newState = TaskbarProgressState.None;
-            else if (loaderTaskbarProgress < 0.015d)
-                newState = TaskbarProgressState.Indeterminate;
-            else
-                newState = TaskbarProgressState.Normal;
-
-            if (_loaderTaskbarProgressLast == newState) return;
-
-            _loaderTaskbarProgressLast = newState;
-            LoadingUi.Current?.UpdateTaskbar(newState, loaderTaskbarProgress);
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(
-                ex,
-                "刷新任务栏进度显示失败",
-                LauncherLogLevel.Feedback,
-                userSummary: Lang.Text("Application.Loader.Error.OperationFailed"));
-        }
-    }
-
-    public static double LoaderTaskbarProgressGet()
-    {
-        try
-        {
-            return loaderTaskbar.Count == 0
-                ? 1d
-                : Math.Clamp(
-                    loaderTaskbar.Select(l => l.Progress).Average(),
-                    0,
-                    1
-                );
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(
-                ex,
-                "获取任务栏进度出错",
-                LauncherLogLevel.Feedback,
-                userSummary: Lang.Text("Application.Loader.Error.OperationFailed"));
-            return 0.5d;
-        }
     }
 
     /// <summary>

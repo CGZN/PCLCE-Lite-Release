@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Net;
 using System.Text.Json.Nodes;
 using System.Threading;
@@ -99,73 +99,5 @@ public sealed class YggdrasilLegacyClient(YggdrasilLegacyAuthenticateOptions opt
             .ConfigureAwait(false);
 
         return response.StatusCode == HttpStatusCode.NoContent;
-    }
-
-    /// <summary>
-    ///     异步向服务器发送一次注销请求
-    /// </summary>
-    /// <param name="token"></param>
-    public async Task InvalidateAsync(CancellationToken token)
-    {
-        ArgumentException.ThrowIfNullOrEmpty(options.AccessToken);
-
-        var validateData = new YggdrasilRefresh
-        {
-            AccessToken = options.AccessToken,
-            ClientToken = options.ClientToken
-        };
-        var address = $"{options.YggdrasilApiLocation}/authserver/invalidate";
-
-        using var _ = await HttpRequest
-            .CreatePost(address)
-            .WithHeaders(options.Headers ?? [])
-            .WithJsonContent(validateData)
-            .SendAsync(options.GetClient.Invoke(), cancellationToken: token)
-            .ConfigureAwait(false);
-    }
-
-    /// <summary>
-    ///     异步向服务器发送登出请求 <br />
-    ///     这会立刻注销所有会话，无论当前会话是否属于调用方
-    /// </summary>
-    /// <param name="token"></param>
-    /// <returns></returns>
-    public async Task<(bool IsSuccess, string ErrorDescription)> SignOutAsync(CancellationToken token)
-    {
-        // 不想写 Model 了，就这样吧（趴
-        var signoutData = new JsonObject
-        {
-            ["username"] = options.Username,
-            ["password"] = options.Password
-        };
-        var address = $"{options.YggdrasilApiLocation}/authserver/signout";
-
-        using var response = await HttpRequest
-            .CreatePost(address)
-            .WithHeaders(options.Headers ?? [])
-            .WithJsonContent(signoutData)
-            .SendAsync(options.GetClient.Invoke(), cancellationToken: token)
-            .ConfigureAwait(false);
-
-        if (response.StatusCode == HttpStatusCode.NoContent)
-            return (true, string.Empty);
-
-        var content = await response.AsStringAsync(token).ConfigureAwait(false);
-        if (string.IsNullOrWhiteSpace(content))
-            return (false, string.Empty);
-
-        JsonNode? data;
-        try
-        {
-            data = JsonCompat.ParseNode(content);
-        }
-        catch
-        {
-            // 认证服务器偶尔会返回纯文本或 HTML 错误页，保留原始响应便于上层展示和诊断。
-            return (false, content);
-        }
-
-        var error = data?["errorMessage"]?.ToString() ?? string.Empty;
-        return (false, error);
     }
 }

@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -140,20 +140,6 @@ internal static class UiInteraction
         }
     }
 
-    internal static async Task<string?> InputAsync(
-        string title,
-        string content = "",
-        string defaultValue = "")
-    {
-        return (await DialogService.Instance.ShowAsync(
-            new InputDialogRequest
-            {
-                Title = title,
-                Content = content,
-                DefaultValue = defaultValue
-            })).InputText;
-    }
-
     internal static string? InputBlockingOnWorkerThread(
         string title,
         string content = "",
@@ -188,20 +174,6 @@ internal static class UiInteraction
                     Options = CreateOptions(options)
                 })
             .SelectedIndex;
-    }
-
-    internal static async Task<IReadOnlyList<int>?> MultiSelectAsync(
-        string title,
-        IReadOnlyList<string> options)
-    {
-        var result = await DialogService.Instance.ShowAsync(
-            new SelectDialogRequest
-            {
-                Title = title,
-                Options = CreateOptions(options),
-                MultiSelect = true
-            });
-        return result.SelectedIndices;
     }
 
     internal static IReadOnlyList<int>? MultiSelectBlockingOnWorkerThread(
@@ -296,13 +268,6 @@ internal static class UiInteraction
         LogWrapper.Warn(
             "UI",
             $"UI {feature} 的界面宿主尚未接入（{todoId}），本次调用已跳过；需要页面/壳登记对应 页面/壳契约 接口");
-    }
-
-    internal static void NotImplemented(string feature, string todoId)
-    {
-        LogWrapper.Warn(
-            "UI",
-            $"UI {feature} 尚未实现（TODO({todoId})），本次调用已忽略");
     }
 
     internal static bool TryShellAction(

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -151,13 +151,6 @@ public partial class ProfileService
         Save();
     }
 
-    public static void Clear()
-    {
-        _EnsureLoaded();
-        _profiles.Clear();
-        Save();
-    }
-
     public static async Task<McProfile> AuthenticateAsync(ProfileType profileType, AuthenticationRequest request,
         McProfile? existing, bool select, CancellationToken token)
     {
@@ -290,7 +283,7 @@ public partial class ProfileService
         switch (profileType)
         {
             case ProfileType.Microsoft:
-                return new MicrosoftProvider();
+                return MicrosoftProvider.Create();
             case ProfileType.Authlib:
                 return new AuthlibProvider(request.Server ?? existing?.Server ??
                     throw new InvalidOperationException("Authlib profile has no server."));

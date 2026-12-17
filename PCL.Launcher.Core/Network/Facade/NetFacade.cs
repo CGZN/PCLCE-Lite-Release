@@ -17,11 +17,7 @@ public static class NetFacade
 
     /// <summary>单个大文件可同时使用的最大连接数。</summary>
     public static int NetTaskSingleFileConnectionLimit { get; set; } = 8;
-
-    public static long NetTaskSpeedLimitLow { get; set; } = 256 * 1024L;
     public static long NetTaskSpeedLimitHigh { get; set; } = -1;
-    public static long NetTaskSpeedLimitLeft { get; set; } = -1;
-    public static int NetTaskThreadCount { get; set; }
     public static NetManager NetManager => NetManager.Instance;
 
     public static object NetGetCodeByRequestRetry(
@@ -43,21 +39,6 @@ public static class NetFacade
         };
         var result = Requester.FetchString(url, param);
         return isJson ? (object)LauncherCommon.GetJson(result) : result;
-    }
-
-    public static string NetGetCodeByLoader(
-        string url,
-        int timeout = 45000,
-        bool isJson = false,
-        bool useBrowserUserAgent = false)
-    {
-        return NetGetCodeByLoader(
-            [
-                url
-            ],
-            timeout,
-            isJson,
-            useBrowserUserAgent);
     }
 
     public static string NetGetCodeByLoader(

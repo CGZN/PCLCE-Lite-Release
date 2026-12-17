@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 
 namespace PCL.Core.Utils;
@@ -34,15 +34,6 @@ public static class TimeUtils
     }
 
     /// <summary>
-    ///     获取十进制 Unix 时间戳（秒）。
-    /// </summary>
-    /// <returns>当前时间的 Unix 时间戳。</returns>
-    public static long GetUnixTimestamp()
-    {
-        return DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-    }
-
-    /// <summary>
     ///     将 Unix 时间戳（秒）转换为本地时区的日期时间。
     /// </summary>
     /// <param name="unixTimestamp">Unix 时间戳（秒），表示自 1970-01-01 00:00:00 UTC 起的秒数。</param>
@@ -61,15 +52,5 @@ public static class TimeUtils
         {
             throw new ArgumentOutOfRangeException(nameof(unixTimestamp), "Unix 时间戳超出有效范围。", ex.Message);
         }
-    }
-
-    /// <summary>
-    ///     将 UTC 时间转换为当前时区的时间。
-    /// </summary>
-    /// <param name="utcDate">UTC 日期时间。</param>
-    /// <returns>转换后的本地日期时间。</returns>
-    public static DateTimeOffset ToLocalTime(DateTimeOffset utcDate)
-    {
-        return utcDate.ToLocalTime();
     }
 }

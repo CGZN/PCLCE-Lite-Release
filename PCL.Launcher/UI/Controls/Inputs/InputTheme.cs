@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using PCL.Core.Logging;
@@ -17,11 +17,8 @@ internal static class InputTheme
     internal const string AccentKey = "ColorBrush3";
     internal const string AccentHoverKey = "ColorBrush4";
     internal const string AccentLightKey = "ColorBrush7";
-    internal const string ItemHoverKey = "ColorBrushBg1";
     internal const string ItemCheckedKey = "ColorBrush7";
     internal const string CardKey = "ColorBrushWhite";
-    internal const string CardBorderKey = "ColorBrushGray6";
-    internal const string DividerKey = "ColorBrushGray5";
     internal const string IdleBorderKey = "ColorBrushBg0";
     internal const string IdleBackgroundKey = "ColorBrushHalfWhite";
     internal const string DisabledBorderKey = "ColorBrushGray5";
@@ -105,11 +102,6 @@ internal static class InputTheme
         return Brush(element, AccentLightKey, Brushes.AliceBlue);
     }
 
-    public static IBrush ItemHover(StyledElement element)
-    {
-        return Brush(element, ItemHoverKey, Brushes.Transparent);
-    }
-
     public static IBrush ItemChecked(StyledElement element)
     {
         return Brush(element, ItemCheckedKey, Brushes.AliceBlue);
@@ -118,16 +110,6 @@ internal static class InputTheme
     public static IBrush Card(StyledElement element)
     {
         return Brush(element, CardKey, Brushes.White);
-    }
-
-    public static IBrush CardBorder(StyledElement element)
-    {
-        return Brush(element, CardBorderKey, Brushes.LightGray);
-    }
-
-    public static IBrush Divider(StyledElement element)
-    {
-        return Brush(element, DividerKey, Brushes.LightGray);
     }
 
     public static IBrush Error(StyledElement element)
@@ -163,18 +145,6 @@ internal static class InputTheme
     public static Color ColorOf(IBrush? brush, Color fallback)
     {
         return brush is ISolidColorBrush solid ? solid.Color : fallback;
-    }
-
-    /// <summary>
-    ///     返回同色相的半透明画刷，用于需要固定透明度的状态底色。
-    /// </summary>
-    public static IBrush WithAlpha(IBrush? brush, byte alpha)
-    {
-        if (brush is ISolidColorBrush solid)
-            return new SolidColorBrush(
-                Color.FromArgb(alpha, solid.Color.R, solid.Color.G, solid.Color.B));
-
-        return Brushes.Transparent;
     }
 
     public static void LogDebug(Exception ex, string message)

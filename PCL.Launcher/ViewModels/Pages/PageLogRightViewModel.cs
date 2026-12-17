@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
@@ -122,20 +122,6 @@ public partial class PageLogRightViewModel : ViewModelBase
     {
         IsKillEnabled = false;
         IsExportStackDumpEnabled = false;
-    }
-
-    /// <summary>按级别与最大行数过滤日志；当前页面未暴露级别筛选 UI，保留给命令/宿主复用。</summary>
-    public static IReadOnlyList<PageLogLeft.LogLine> FilterLines(
-        IEnumerable<PageLogLeft.LogLine> source,
-        GameLogLevel? level = null)
-    {
-        var filtered = level is null
-            ? source
-            : source.Where(line => line.Level == level);
-        var max = PageLogLeft.GetMaxLogCount();
-        return max == ulong.MaxValue
-            ? filtered.ToList()
-            : filtered.TakeLast((int)Math.Min(max, int.MaxValue)).ToList();
     }
 
     /// <summary>清空当前缓冲区；返回是否确实清空了内容。</summary>

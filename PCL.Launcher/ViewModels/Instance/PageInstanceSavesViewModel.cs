@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -41,8 +41,6 @@ public partial class PageInstanceSavesViewModel : ViewModelBase
     public McInstance? Instance { get; private set; }
 
     public ObservableCollection<SaveEntry> Saves { get; } = [];
-
-    public IReadOnlyList<SaveEntry> VisibleSaves => Saves;
 
     public string WorldPath =>
         string.IsNullOrEmpty(Instance?.PathIndie)
@@ -156,16 +154,6 @@ public partial class PageInstanceSavesViewModel : ViewModelBase
                 SaveSortMethod.ModifyTime => "Instance.Saves.SortModifyTime",
                 _ => "Instance.Saves.SortFileName"
             });
-    }
-
-    public IReadOnlyList<string> GetSortNames()
-    {
-        return
-        [
-            GetSortName(SaveSortMethod.FileName),
-            GetSortName(SaveSortMethod.CreateTime),
-            GetSortName(SaveSortMethod.ModifyTime)
-        ];
     }
 
     public void ApplySearchAndSort()

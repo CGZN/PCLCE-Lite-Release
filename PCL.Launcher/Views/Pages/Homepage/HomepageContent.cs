@@ -6,8 +6,8 @@ using PCL.Network;
 namespace PCL.Views.Pages.Homepage;
 
 /// <summary>
-/// 主页内容的解析结果：描述当前配置下主页应当展示什么，以及内容来自哪里。 运行时 XAML 主页在 <see cref="Xaml" /> 中携带原始内容，由 WPF
-/// 兼容渲染器 或 AXAML 运行时加载器转换；联网主页在没有缓存时返回 <see cref="IsLoading" />， 由界面层清空旧页并等待后台下载。
+/// 主页内容的解析结果：描述当前配置下主页应当展示什么，以及内容来自哪里。 运行时 XAML 主页在 <see cref="Xaml" /> 中携带原始内容，由旧版 WPF XAML
+/// 兼容渲染器或 AXAML 运行时加载器转换；联网主页在没有缓存时返回 <see cref="IsLoading" />， 由界面层清空旧页并等待后台下载。
 /// </summary>
 public sealed record HomepageContent
 {

@@ -1,45 +1,12 @@
-namespace PCL;
+﻿namespace PCL;
 
 /// <summary>按 Forge/NeoForge Maven 区间或 Fabric/Quilt SemVer 谓词求值版本约束。</summary>
 public static class McConstraintMatcher
 {
-    /// <summary>
-    ///     某内嵌副本相对当前实例 MC 版本的匹配类型（用于多版本 wrapper 折叠时标记当前副本）。
-    ///     数值顺序即代表副本选择的优先级。
-    /// </summary>
-    public enum MatchKind
-    {
-        None, // 无从判断（拿不到实例版本）
-        Incompatible, // 有实例版本，此副本声明的范围不含它
-        NoConstraint, // 副本无 MC 约束：任意版本均会加载，但无从"精确匹配"（优先于不兼容、低于范围命中）
-        Range, // 声明的版本范围覆盖当前实例
-        Exact // 文件名/版本号里精确出现当前实例版本
-    }
-
     private static bool IsForgeLike(string loaderType)
     {
         return string.Equals(loaderType, "Forge", StringComparison.OrdinalIgnoreCase)
             || string.Equals(loaderType, "NeoForge", StringComparison.OrdinalIgnoreCase);
-    }
-
-    /// <summary>
-    ///     判断内嵌副本在 <paramref name="instanceMc" /> 下的匹配类型：精确命中(文件名/版本含该版本词) &gt;
-    ///     范围覆盖(约束满足) &gt; 无约束(恒加载) &gt; 不兼容。用于多版本 wrapper 选出当前实例会加载的那份并标记。
-    /// </summary>
-    public static MatchKind Match(
-        string fileName,
-        string version,
-        string constraint,
-        string loaderType,
-        string instanceMc)
-    {
-        if (string.IsNullOrWhiteSpace(instanceMc)) return MatchKind.None;
-        if (ContainsVersionToken(fileName, instanceMc) || ContainsVersionToken(version, instanceMc))
-            return MatchKind.Exact;
-        if (string.IsNullOrWhiteSpace(constraint)) return MatchKind.NoConstraint;
-        return Satisfies(constraint, loaderType, instanceMc)
-            ? MatchKind.Range
-            : MatchKind.Incompatible;
     }
 
     /// <summary>

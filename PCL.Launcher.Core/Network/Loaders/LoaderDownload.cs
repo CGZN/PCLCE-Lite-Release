@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 
 namespace PCL.Network.Loaders;
 
@@ -23,10 +23,6 @@ public class LoaderDownload : Loading.LoaderBase
             State >= LoadState.Finished ? 1 :
             files.Any() ? files.Average(file => file.Progress) : 0;
         set => throw new Exception("文件下载不允许指定进度");
-    }
-
-    public void RefreshStat()
-    {
     }
 
     public override void Start(object input = null, bool isForceRestart = false)
@@ -216,18 +212,6 @@ public class LoaderDownload : Loading.LoaderBase
         }
 
         NetFacade.NetManager.Finish(this);
-    }
-
-    public void OnFileFail(DownloadFile file)
-    {
-        var errors = file.Errors;
-        OnFail(
-            errors.Count > 0
-                ? errors.ToList()
-                : new List<Exception>
-                {
-                    new($"文件下载失败：{file.LocalPath}")
-                });
     }
 
     public void OnFail(List<Exception> exList)

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Presenters;
@@ -9,6 +9,8 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using FluentValidation;
+using PCL.Core.App;
+using PCL.Core.UI.Theme;
 using Path = Avalonia.Controls.Shapes.Path;
 
 namespace PCL.UI.Controls;
@@ -62,10 +64,10 @@ public class MyComboBox : ComboBox
         DropDownOpened += MyComboBox_DropDownOpened;
         DropDownClosed += MyComboBox_DropDownClosed;
         SelectionChanged += MyComboBox_SelectionChanged;
-        PointerPressed += (_, _) =>
+        PointerPressed += (_, e) =>
         {
             NotifyPointerActivity();
-            _isMouseDown = true;
+            _isMouseDown = e.GetCurrentPoint(this).Properties.IsLeftButtonPressed;
             RefreshColor();
         };
         PointerReleased += (_, _) =>
@@ -123,37 +125,11 @@ public class MyComboBox : ComboBox
     }
 
     /// <summary>
-    ///     模板中的可编辑文本框；模板未就绪或不是 MyTextBox 时为 <c>null</c>。
-    /// </summary>
-    public MyTextBox? EditableTextBox => _editableTextBox as MyTextBox;
-
-    /// <summary>
-    ///     可编辑文本是否通过校验；不可编辑或模板未就绪时视为通过。
-    /// </summary>
-    public bool IsValidated =>
-        !IsEditable || _editableTextBox is not MyTextBox editable || editable.IsValidated;
-
-    /// <summary>
-    ///     可编辑文本的校验结果；没有错误或不可编辑时为空字符串。
-    /// </summary>
-    public string ValidateResult =>
-        IsEditable && _editableTextBox is MyTextBox editable
-            ? editable.ValidateResult
-            : string.Empty;
-
-    /// <summary>
     ///     当前是否由键盘导航决定列表项高亮。
     ///     Avalonia 的 <see cref="ComboBoxItem" /> 没有 WPF 的 IsHighlighted，
     ///     这里用焦点（键盘）与指针状态近似：键盘模式下高亮跟随焦点项，指针模式下跟随悬停项。
     /// </summary>
     internal bool IsKeyboardNavigation { get; private set; }
-
-    /// <summary>
-    ///     模板中的内容宿主；模板未就绪时为 <c>null</c>。
-    /// </summary>
-    public ContentPresenter? ContentPresenter =>
-        _contentPresenter ??=
-            this.GetVisualDescendants().OfType<ContentPresenter>().FirstOrDefault();
 
     private void StopAnimations()
     {
@@ -184,15 +160,6 @@ public class MyComboBox : ComboBox
     }
 
     /// <summary>
-    ///     重新执行可编辑文本的校验；不可编辑时不执行。
-    /// </summary>
-    public void Validate()
-    {
-        if (IsEditable)
-            (_editableTextBox as MyTextBox)?.Validate();
-    }
-
-    /// <summary>
     ///     下拉框文本改变（可编辑模式下由内部文本框转发）。
     /// </summary>
     public event TextChangedEventHandler? TextChanged;
@@ -216,6 +183,8 @@ public class MyComboBox : ComboBox
         _contentPresenter = e.NameScope.Find("PART_ContentPresenter") as ContentPresenter
             ?? this.GetVisualDescendants().OfType<ContentPresenter>().FirstOrDefault();
         _popup = e.NameScope.Find<Popup>("PART_Popup");
+        if (_popup is not null)
+            _popup.OverlayInputPassThroughElement = this;
         _dropDownGlyph = e.NameScope.Find<Path>("DropDownGlyph");
         RefreshGlyphRotation(false);
 
@@ -538,6 +507,28 @@ public class MyComboBox : ComboBox
         TextChanged?.Invoke(sender ?? this, e);
     }
 
+    protected override void OnPointerPressed(PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
+            base.OnPointerPressed(e);
+    }
+
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        if (e.InitialPressMouseButton != MouseButton.Right)
+            base.OnPointerReleased(e);
+    }
+
+    public override bool UpdateSelectionFromEvent(Control container, RoutedEventArgs eventArgs)
+    {
+        var isRightButton = eventArgs is PointerEventArgs
+        {
+            Properties.PointerUpdateKind: PointerUpdateKind.RightButtonPressed
+            or PointerUpdateKind.RightButtonReleased
+        };
+        return !isRightButton && base.UpdateSelectionFromEvent(container, eventArgs);
+    }
+
     // 容器
 
     private static readonly FuncTemplate<Panel?> InlineItemsPanel = new(() => new StackPanel());
@@ -606,18 +597,26 @@ public class MyComboBox : ComboBox
     {
         base.OnAttachedToVisualTree(e);
         ActualThemeVariantChanged += OnActualThemeVariantChanged;
+        // 仅切换主题色（不改深浅模式）时不会触发 ActualThemeVariantChanged，需监听 ColorThemeChanged
+        ThemeService.ColorThemeChanged += OnColorThemeChanged;
         RefreshColor(false);
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         ActualThemeVariantChanged -= OnActualThemeVariantChanged;
+        ThemeService.ColorThemeChanged -= OnColorThemeChanged;
         DetachPopupOpacity();
         StopAnimations();
         base.OnDetachedFromVisualTree(e);
     }
 
     private void OnActualThemeVariantChanged(object? sender, EventArgs e)
+    {
+        RefreshColor(false);
+    }
+
+    private void OnColorThemeChanged(ColorTheme theme)
     {
         RefreshColor(false);
     }

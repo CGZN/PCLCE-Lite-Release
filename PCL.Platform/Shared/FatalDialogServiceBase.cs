@@ -1,5 +1,4 @@
-using System.Diagnostics;
-using System.Text;
+﻿using System.Text;
 using PCL.Core.App.IoC;
 using PCL.Core.Platform;
 
@@ -73,11 +72,6 @@ public abstract class FatalDialogServiceBase : IFatalDialogService
         }
     }
 
-    internal static bool NeedsTextFile(string message)
-    {
-        return message.Length > MaxInlineTextLength;
-    }
-
     /// <summary>将超长消息压缩到可直接放进命令行/环境变量的长度，同时保留首尾内容。</summary>
     internal static string TruncateForInlineDisplay(string message)
     {
@@ -90,67 +84,5 @@ public abstract class FatalDialogServiceBase : IFatalDialogService
             + "…"
             + Environment.NewLine
             + message[^tailLength..];
-    }
-
-    internal static bool WithTempFile(string message, Func<string, bool> action)
-    {
-        var path = Path.Combine(
-            Path.GetTempPath(),
-            $"pcl-ce-crash-{Environment.ProcessId}-{Guid.NewGuid():N}.txt");
-
-        try
-        {
-            File.WriteAllText(path, message, new UTF8Encoding(false));
-            return action(path);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"[FatalDialog] 写入临时崩溃文本失败：{ex}");
-            return false;
-        }
-        finally
-        {
-            try
-            {
-                File.Delete(path);
-            }
-            catch (Exception)
-            {
-                // ignored
-            }
-        }
-    }
-
-    internal static bool RunAndWait(
-        string fileName,
-        IReadOnlyList<string> arguments,
-        IReadOnlyDictionary<string, string>? environment = null)
-    {
-        try
-        {
-            var startInfo = new ProcessStartInfo
-            {
-                FileName = fileName,
-                UseShellExecute = false,
-                CreateNoWindow = true
-            };
-
-            foreach (var argument in arguments)
-                startInfo.ArgumentList.Add(argument);
-
-            if (environment is not null)
-                foreach (var pair in environment)
-                    startInfo.Environment[pair.Key] = pair.Value;
-
-            using var process = Process.Start(startInfo);
-            if (process is null) return false;
-
-            process.WaitForExit();
-            return true;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
     }
 }

@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
@@ -102,6 +102,7 @@ internal static class InputAnimation
         string name,
         IEasing? ease)
     {
+        AnimationService.CancelAnimationByName(name);
         var delta = targetColor - ReadColor(target, property);
         if (Math.Abs(delta.A) < 0.001d
             && Math.Abs(delta.R) < 0.001d
@@ -137,55 +138,6 @@ internal static class InputAnimation
 
         AnimationService.CancelAnimationByName(name);
         target.Opacity = value;
-    }
-
-    /// <summary>宽度过渡；不可动画时直接赋终值。</summary>
-    internal static void Width(
-        Control target,
-        double value,
-        int time,
-        string name,
-        bool animate = true,
-        IEasing? ease = null)
-    {
-        if (animate && CanAnimate(target))
-        {
-            var delta = value - (double.IsNaN(target.Width) ? target.Bounds.Width : target.Width);
-            if (Math.Abs(delta) < 0.0001d)
-                return;
-            AnimationService.Run(
-                new WidthAnimation(target, delta, time, 0, ease),
-                name);
-            return;
-        }
-
-        AnimationService.CancelAnimationByName(name);
-        target.Width = value;
-    }
-
-    /// <summary>水平位移过渡（左对齐控件按左边距处理）；不可动画时直接赋终值。</summary>
-    internal static void X(
-        Control target,
-        double value,
-        int time,
-        string name,
-        bool animate = true,
-        IEasing? ease = null)
-    {
-        if (animate && CanAnimate(target))
-        {
-            var delta = value - target.Margin.Left;
-            if (Math.Abs(delta) < 0.0001d)
-                return;
-            AnimationService.Run(
-                new XAnimation(target, delta, time, 0, ease),
-                name);
-            return;
-        }
-
-        AnimationService.CancelAnimationByName(name);
-        var margin = target.Margin;
-        target.Margin = new Thickness(value, margin.Top, margin.Right, margin.Bottom);
     }
 
     /// <summary>渲染缩放过渡；不可动画时直接赋终值。</summary>

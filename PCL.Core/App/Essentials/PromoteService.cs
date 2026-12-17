@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -28,21 +28,6 @@ public sealed class PromoteOperationAttribute(string name) : Attribute;
 [LifecycleScope("promote", "提权服务", false)]
 public sealed partial class PromoteService
 {
-    private static Process? _promoteProcess;
-    private static NamedPipeServerStream? _promotePipeServer;
-
-    private static readonly ConcurrentQueue<PromoteOperation> _PendingOperations = [];
-
-    private readonly record struct PromoteOperation(
-        string Command,
-        Action<string?>? Callback,
-        bool DetailLog);
-
-    /// <summary>
-    /// 提权进程是否正在运行。
-    /// </summary>
-    public static bool IsPromoteProcessRunning => _promoteProcess is not null;
-
     /// <summary>
     /// 当前进程是否是提权进程。
     /// </summary>
@@ -130,12 +115,9 @@ public sealed partial class PromoteService
     private static void _PerformAsPromoteProcess(string identifier)
     {
         Context.Info("正在连接提权通信管道");
-        // Windows 传入主进程 PID，其他平台传入管道名
-        var pipeName = OperatingSystem.IsWindows()
-            ? _GetPromotePipeName(int.Parse(identifier))
-            : identifier;
-        var process = Process.GetProcessById(
-            int.Parse(pipeName[(pipeName.LastIndexOf('@') + 1)..]));
+        var processId = int.Parse(identifier);
+        var pipeName = _GetPromotePipeName(processId);
+        var process = Process.GetProcessById(processId);
         // 验证来源
         var mainProcessPath = Path.GetFullPath(process.MainModule!.FileName);
         if (!string.Equals(
@@ -169,115 +151,6 @@ public sealed partial class PromoteService
             writer.Flush();
             Context.Trace("返回成功");
         }
-    }
-
-    private static readonly AutoResetEvent _ActivateEvent = new(false);
-
-    // 主进程: 管道连接回调
-    private static bool _PromotePipeCallback(
-        StreamReader reader,
-        StreamWriter writer,
-        Process? client)
-    {
-        while (IsPromoteProcessRunning)
-        {
-            if (!_PendingOperations.TryDequeue(out var operation))
-            {
-                _ActivateEvent.WaitOne();
-                continue;
-            }
-
-            var command = operation
-                .Command.Replace("\r\n", " ")
-                .Replace('\n', ' ')
-                .Replace('\r', ' ');
-            var commandLog = operation.DetailLog ? command : _ShortenString(command);
-            Context.Debug($"正在执行: {commandLog}");
-            writer.WriteLine(command);
-            writer.Flush();
-            var result = reader.ReadLine();
-            if (result is null)
-            {
-                Context.Warn("管道输入流已结束");
-                break;
-            }
-
-            var resultLog = operation.DetailLog ? result : _ShortenString(result);
-            Context.Trace($"执行结果: {resultLog}");
-            if (result == OperationErrEmpty) result = null;
-            operation.Callback?.Invoke(result);
-        }
-
-        return false;
-    }
-
-    // 主进程: 初始化提权后台服务
-    private static bool _StartPromoteProcess()
-    {
-        // 启动提权进程
-        _promoteProcess = OperatingSystem.IsWindows()
-            ? ProcessInterop.Start(
-                Basics.ExecutablePath,
-                $"promote {Basics.CurrentProcessId}",
-                true)
-            : ProcessInterop.StartAsAdmin(
-                Basics.ExecutablePath,
-                $"--promote {_GetPromotePipeName(Basics.CurrentProcessId)}");
-        if (_promoteProcess is null)
-        {
-            Context.Warn("提权进程启动失败");
-            return false;
-        }
-
-        var promoteProcess = _promoteProcess;
-        promoteProcess.Exited += (_, _) => _promoteProcess = null;
-        if (!OperatingSystem.IsWindows())
-        {
-            // pkexec 在 polkit 拒绝授权时会立即退出，记录退出码方便排查
-            promoteProcess.EnableRaisingEvents = true;
-            promoteProcess.Exited += (_, _) => Context.Warn(
-                $"提权进程已退出（退出码 {promoteProcess.ExitCode}），可能是 polkit 授权被拒绝");
-        }
-
-        // 启动提权通信管道服务端
-        _promotePipeServer ??= PipeComm.StartPipeServer(
-            "Promote",
-            _GetPromotePipeName(Basics.CurrentProcessId),
-            _PromotePipeCallback,
-            () => _promotePipeServer = null,
-            true,
-            OperatingSystem.IsWindows() ? [promoteProcess.Id] : null);
-        return true;
-    }
-
-    /// <summary>
-    /// 向等待区添加操作。
-    /// </summary>
-    /// <param name="command">操作命令</param>
-    /// <param name="callback">结果返回后的回调</param>
-    /// <param name="detailLog">指定是否打印详细日志，若为 <c>false</c>，则日志仅保留前 40 或 15 字符（取决于是否为调试构建）</param>
-    public static void Append(
-        string command,
-        Action<string?>? callback = null,
-        bool detailLog = true)
-    {
-        _PendingOperations.Enqueue(new PromoteOperation(command, callback, detailLog));
-    }
-
-    /// <summary>
-    /// 尝试启动提权进程并开始执行操作。
-    /// </summary>
-    /// <returns>是否成功开始执行，若提权进程启动失败则为 <c>false</c></returns>
-    public static bool Activate()
-    {
-        if (!IsPromoteProcessRunning && !_StartPromoteProcess())
-        {
-            _PendingOperations.Clear();
-            return false;
-        }
-
-        _ActivateEvent.Set();
-        return true;
     }
 
     private static readonly Dictionary<string, Process> _RunningProcesses = new();
@@ -356,9 +229,7 @@ public sealed partial class PromoteService
     private static void _Start()
     {
         var args = Basics.CommandLineArguments;
-        var isPromoteProcess = OperatingSystem.IsWindows()
-            ? args is ["promote", _]
-            : args is ["--promote", _];
+        var isPromoteProcess = args is ["promote", _];
         if (isPromoteProcess)
         {
             Context.Info("当前进程为提权进程");
@@ -388,19 +259,4 @@ public sealed partial class PromoteService
         }
     }
 
-    [LifecycleStop]
-    private static void _Stop()
-    {
-        if (_promotePipeServer is not null)
-        {
-            Context.Debug("正在结束提权管道服务");
-            _promotePipeServer.Dispose();
-        }
-
-        if (_promoteProcess is not null && !_promoteProcess.WaitForExit(3000))
-        {
-            Context.Debug("正在结束提权进程");
-            ProcessInterop.Kill(_promoteProcess, 0, true);
-        }
-    }
 }

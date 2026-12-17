@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
@@ -35,12 +35,6 @@ internal static class ContainerAnimation
         return brush is ISolidColorBrush
             ? new NColor(brush)
             : new NColor(0d, 0d, 0d, 0d);
-    }
-
-    /// <summary>按资源键取页面主题画刷并转成可插值的颜色。</summary>
-    internal static NColor ThemeColor(StyledElement element, string key, IBrush fallback)
-    {
-        return ColorOf(ContainerTheme.Brush(element, key, fallback));
     }
 
     /// <summary>确保控件使用 <see cref="ScaleTransform" />，返回可读写的缩放对象。</summary>

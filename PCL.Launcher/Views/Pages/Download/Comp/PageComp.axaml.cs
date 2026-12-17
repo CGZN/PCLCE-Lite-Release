@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -15,7 +15,6 @@ namespace PCL.Views.Pages.Download;
 /// </summary>
 public partial class PageComp : UserControl
 {
-    public const int PageSize = PageCompViewModel.PageSize;
 
     private IReadOnlyList<CompCategoryTag> _categoryTags = [];
 
@@ -84,21 +83,6 @@ public partial class PageComp : UserControl
         }
     }
 
-    public string? TargetGameVersion => ViewModel.TargetGameVersion;
-
-    public Comp.CompLoaderType TargetModLoader => ViewModel.TargetModLoader;
-
-    public bool SupportCurseForge
-    {
-        get => ViewModel.SupportCurseForge;
-        set
-        {
-            if (ViewModel.SupportCurseForge == value) return;
-            ViewModel.SupportCurseForge = value;
-            if (IsInitialized) ApplySourceVisibility();
-        }
-    }
-
     public bool SupportModrinth
     {
         get => ViewModel.SupportModrinth;
@@ -123,10 +107,6 @@ public partial class PageComp : UserControl
     internal Loading.LoaderBase PageLoader => ViewModel.Loader!;
 
     internal bool IsInitialized { get; private set; }
-
-    public string? SelectedGameVersion => ViewModel.SelectedGameVersion;
-
-    public Comp.CompLoaderType SelectedModLoader => ViewModel.SelectedModLoader;
 
     public event Action<CompDetailParameter>? CompDetailRequested;
 

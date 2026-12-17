@@ -165,7 +165,6 @@ public static partial class GameDownload
                     });
             }
 
-
             loader.output = new DlLiteLoaderListResult
             {
                 isOfficial = false,
@@ -200,11 +199,6 @@ public static partial class GameDownload
         ///     获取到的数据。
         /// </summary>
         public List<DlLiteLoaderListEntry> Value;
-
-        /// <summary>
-        ///     官方源的失败原因。若没有则为 Nothing。
-        /// </summary>
-        public Exception officialError;
     }
 
     public class DlLiteLoaderListEntry(

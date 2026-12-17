@@ -1,6 +1,6 @@
 namespace PCL.Core.Platform;
 
-/// <summary>启动脚本的平台相关生成与权限设置。</summary>
+/// <summary>启动脚本的生成与可执行权限设置。</summary>
 public interface ILaunchScriptService
 {
     string FileExtension { get; }

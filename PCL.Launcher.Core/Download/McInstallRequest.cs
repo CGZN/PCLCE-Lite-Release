@@ -1,4 +1,4 @@
-namespace PCL;
+﻿namespace PCL;
 
 /// <summary>
 ///     合并安装请求。所有字段描述“用户想安装什么”，组合合法性与前置条件由
@@ -119,28 +119,6 @@ public class McInstallRequest
         || neoForgeVersion is not null
         || cleanroomEntry is not null
         || cleanroomVersion is not null;
-
-    /// <summary>是否请求了任意一个主加载器（Forge / NeoForge / Cleanroom / Fabric / Legacy Fabric / LabyMod）。</summary>
-    public bool HasMainLoader =>
-        forgeEntry is not null
-        || forgeVersion is not null
-        || neoForgeEntry is not null
-        || neoForgeVersion is not null
-        || cleanroomEntry is not null
-        || cleanroomVersion is not null
-        || fabricVersion is not null
-        || legacyFabricVersion is not null
-        || labyModCommitRef is not null;
-
-    /// <summary>是否请求了任意一个加载器或附属组件。</summary>
-    public bool HasAnyLoader =>
-        HasMainLoader
-        || liteLoaderEntry is not null
-        || optiFineEntry is not null
-        || optiFineVersion is not null
-        || fabricApi is not null
-        || legacyFabricApi is not null
-        || optiFabric is not null;
 
     /// <summary>
     ///     该安装是否会以“模组”形式放置 OptiFine，而不是运行 OptiFine 安装器。

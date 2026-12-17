@@ -4,7 +4,7 @@ using PCL.Core.Logging;
 
 namespace PCL.UI.SystemIntegration;
 
-internal sealed class WindowsTaskbarProgress : ITaskbarProgressBackend
+internal sealed class WindowsTaskbarProgress
 {
     public static readonly WindowsTaskbarProgress Instance = new();
 

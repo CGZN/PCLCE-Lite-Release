@@ -1,4 +1,4 @@
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 using PCL.Core.App;
 using PCL.Core.IO.Storage.Cache.Model;
 using System;
@@ -12,7 +12,6 @@ using System.Threading;
 using System.Threading.Tasks;
 
 namespace PCL.Core.IO.Storage.Cache;
-
 
 /// <summary>
 /// A cache service that provides asynchronous methods to store and retrieve data with support for expiration, tagging, grouping, and priority.<br/>
@@ -38,7 +37,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         PropertyNameCaseInsensitive = true,
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
     };
-
 
     public CacheService()
     {
@@ -71,7 +69,6 @@ public class CacheService : ICacheService, IAsyncDisposable
     {
         Directory.CreateDirectory(_options.FileCacheRoot);
         Directory.CreateDirectory(Path.GetDirectoryName(_options.DatabasePath)!);
-
 
         await _schemaManager.EnsureCurrentSchemaAsync().ConfigureAwait(false);
 
@@ -207,7 +204,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         return await _db.DeleteAsync(key, CancellationToken.None).ConfigureAwait(false);
     }
 
-
     /// <inheritdoc/>
     public async Task<string?> GetCachedFilePathAsync(string key)
     {
@@ -247,7 +243,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         return hash;
     }
 
-
     /// <inheritdoc/>
     public async Task<int> DeleteByGroupAsync(string groupName)
     {
@@ -284,7 +279,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         _eviction.CheckThreshold();
         return count;
     }
-
 
     /// <inheritdoc/>
     public async Task<CacheStats> GetStatsAsync()
@@ -323,8 +317,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         await using var cmd = conn.CreateCommand();
         cmd.CommandText = """
                           DELETE FROM cache_entries;
-                          DELETE FROM instance_cache;
-                          DELETE FROM component_cache;
                           VACUUM;
                           """;
         await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
@@ -336,16 +328,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         _ThrowIfNotReady();
         return _db.CompactAsync(CancellationToken.None);
     }
-
-    #region Event
-
-    public event EventHandler<CacheEntryEvictedEventArgs>? EntryEvicted;
-
-    internal void OnEntryEvicted(CacheEntryEvictedEventArgs args)
-        => EntryEvicted?.Invoke(this, args);
-
-    #endregion
-
 
     #region Helper
 
@@ -388,37 +370,6 @@ public class CacheService : ICacheService, IAsyncDisposable
         var hash = SHA256.HashData(data);
         return Convert.ToHexString(hash).ToLowerInvariant();
     }
-
-    #endregion
-
-    #region Instance/Component
-
-    public Task UpsertInstanceAsync(InstanceCacheRow row, CancellationToken ct = default)
-        => _db.UpsertInstanceAsync(row, ct);
-
-    public Task<InstanceCacheRow?> LookupInstanceAsync(string instancePath, CancellationToken ct = default)
-        => _db.LookupInstanceAsync(instancePath, ct);
-
-    public Task DeleteInstanceAsync(string instancePath, CancellationToken ct = default)
-        => _db.DeleteInstanceAsync(instancePath, ct);
-
-    public Task UpsertComponentAsync(ComponentCacheRow row, CancellationToken ct = default)
-        => _db.UpsertComponentAsync(row, ct);
-
-    public Task<List<ComponentCacheRow>> GetComponentsByInstanceAsync(
-        string instancePath, string compType, CancellationToken ct = default)
-        => _db.GetComponentsByInstanceAsync(instancePath, compType, ct);
-
-    public Task<ComponentCacheRow?> GetComponentAsync(
-        string instancePath, string compType, string fileName, CancellationToken ct = default)
-        => _db.GetComponentAsync(instancePath, compType, fileName, ct);
-
-    public Task DeleteComponentsByInstanceAsync(string instancePath, CancellationToken ct = default)
-        => _db.DeleteComponentsByInstanceAsync(instancePath, ct);
-
-    public Task<string?> GetComponentScanHashAsync(
-        string instancePath, string compType, CancellationToken ct = default)
-        => _db.GetComponentScanHashAsync(instancePath, compType, ct);
 
     #endregion
 

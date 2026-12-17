@@ -65,11 +65,7 @@ public sealed class ApplicationRuntimeTest
     {
         return new ApplicationServices
         {
-            Platform = new PlatformModule
-            {
-                Kind = PlatformKind.Linux,
-                Capabilities = PlatformCapabilities.Linux
-            },
+            Platform = new PlatformModule(),
             Ui = new UiModule(),
             Services = provider
         };

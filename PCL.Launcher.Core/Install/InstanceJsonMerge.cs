@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Utils;
@@ -74,18 +74,6 @@ internal static class InstanceJsonMerge
         InstallJsonKind.LiteLoader,
         InstallJsonKind.Cleanroom
     ];
-
-    /// <summary>合并一个加载器 Json 并规范化实例 Json。保留给旧调用方使用。</summary>
-    public static void Merge(string instanceFolder, string instanceName, string loaderJsonPath)
-    {
-        var kind = GuessKind(loaderJsonPath);
-        MergeInstall(
-            instanceFolder,
-            instanceName,
-            [new InstallJsonSource(kind, loaderJsonPath)],
-            null,
-            null);
-    }
 
     /// <summary>
     /// 合并全部加载器 Json。顺序与 WPF MergeJson 一致：OptiFine → Forge → NeoForge → Cleanroom →
@@ -176,11 +164,6 @@ internal static class InstanceJsonMerge
                 return;
             arguments.AddRange(SplitMergeArguments(argumentsNode.ToString()));
         }
-    }
-
-    public static void Normalize(string instanceFolder, string instanceName)
-    {
-        MergeInstall(instanceFolder, instanceName, [], null, null);
     }
 
     private static JsonObject ApplyMmcBase(JsonObject vanillaJson, MmcPackInfo? mmcPackInfo)
@@ -397,23 +380,6 @@ internal static class InstanceJsonMerge
             && (segments[0] == "org.lwjgl.lwjgl"
                 || (segments[0] == "org.lwjgl"
                     && segments[2].StartsWith("2.", StringComparison.Ordinal)));
-    }
-
-    private static InstallJsonKind GuessKind(string loaderJsonPath)
-    {
-        var name = Path.GetFileName(loaderJsonPath).ToLowerInvariant();
-
-        return name switch
-        {
-            _ when name.Contains("optifine") => InstallJsonKind.OptiFine,
-            _ when name.Contains("cleanroom") => InstallJsonKind.Cleanroom,
-            _ when name.Contains("neoforge") => InstallJsonKind.NeoForge,
-            _ when name.Contains("forge") => InstallJsonKind.Forge,
-            _ when name.Contains("liteloader") => InstallJsonKind.LiteLoader,
-            _ when name.Contains("legacy-fabric") => InstallJsonKind.LegacyFabric,
-            _ when name.Contains("labymod") => InstallJsonKind.LabyMod,
-            _ => InstallJsonKind.Fabric
-        };
     }
 
     private static string GetKindName(InstallJsonKind kind)

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -22,27 +22,8 @@ public sealed class HintService
     /// <summary>界面层注册的呈现器。</summary>
     public IHintPresenter? Presenter { get; set; }
 
-    public int ActiveCount
-    {
-        get
-        {
-            lock (_lock) return _active.Count;
-        }
-    }
-
-    public int PendingCount
-    {
-        get
-        {
-            lock (_lock) return _pending.Count;
-        }
-    }
-
     /// <summary>显示一条提示。</summary>
     public static void Show(HintRequest request) => Instance.Push(request);
-
-    /// <summary>关闭全部提示。</summary>
-    public static void HideAll() => Instance.ClearAll();
 
     /// <summary>排队一条提示。重复（正文与类型相同）的待显示提示会被忽略，已显示的会被重新强调。</summary>
     public void Push(HintRequest request)
@@ -59,22 +40,6 @@ public sealed class HintService
         UiDispatcher.Post(Pump);
     }
 
-    /// <summary>关闭全部提示。</summary>
-    public void ClearAll()
-    {
-        List<HintViewModel> active;
-        lock (_lock)
-        {
-            _pending.Clear();
-            active = [.. _active];
-        }
-
-        UiDispatcher.Post(() =>
-        {
-            foreach (var hint in active) Presenter?.Dismiss(hint);
-            Presenter?.DismissAll();
-        });
-    }
 
     /// <summary>界面层在提示关闭后回调。</summary>
     internal void OnHintClosed(HintViewModel hint)

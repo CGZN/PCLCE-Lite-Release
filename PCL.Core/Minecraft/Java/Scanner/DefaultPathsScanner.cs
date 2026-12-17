@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using PCL.Core.App;
 using PCL.Core.Logging;
 
@@ -41,53 +40,39 @@ public class DefaultPathsScanner : IJavaScanner
             Paths.Data
         };
 
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        var keyFolders = new[]
         {
-            var keyFolders = new[]
+            "Program Files",
+            "Program Files (x86)"
+        };
+        var drives = DriveInfo
+            .GetDrives()
+            .Where(d => d.DriveType.Equals(DriveType.Fixed) && d.IsReady)
+            .Select(d => d.Name);
+
+        foreach (var drive in drives)
+        {
+            foreach (var folder in keyFolders) roots.Add(Path.Combine(drive, folder));
+
+            // 根目录关键词搜索
+            try
             {
-                "Program Files",
-                "Program Files (x86)"
-            };
-            var drives = DriveInfo
-                .GetDrives()
-                .Where(d => d.DriveType.Equals(DriveType.Fixed) && d.IsReady)
-                .Select(d => d.Name);
+                var rootDirs = Directory
+                    .EnumerateDirectories(drive)
+                    .Where(dir => JavaConsts.MostPossibleKeywords.Any(k =>
+                        Path.GetFileName(dir).Contains(k, StringComparison.OrdinalIgnoreCase)));
 
-            foreach (var drive in drives)
-            {
-                foreach (var folder in keyFolders) roots.Add(Path.Combine(drive, folder));
-
-                // 根目录关键词搜索
-                try
-                {
-                    var rootDirs = Directory
-                        .EnumerateDirectories(drive)
-                        .Where(dir => JavaConsts.MostPossibleKeywords.Any(k =>
-                            Path.GetFileName(dir).Contains(k, StringComparison.OrdinalIgnoreCase)));
-
-                    foreach (var dir in rootDirs)
-                        roots.Add(dir);
-                }
-                catch (UnauthorizedAccessException)
-                {
-                    /* 忽略无权限目录 */
-                }
-                catch (IOException)
-                {
-                    /* 忽略IO错误 */
-                }
+                foreach (var dir in rootDirs)
+                    roots.Add(dir);
             }
-        }
-        else
-        {
-            var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-            var programFilesX86 =
-                Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
-
-            if (!string.IsNullOrEmpty(programFiles) && Directory.Exists(programFiles))
-                roots.Add(programFiles);
-            if (!string.IsNullOrEmpty(programFilesX86) && Directory.Exists(programFilesX86))
-                roots.Add(programFilesX86);
+            catch (UnauthorizedAccessException)
+            {
+                /* 忽略无权限目录 */
+            }
+            catch (IOException)
+            {
+                /* 忽略IO错误 */
+            }
         }
 
         return roots;

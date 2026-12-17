@@ -10,10 +10,10 @@ namespace PCL.Core.Test.Platform;
 public sealed class PlatformServiceRegistrationTest
 {
     [TestMethod]
-    public void LinuxPlatformServicesResolveFromContainer()
+    public void PlatformServicesResolveFromContainer()
     {
         using var provider = new ServiceCollection()
-            .AddPlatformServices(PlatformKind.Linux)
+            .AddPlatformServices()
             .BuildServiceProvider();
 
         Assert.IsNotNull(provider.GetRequiredService<IPlatformPathService>());
@@ -27,47 +27,21 @@ public sealed class PlatformServiceRegistrationTest
         Assert.IsNotNull(provider.GetRequiredService<IExternalCommandRunner>());
         Assert.IsNotNull(provider.GetRequiredService<IElevationService>());
         Assert.IsNotNull(provider.GetRequiredService<IProcessLauncher>());
+        Assert.IsNotNull(provider.GetRequiredService<IGpuPreferenceService>());
+        Assert.IsNotNull(provider.GetRequiredService<ISystemProxyProvider>());
     }
 
     [TestMethod]
-    public void DetectedPlatformServicesResolveFromContainer()
+    public void WindowsMinecraftRulesUseWindowsClassifiers()
     {
-        var kind = PlatformDetector.Detect();
-        using var provider = new ServiceCollection()
-            .AddPlatformServices(kind)
-            .BuildServiceProvider();
-
-        Assert.IsNotNull(provider.GetRequiredService<IPlatformPathService>());
-        Assert.IsNotNull(provider.GetRequiredService<ILaunchScriptService>());
-        Assert.IsNotNull(provider.GetRequiredService<IShellCommandService>());
-        Assert.IsNotNull(provider.GetRequiredService<IProcessEnvironmentService>());
-        Assert.IsNotNull(provider.GetRequiredService<IMinecraftPlatformRules>());
-        Assert.IsNotNull(provider.GetRequiredService<IJavaPlatformInfo>());
-        Assert.IsNotNull(provider.GetRequiredService<IRecycleBinService>());
-        Assert.IsNotNull(provider.GetRequiredService<IRuntimeEnvironmentService>());
-        Assert.IsNotNull(provider.GetRequiredService<IExternalCommandRunner>());
-        Assert.IsNotNull(provider.GetRequiredService<IElevationService>());
-        Assert.IsNotNull(provider.GetRequiredService<IProcessLauncher>());
-    }
-
-    [TestMethod]
-    public void LinuxMinecraftRulesUseLinuxClassifiers()
-    {
-        var rules = new LinuxMinecraftPlatformRules();
+        var rules = new WindowsMinecraftPlatformRules();
 
         Assert.AreSequenceEqual(
             [
-                "natives-linux",
-                "linux-x86_64"
+                "natives-windows",
+                "natives-windows-64",
+                "natives-windows-x86"
             ],
             [.. rules.GetNativeClassifierNames(Architecture.X64)]);
-    }
-
-    [TestMethod]
-    public void OnlyWindowsGameWindowUsesPhysicalPixels()
-    {
-        Assert.IsTrue(new WindowsMinecraftPlatformRules().GameWindowUsesPhysicalPixels);
-        Assert.IsFalse(new LinuxMinecraftPlatformRules().GameWindowUsesPhysicalPixels);
-        Assert.IsFalse(new MacOsMinecraftPlatformRules().GameWindowUsesPhysicalPixels);
     }
 }

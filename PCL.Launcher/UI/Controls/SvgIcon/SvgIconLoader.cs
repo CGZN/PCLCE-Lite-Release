@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Text;
 using Avalonia.Platform;
 using PCL.Core.Logging;
@@ -28,11 +28,6 @@ public static class SvgIconLoader
         var cacheKey = key.Value.ToString();
         return Cache.GetOrAdd(cacheKey, _ => new Lazy<SvgIconModel?>(() => _LoadCore(key.Value)))
             .Value;
-    }
-
-    public static void ClearCache()
-    {
-        Cache.Clear();
     }
 
     private static SvgIconModel? _LoadCore(SvgIconKey key)

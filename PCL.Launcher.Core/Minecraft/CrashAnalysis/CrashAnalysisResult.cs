@@ -1,4 +1,4 @@
-namespace PCL;
+﻿namespace PCL;
 
 internal sealed class CrashAnalysisResult
 {
@@ -23,45 +23,5 @@ internal sealed class CrashAnalysisResult
             existing.AddEvidence(evidence);
 
         existing.ShouldStop |= finding.ShouldStop;
-    }
-
-    public void Add(
-        CrashCause cause,
-        CrashConfidence confidence,
-        IEnumerable<string>? details = null,
-        CrashLogKind? source = null,
-        string? pattern = null,
-        string? displayKind = null,
-        bool shouldStop = false)
-    {
-        Add(
-            new CrashFinding(cause, confidence, ToEvidence(details, source, pattern, displayKind))
-            {
-                ShouldStop = shouldStop
-            });
-    }
-
-    private static IEnumerable<CrashEvidence> ToEvidence(
-        IEnumerable<string>? details,
-        CrashLogKind? source,
-        string? pattern,
-        string? displayKind)
-    {
-        if (details is null)
-            yield break;
-
-        foreach (var detail in details)
-        {
-            if (string.IsNullOrWhiteSpace(detail))
-                continue;
-
-            yield return new CrashEvidence
-            {
-                Value = detail.Trim(),
-                Source = source,
-                Pattern = pattern,
-                DisplayKind = displayKind
-            };
-        }
     }
 }

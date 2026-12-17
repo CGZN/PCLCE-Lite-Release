@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
@@ -60,24 +60,6 @@ public static class StringConvertExtension
 
 public static class StringExtension
 {
-    public static string? ConvertToString(object? obj)
-    {
-        if (obj is null) return null;
-        if (obj is string s) return s;
-
-        var converter = TypeDescriptor.GetConverter(obj.GetType());
-        if (converter.CanConvertTo(typeof(string)))
-        {
-            object? o = converter.ConvertToInvariantString(obj);
-            return o as string;
-        }
-
-        if (obj is IFormattable fmt) return fmt.ToString(null, CultureInfo.InvariantCulture);
-
-        return obj.ToString();
-    }
-
-    public static string? ConvertToString<T>(this T? value) => ConvertToString((object?)value);
 
     private static readonly char[] _B36Map = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ".ToCharArray();
 
@@ -145,48 +127,6 @@ public static class StringExtension
             };
         }
 
-        public string FromB64ToB64UrlSafe() => input.Replace("+", "-").Replace("/", "_");
-        public string FromB64UrlSafeToB64() => input.Replace("-", "+").Replace("_", "/");
-
-        public byte[] FromB64ToBytes()
-        {
-            switch (input.Length % 4)
-            {
-                case 3:
-                    input += "===";
-                    break;
-                case 2:
-                    input += "==";
-                    break;
-                case 1:
-                    input += "=";
-                    break;
-            }
-
-            return Convert.FromBase64String(input);
-        }
-
-        public byte[] FromB64UrlSafeToBytes() => input.FromB64UrlSafeToB64().FromB64ToBytes();
-    }
-
-    extension(string input)
-    {
-
-        public T ParseToEnum<T>() where T : struct, Enum
-        {
-            if (String.IsNullOrWhiteSpace(input))
-            {
-                return (T)(object)0;
-            }
-            else if (int.TryParse(input, out int numericValue))
-            {
-                return (T)(object)numericValue;
-            }
-            else
-            {
-                return Enum.Parse<T>(input, true);
-            }
-        }
     }
 
     extension([NotNullWhen(false)] string? value)
@@ -213,24 +153,6 @@ public static class StringExtension
             => string.IsNullOrEmpty(input) ? (replacement ?? string.Empty) : input;
 
         /// <summary>
-        /// 替换指定文本中的所有换行符。
-        /// </summary>
-        /// <param name="replacement">用于替换的文本</param>
-        /// <returns>替换后的文本</returns>
-        public string ReplaceLineBreak(string replacement = " ")
-            => input?.Replace(RegexPatterns.NewLine, replacement) ?? string.Empty;
-
-        /// <summary>
-        /// 替换指定文本中所有匹配正则表达式的部分。
-        /// </summary>
-        /// <param name="regex">正则表达式</param>
-        /// <param name="replacement">用于替换的文本</param>
-        /// <returns>替换后的文本</returns>
-        [return: NotNullIfNotNull(nameof(input))]
-        public string? Replace(Regex regex, string replacement)
-            => input is null ? null : regex.Replace(input, replacement);
-
-        /// <summary>
         /// 判断指定文本是否能成功匹配正则表达式。
         /// </summary>
         /// <param name="regex">正则表达式</param>
@@ -241,47 +163,12 @@ public static class StringExtension
 
     extension(string str)
     {
-        /// <summary>
-        /// 查找并返回指定文本中所有与正则表达式匹配的部分。
-        /// </summary>
-        public List<string> RegexSearch(Regex regex)
-        {
-            var result = new List<string>();
-            var regexSearchRes = regex.Matches(str);
-            if (regexSearchRes.Count == 0) return result;
-            result.AddRange(from Match item in regexSearchRes select item.Value);
-            return result;
-        }
-
-        /// <summary>
-        /// 判断指定文本是否在 ASCII 范围内。
-        /// </summary>
-        // ReSharper disable once InconsistentNaming
-        public bool IsASCII()
-        {
-            return str.All(c => c < 128);
-        }
 
         public bool StartsWithF(string prefix, bool ignoreCase = false)
             => str.StartsWith(prefix, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
 
         public bool EndsWithF(string suffix, bool ignoreCase = false)
             => str.EndsWith(suffix, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
-
-        public bool ContainsF(string subStr, bool ignoreCase = false)
-            => str.Contains(subStr, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
-
-        public int IndexOfF(string subStr, bool ignoreCase = false)
-            => str.IndexOf(subStr, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
-
-        public int IndexOfF(string subStr, int startIndex, bool ignoreCase = false)
-            => str.IndexOf(subStr, startIndex, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
-
-        public int LastIndexOfF(string subStr, bool ignoreCase = false)
-            => str.LastIndexOf(subStr, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
-
-        public int LastIndexOfF(string subStr, int startIndex, bool ignoreCase = false)
-            => str.LastIndexOf(subStr, startIndex, ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
     }
 
     extension(string hex)

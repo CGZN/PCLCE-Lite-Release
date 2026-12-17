@@ -1,7 +1,7 @@
 namespace PCL.Core.Utils.Secret;
 
 /// <summary>
-///     用户密钥文件的本地保护方案：Windows 使用 DPAPI，其他平台使用机器/用户绑定的 AES-GCM。
+///     用户密钥文件的本地保护方案：使用 Windows DPAPI。
 /// </summary>
 public interface IKeyProtector
 {

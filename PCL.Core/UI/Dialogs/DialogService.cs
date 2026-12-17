@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -30,17 +30,6 @@ public sealed class DialogService : IDialogService
             lock (_lock)
             {
                 return _current is not null || _queue.Count > 0;
-            }
-        }
-    }
-
-    public int PendingCount
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return _queue.Count + (_current is null ? 0 : 1);
             }
         }
     }

@@ -1,4 +1,4 @@
-using PCL.Core.App.Configuration;
+﻿using PCL.Core.App.Configuration;
 
 namespace PCL.Core.App;
 
@@ -55,7 +55,6 @@ public static partial class Config
     {
         [ConfigItem<bool>("SystemDebugMode", false)] public partial bool Enabled { get; set; }
         [ConfigItem<int>("SystemDebugAnim", 9)] public partial int AnimationSpeed { get; set; }
-        [ConfigItem<int>("SystemDebugLinuxProtocol", 0)] public partial int LinuxProtocol { get; set; }
         [ConfigItem<bool>("SystemDebugDelay", false)] public partial bool AddRandomDelay { get; set; }
         [ConfigItem<bool>("SystemDebugSkipCopy", false)] public partial bool DontCopy { get; set; }
 
@@ -63,8 +62,6 @@ public static partial class Config
         ///     启动游戏时不补全实例缺失的文件。
         /// </summary>
         [ConfigItem<bool>("SystemDebugSkipClientDownload", false)] public partial bool SkipClientDownload { get; set; }
-
-        [ConfigItem<bool>("SystemDebugAllowRestrictedFeature", false)] public partial bool AllowRestrictedFeature { get; set; }
     }
 
     /// <summary>
@@ -87,7 +84,6 @@ public static partial class Config
         /// </summary>
         [ConfigGroup("Comp")] partial class CompConfigGroup
         {
-            [ConfigItem<int>("ToolDownloadTranslate", 0)] public partial int NameFormatV1 { get; set; }
             [ConfigItem<int>("ToolDownloadTranslateV2", 1)] public partial int NameFormatV2 { get; set; }
             [ConfigItem<bool>("ToolDownloadIgnoreQuilt", true)] public partial bool IgnoreQuilt { get; set; }
             [ConfigItem<bool>("ToolDownloadAutoInstallDependencies", true)] public partial bool AutoInstallDependencies { get; set; }
@@ -114,20 +110,6 @@ public static partial class Config
     /// </summary>
     [ConfigGroup("Update")] partial class UpdateConfigGroup
     {
-        /// <summary>
-        /// 自动更新行为。
-        /// </summary>
-        [ConfigItem<LauncherAutoUpdateBehavior>("SystemSystemUpdate", LauncherAutoUpdateBehavior.DownloadAndAnnounce, ConfigSource.Local)] public partial LauncherAutoUpdateBehavior UpdateMode { get; set; }
-
-        /// <summary>
-        /// 更新分支。
-        /// </summary>
-        [ConfigItem<UpdateChannel>("SystemUpdateChannel", UpdateChannel.Release, ConfigSource.Local)] public partial UpdateChannel UpdateChannel { get; set; }
-            
-        /// <summary>
-        /// Mirror 酱 CDK。
-        /// </summary>
-        [ConfigItem<string>("SystemMirrorChyanKey", "", ConfigSource.SharedEncrypt)] public partial string MirrorChyanKey { get; set; }
     }
 
     /// <summary>
@@ -151,11 +133,6 @@ public static partial class Config
         [ConfigItem<LauncherTitleType>("UiLogoType", LauncherTitleType.Default, ConfigSource.Local)] public partial LauncherTitleType WindowTitleType { get; set; }
 
         /// <summary>
-        /// macOS 标题栏样式。
-        /// </summary>
-        [ConfigItem<int>("UiMacTitleBarStyle", 0, ConfigSource.Local)] public partial int MacTitleBarStyle { get; set; }
-
-        /// <summary>
         /// 窗口标题文本。
         /// </summary>
         [ConfigItem<string>("UiLogoText", "", ConfigSource.Local)] public partial string WindowTitleCustomText { get; set; }
@@ -176,11 +153,6 @@ public static partial class Config
         [ConfigItem<string>("UiMotdFont", "", ConfigSource.Local)] public partial string MotdFont { get; set; }
 
         /// <summary>
-        /// 详细实例分类。
-        /// </summary>
-        [ConfigItem<bool>("DetailedInstanceClassification", false, ConfigSource.Local)] public partial bool DetailedInstanceClassification {  get; set; }
-
-        /// <summary>
         /// 本地化配置。
         /// </summary>
         [ConfigGroup("Localization", ConfigSource.Local)] partial class LocalizationConfigGroup
@@ -194,11 +166,6 @@ public static partial class Config
             /// UI 展示格式所使用的区域性。auto 表示跟随系统区域格式。
             /// </summary>
             [ConfigItem<string>("UiFormatCulture", "auto")] public partial string FormatCulture { get; set; }
-
-            /// <summary>
-            /// 区域覆盖。auto 表示自动判断。
-            /// </summary>
-            [ConfigItem<string>("UiRegion", "auto")] public partial string Region { get; set; }
         }
 
         /// <summary>
@@ -225,31 +192,6 @@ public static partial class Config
             /// 窗口透明度。
             /// </summary>
             [ConfigItem<int>("UiLauncherTransparent", 600, ConfigSource.Local)] public partial int WindowOpacity { get; set; }
-
-            /// <summary>
-            /// 自定义主题：色相 (H)。
-            /// </summary>
-            [ConfigItem<int>("UiLauncherHue", 180, ConfigSource.Local)] public partial int WindowHue { get; set; }
-
-            /// <summary>
-            /// 自定义主题：饱和度 (S)。
-            /// </summary>
-            [ConfigItem<int>("UiLauncherSat", 80, ConfigSource.Local)] public partial int WindowSat { get; set; }
-
-            /// <summary>
-            /// 自定义主题：明度 (L)。
-            /// </summary>
-            [ConfigItem<int>("UiLauncherLight", 20, ConfigSource.Local)] public partial int WindowLight { get; set; }
-
-            /// <summary>
-            /// 自定义主题：色相渐变。
-            /// </summary>
-            [ConfigItem<int>("UiLauncherDelta", 90, ConfigSource.Local)] public partial int WindowDelta { get; set; }
-
-            /// <summary>
-            /// 传说中的主题选择，但是没卵用。
-            /// </summary>
-            [ConfigItem<int>("UiLauncherTheme", 0, ConfigSource.Local)] public partial int ThemeSelected { get; set; }
         }
 
         /// <summary>
@@ -268,11 +210,6 @@ public static partial class Config
             [ConfigItem<int>("UiBackgroundOpacity", 1000, ConfigSource.Local)] public partial int WallpaperOpacity { get; set; }
 
             /// <summary>
-            /// 旋转。
-            /// </summary>
-            [ConfigItem<int>("UiBackgroundCarousel", 1000, ConfigSource.Local)] public partial int WallpaperCarousel { get; set; }
-
-            /// <summary>
             /// 模糊遮罩。
             /// </summary>
             [ConfigItem<int>("UiBackgroundBlur", 0, ConfigSource.Local)] public partial int WallpaperBlurRadius { get; set; }
@@ -281,11 +218,6 @@ public static partial class Config
             /// 内容裁剪模式。
             /// </summary>
             [ConfigItem<int>("UiBackgroundSuit", 0, ConfigSource.Local)] public partial int WallpaperSuitMode { get; set; }
-
-            /// <summary>
-            /// 视频自动暂停。
-            /// </summary>
-            [ConfigItem<bool>("UiAutoPauseVideo", true, ConfigSource.Local)] public partial bool AutoPauseVideo { get; set; }
         }
 
         /// <summary>
@@ -524,7 +456,7 @@ public static partial class Config
         /// <summary>
         /// 正版登录方式。
         /// </summary>
-        [ConfigItem<int>("LoginMsAuthType", 1)] public partial int LoginMsAuthType { get; set; }
+        [ConfigItem<MicrosoftLoginMethod>("LoginMsAuthType", MicrosoftLoginMethod.DeviceCode)] public partial MicrosoftLoginMethod MsLoginMethod { get; set; }
     }
 
     /// <summary>
@@ -539,7 +471,6 @@ public static partial class Config
         [ConfigItem<int>("VersionAdvanceAssets", 0)] public partial ArgConfig<int> AssetVerifySolutionV1 { get; }
         [ConfigItem<bool>("VersionAdvanceAssetsV2", false)] public partial ArgConfig<bool> DisableAssetVerifyV2 { get; }
         [ConfigItem<bool>("VersionAdvanceJava", false)] public partial ArgConfig<bool> IgnoreJavaCompatibility { get; }
-        [ConfigItem<bool>("VersionAdvanceDisableJlw", false)] public partial ArgConfig<bool> DisableJlwObsolete { get; }
         [ConfigItem<string>("VersionAdvanceRun", "")] public partial ArgConfig<string> PreLaunchCommand { get; }
         [ConfigItem<string>("VersionAdvanceClasspathHead", "")] public partial ArgConfig<string> ClasspathHead { get; }
         [ConfigItem<bool>("VersionAdvanceRunWait", true)] public partial ArgConfig<bool> PreLaunchCommandWait { get; }

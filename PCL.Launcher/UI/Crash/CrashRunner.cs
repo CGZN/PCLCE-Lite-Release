@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using Avalonia.Controls;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -79,8 +79,6 @@ internal sealed class CrashRunner
 
 internal static class CrashPresenter
 {
-    private static readonly CrashResultFormatter Formatter = new();
-    private static readonly CrashReportExporter Exporter = new();
 
     public static async Task OutputAsync(
         CrashAnalysisContext context,

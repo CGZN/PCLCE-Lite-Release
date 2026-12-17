@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
 using PCL.Core.ViewModel;
@@ -8,11 +8,6 @@ namespace PCL;
 /// <summary>资源列表条目的视图模型。负责标题、标签、统计列、tooltip 与收藏状态， 控件本身只负责按照这些状态构建/更新视觉树。</summary>
 public partial class MyCompItemViewModel : ViewModelBase
 {
-    public const string VersionSizeGroup = "CompItemVersion";
-    public const string DownloadSizeGroup = "LabDownload";
-    public const string TimeSizeGroup = "CompItemTime";
-    public const string SourceSizeGroup = "CompItemSource";
-
     private bool _showLoaderDesc = true;
     private bool _showMcVersionDesc = true;
 
@@ -64,22 +59,12 @@ public partial class MyCompItemViewModel : ViewModelBase
 
     public string TitleText => Project?.GetControlTitle(true).Key ?? string.Empty;
 
-    [ObservableProperty] public partial bool UseSharedSizeGroups { get; set; } = true;
-
     public string VersionText =>
         Project is null
             ? string.Empty
             : Project.BuildVersionDescription(_showMcVersionDesc, _showLoaderDesc);
 
     public IReadOnlyList<string> Tags { get; set; } = [];
-
-    public string VersionSharedSizeGroup { get; set; } = VersionSizeGroup;
-
-    public string DownloadSharedSizeGroup { get; set; } = DownloadSizeGroup;
-
-    public string TimeSharedSizeGroup { get; set; } = TimeSizeGroup;
-
-    public string SourceSharedSizeGroup { get; set; } = SourceSizeGroup;
 
     public event Action<MyCompItemViewModel>? ClickRequested;
 
@@ -155,12 +140,6 @@ public partial class MyCompItemViewModel : ViewModelBase
             _showLoaderDesc,
             ShowDownloadButton,
             ShowFavoriteButton);
-    }
-
-    public void PrepareForReuse()
-    {
-        IsVirtualized = true;
-        DescriptionToolTip = null;
     }
 
     public void SetDescriptionToolTip(string? tooltip)

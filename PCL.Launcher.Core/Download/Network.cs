@@ -1,4 +1,4 @@
-using PCL.Core.App;
+﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils;
 using PCL.Network;
@@ -183,31 +183,6 @@ public static partial class GameDownload
         return DlVersionListPreferMojang
             ? officialUrls.Union(mirrorUrls)
             : mirrorUrls.Union(officialUrls);
-    }
-
-    /// <summary>
-    ///     下载 Assets 文件。
-    /// </summary>
-    public static IEnumerable<string> DlSourceAssetsGet(string original)
-    {
-        original = original
-            .Replace(
-                "http://resources.download.minecraft.net",
-                "https://resources.download.minecraft.net");
-        return DlSourceOrder(
-            [original],
-            [
-                original
-                    .Replace(
-                        "https://piston-data.mojang.com",
-                        "https://bmclapi2.bangbang93.com/assets")
-                    .Replace(
-                        "https://piston-meta.mojang.com",
-                        "https://bmclapi2.bangbang93.com/assets")
-                    .Replace(
-                        "https://resources.download.minecraft.net",
-                        "https://bmclapi2.bangbang93.com/assets")
-            ]);
     }
 
     /// <summary>

@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App.Localization;
 using PCL.Core.ViewModel;
 using PCL.Views.Pages.Download;
@@ -15,8 +15,6 @@ public partial class PageInstanceInstallViewModel : ViewModelBase
     public string ActionText => Lang.Text(_actionKey);
 
     [ObservableProperty] public partial bool CanStartInstall { get; set; }
-
-    [ObservableProperty] public partial string CurrentInfo { get; set; } = "";
 
     public string SelectedInfo => _selectedInfoProvider?.Invoke() ?? string.Empty;
 
@@ -37,8 +35,6 @@ public partial class PageInstanceInstallViewModel : ViewModelBase
 
     [ObservableProperty] public partial string VersionName { get; set; } = "";
 
-    [ObservableProperty] public partial string? VersionUrl { get; set; }
-
     internal InstallLoaderSelection Selection { get; } = new();
 
     public void SetAction(string key)
@@ -58,20 +54,5 @@ public partial class PageInstanceInstallViewModel : ViewModelBase
     public void RefreshSelectedInfo()
     {
         OnPropertyChanged(nameof(SelectedInfo));
-    }
-
-    public void ApplySelection(McInstallRequest request)
-    {
-        Selection.ApplyTo(request);
-    }
-
-    public string GetLoaderSuffix()
-    {
-        return Selection.GetSuffix();
-    }
-
-    public string GetSelectionInfo()
-    {
-        return Selection.GetInfo(VersionName);
     }
 }

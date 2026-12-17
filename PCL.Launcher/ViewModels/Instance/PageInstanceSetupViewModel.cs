@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -121,8 +121,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
     public McInstance? Instance { get; private set; }
 
     public bool IsSyncing { get; set; }
-
-    public event Action? ReloadRequested;
 
     public void SetInstance(McInstance? instance)
     {
@@ -413,11 +411,6 @@ public partial class PageInstanceSetupViewModel : ViewModelBase
             return;
         DisableLegacyLog4jFix = value;
         Config.Instance.DisableLegacyLog4jFix[Instance.PathInstance] = value;
-    }
-
-    public void SetUseDebugLog4jOnReload(bool value)
-    {
-        UseDebugLog4j = value;
     }
 
     public void RefreshTitleHint()
@@ -860,8 +853,6 @@ public sealed class JavaOption(
     public string? ToolTip { get; } = toolTip;
 
     public JavaPreference Preference { get; } = preference;
-
-    public JavaEntry? Java { get; } = java;
 
     public bool IsEnabled { get; } = isEnabled;
 

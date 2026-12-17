@@ -24,10 +24,4 @@ public static class WindowsAumidHelper
         key.SetValue("IconBackgroundColor", "FFDDDD");
     }
 
-    public static void UnregisterAumid()
-    {
-        Registry.CurrentUser.DeleteSubKey(
-            string.Concat(@"Software\Classes\AppUserModelId\", Aumid),
-            false);
-    }
 }

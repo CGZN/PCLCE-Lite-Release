@@ -55,36 +55,4 @@ public sealed class RuntimeEnvironmentServiceTest
         }
     }
 
-    [TestMethod]
-    public void LinuxIgnoresTempFolderOnlyInsideAppImageMount()
-    {
-        var previous = Environment.GetEnvironmentVariable("APPDIR");
-        try
-        {
-            var service = new LinuxRuntimeEnvironmentService();
-            var otherTempExe = Path.Combine(Path.GetTempPath(), "Other", "PCL.Launcher.exe");
-
-            Environment.SetEnvironmentVariable("APPDIR", null);
-            CollectionAssert.Contains(service.GetIssues(_TempExe).ToList(), RuntimeEnvironmentIssue.TempFolder);
-
-            Environment.SetEnvironmentVariable("APPDIR", Path.Combine(Path.GetTempPath(), "PCL"));
-            CollectionAssert.DoesNotContain(service.GetIssues(_TempExe).ToList(), RuntimeEnvironmentIssue.TempFolder);
-            CollectionAssert.Contains(service.GetIssues(otherTempExe).ToList(), RuntimeEnvironmentIssue.TempFolder);
-        }
-        finally
-        {
-            Environment.SetEnvironmentVariable("APPDIR", previous);
-        }
-    }
-
-    [TestMethod]
-    public void MacOsIgnoresTempFolderForTranslocatedApp()
-    {
-        var service = new MacOsRuntimeEnvironmentService();
-        var translocated = Path.GetTempPath()
-            + "x/AppTranslocation/0A1B2C3D/d/PCL CE.app/Contents/MacOS/PCL.Launcher";
-
-        CollectionAssert.Contains(service.GetIssues(_TempExe).ToList(), RuntimeEnvironmentIssue.TempFolder);
-        CollectionAssert.DoesNotContain(service.GetIssues(translocated).ToList(), RuntimeEnvironmentIssue.TempFolder);
-    }
 }

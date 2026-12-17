@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -86,12 +86,6 @@ public class FontSelector : ContentControl
                 _comboFont.SelectedItem = targetSelection;
             _isInitializing = false;
         }
-    }
-
-    public int SelectedIndex
-    {
-        get => _comboFont.SelectedIndex;
-        set => _comboFont.SelectedIndex = value;
     }
 
     public event SelectionChangedEventHandler? SelectionChanged;

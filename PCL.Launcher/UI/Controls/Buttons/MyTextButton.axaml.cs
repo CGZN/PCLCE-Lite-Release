@@ -1,4 +1,4 @@
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -68,8 +68,6 @@ public partial class MyTextButton : Label
     private string ColorKey => ButtonAnimation.Name("MyTextButton Color", Uuid);
 
     private string TextKey => ButtonAnimation.Name("MyTextButton Text", Uuid);
-
-    public InlineCollection Inlines => LabText.Inlines!;
 
     public string Text
     {

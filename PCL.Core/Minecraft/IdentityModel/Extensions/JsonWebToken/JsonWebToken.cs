@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security;
@@ -122,38 +122,6 @@ public class JsonWebToken(string token, OpenIdMetadata meta)
     }
 
     /// <summary>
-    /// 读取 Token 头
-    /// </summary>
-    /// <typeparam name="T">声明值的目标类型</typeparam>
-    /// <returns>解析后的头对象</returns>
-    /// <exception cref="InvalidOperationException">令牌中不存在 header 数据</exception>
-    public T? ReadTokenHeader<T>()
-    {
-        try
-        {
-            var jwtToken = _ParseToken();
-
-            if (jwtToken.Header is null || jwtToken.Header.Count == 0)
-                throw new InvalidOperationException("令牌中不存在 header 数据");
-
-            if (typeof(T).IsAssignableFrom(typeof(Dictionary<string, object>)))
-                return (T)(object)jwtToken.Header;
-
-            if (typeof(T) == typeof(JwtHeader))
-                return (T)(object)jwtToken.Header;
-
-            var headerJson = JsonSerializer.Serialize(jwtToken.Header, JsonCompat.SerializerOptions);
-            var result = JsonSerializer.Deserialize<T>(headerJson, JsonCompat.SerializerOptions);
-
-            return result;
-        }
-        catch (Exception ex)
-        {
-            throw new SecurityException($"读取令牌 header 失败：{ex.Message}", ex);
-        }
-    }
-
-    /// <summary>
     /// 对 Token 进行签名验证 <br/>
     /// 默认情况下仅对签名、iss、nbf、exp 进行验证，如果需要更细粒度验证，请设置 <see cref="SecurityTokenValidateCallback"/>
     /// </summary>
@@ -175,103 +143,4 @@ public class JsonWebToken(string token, OpenIdMetadata meta)
         }
     }
 
-    /// <summary>
-    /// 重载方法，用于无参调用验证（仅验证基本声明）
-    /// </summary>
-    /// <returns>验证成功返回 SecurityToken 对象，否则返回 null</returns>
-    public SecurityToken? VerifySignature()
-    {
-        try
-        {
-            var result = SecurityTokenValidateCallback.Invoke(meta, token, null, null);
-            if (result is not null)
-                _verified = true;
-            return result;
-        }
-        catch (Exception ex)
-        {
-            throw new SecurityException($"令牌验证失败：{ex.Message}", ex);
-        }
-    }
-
-    /// <summary>
-    /// 获取令牌的过期时间
-    /// </summary>
-    /// <returns>过期时间，若不存在则返回 null</returns>
-    public DateTime? GetExpirationTime()
-    {
-        try
-        {
-            var jwtToken = _ParseToken();
-            return jwtToken.ValidTo != DateTime.MinValue ? jwtToken.ValidTo : null;
-        }
-        catch (Exception ex)
-        {
-            throw new SecurityException($"获取令牌过期时间失败：{ex.Message}", ex);
-        }
-    }
-
-    /// <summary>
-    /// 获取令牌的签发时间
-    /// </summary>
-    /// <returns>签发时间，若不存在则返回 null</returns>
-    public DateTime? GetIssuedAtTime()
-    {
-        try
-        {
-            var jwtToken = _ParseToken();
-            return jwtToken.ValidFrom != DateTime.MinValue ? jwtToken.ValidFrom : null;
-        }
-        catch (Exception ex)
-        {
-            throw new SecurityException($"获取令牌签发时间失败：{ex.Message}", ex);
-        }
-    }
-
-    /// <summary>
-    /// 检查令牌是否已过期
-    /// </summary>
-    /// <returns>若已过期返回 true，否则返回 false</returns>
-    public bool IsExpired()
-    {
-        try
-        {
-            var expTime = GetExpirationTime();
-            return expTime.HasValue && DateTime.UtcNow > expTime.Value;
-        }
-        catch
-        {
-            return true; // 如果无法解析，视为已过期
-        }
-    }
-
-    /// <summary>
-    /// 获取特定声明的值
-    /// </summary>
-    /// <param name="claimType">声明类型</param>
-    /// <param name="allowUnverifyToken">是否允许在未验证的情况下读取</param>
-    /// <returns>声明值，若不存在则返回 null</returns>
-    public string? GetClaimValue(string claimType, bool allowUnverifyToken = false)
-    {
-        try
-        {
-            var payload = ReadTokenPayload<Dictionary<string, object>>(allowUnverifyToken);
-            return payload?.TryGetValue(claimType, out var value) ?? false ? value.ToString() : null;
-        }
-        catch (Exception ex)
-        {
-            throw new SecurityException($"获取声明值失败（{claimType}）：{ex.Message}", ex);
-        }
-    }
-
-    /// <summary>
-    /// 获取原始令牌字符串
-    /// </summary>
-    /// <returns>JWT 令牌字符串</returns>
-    public string GetTokenString() => token;
-
-    /// <summary>
-    /// 检查令牌验证状态
-    /// </summary>
-    public bool IsVerified => _verified;
 }

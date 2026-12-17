@@ -8,10 +8,6 @@ namespace PCL;
 
 public static partial class GameLaunch
 {
-    /// <summary>各平台需要解压的 Natives 动态库后缀。Windows 仅解压 .dll，其余平台还需 .so 与 .dylib。</summary>
-    private static IReadOnlyList<string> NativeLibraryExtensions =>
-        ApplicationRuntime.Current.Platform.Capabilities.NativeLibraryExtensions;
-
     private static void McLaunchNatives(Loading.LoaderTask<List<Libraries.McLibToken>, int> loader)
     {
         var target = $"{GetNativesFolder()}{Path.DirectorySeparatorChar}";
@@ -48,7 +44,7 @@ public static partial class GameLaunch
             foreach (var entry in zip.Entries)
             {
                 var fileName = entry.FullName;
-                if (!NativeLibraryExtensions.Any(extension => fileName.EndsWithF(extension, true)))
+                if (!fileName.EndsWithF(".dll", true))
                     continue;
 
                 var filePath = target + fileName;

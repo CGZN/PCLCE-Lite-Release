@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
@@ -10,23 +10,6 @@ namespace PCL.Core.IO.Storage;
 
 public class HashStorage(string folder, IHashProvider hashProvider, bool compressObjects = false, bool correctMisplacedFile = true, int prefixLength = 2)
 {
-    /// <summary>
-    /// 保存文件到哈希存储库中
-    /// </summary>
-    /// <param name="fromPath">欲存储的文件位置</param>
-    /// <param name="hash">欲存储的文件的哈希，请确保与哈希存储库指定的哈希计算方法所用算法一致</param>
-    /// <returns>成功返回文件的哈希，失败返回 null</returns>
-    /// <exception cref="ArgumentNullException">提供的参数不正确</exception>
-    public async Task<string?> PutAsync(string fromPath, string? hash = null)
-    {
-        //参数检查
-        ArgumentNullException.ThrowIfNull(fromPath);
-        var filePath = Path.GetFullPath(fromPath);
-        if (!File.Exists(filePath)) return null;
-        //必要数据准备
-        await using var originalFs = File.Open(fromPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        return await PutAsync(originalFs, hash).ConfigureAwait(false);
-    }
 
     public async Task<string?> PutAsync(Stream input, string? hash = null)
     {

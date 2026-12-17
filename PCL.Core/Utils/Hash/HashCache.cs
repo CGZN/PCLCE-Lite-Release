@@ -1,4 +1,4 @@
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 using PCL.Core.Utils.Exts;
 using System;
 using System.Collections.Concurrent;
@@ -66,21 +66,6 @@ public class HashCache
         _GetHashWithPending(filePath, MurmurHash2Provider.Instance, "MurmurHash2");
 
     private static readonly ConcurrentDictionary<string, Task<string>> _FileHashComputePending = new();
-
-    public async Task<string> GetHashAsync(string filePath, IHashProvider provider)
-    {
-        var algoName = provider switch
-        {
-            MD5Provider => "MD5",
-            SHA1Provider => "SHA1",
-            SHA256Provider => "SHA256",
-            SHA512Provider => "SHA512",
-            MurmurHash2Provider => "MurmurHash2",
-            _ => throw new ArgumentException($"不支持的哈希算法: {provider.GetType().Name}")
-        };
-        var computeKey = $"{filePath}:{algoName}";
-        return await _GetHashWithPending(filePath, provider, algoName).ConfigureAwait(false);
-    }
 
     private Task<string> _GetHashWithPending(string filePath, IHashProvider provider, string algoName)
     {

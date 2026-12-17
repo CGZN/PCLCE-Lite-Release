@@ -1,4 +1,4 @@
-namespace PCL.Views.Pages.Homepage;
+﻿namespace PCL.Views.Pages.Homepage;
 
 /// <summary>主页内容的来源类别。</summary>
 public enum HomepageSourceKind
@@ -31,11 +31,6 @@ public sealed record HomepagePreset(
 /// </summary>
 public static class HomepagePresetTable
 {
-    public const int TriviaIndex = 0;
-
-    public const int RemovedIndex = 1;
-
-    public const int NewsFeedIndex = 15;
 
     private static readonly HomepagePreset[] Presets =
     [
@@ -70,7 +65,7 @@ public static class HomepagePresetTable
             7,
             "Setup.Ui.Homepage.Preset.Magazine",
             HomepageSourceKind.CustomXaml,
-            "https://github.com/Neclyon/Magazine-Homepage-PCL/raw/main/output/Custom.axaml"),
+            "https://magazine.neclyon.dev"),
         new(
             8,
             "Setup.Ui.Homepage.Preset.GitHub",
@@ -108,8 +103,6 @@ public static class HomepagePresetTable
             "https://s3.pysio.online/pcl2-ce/apiv2/pages/announce.xaml"),
         new(15, "Setup.Ui.Homepage.Preset.McOfficialFeed", HomepageSourceKind.NewsFeed, null)
     ];
-
-    public static IReadOnlyList<HomepagePreset> All => Presets;
 
     public static HomepagePreset? Find(int index)
     {

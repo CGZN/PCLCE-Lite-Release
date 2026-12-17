@@ -24,8 +24,6 @@ public class MyPageLeft : Grid, IPageView, IPageLeftContainer
         ContainerTheme.AttachStyles(this);
     }
 
-    protected INavigationService Navigation => PageRouter.Navigation;
-
     public Control? AnimatedControl
     {
         get

@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -95,8 +95,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
     public static PageLaunchLeft? Current { get; private set; }
 
     public PageLaunchLeftViewModel ViewModel { get; } = new();
-
-    public bool IsShowingLaunching => ViewModel.IsShowingLaunching;
 
     public override void OnNavigatedTo(PageParameter? parameter)
     {

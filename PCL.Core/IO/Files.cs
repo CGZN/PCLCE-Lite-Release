@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Runtime.InteropServices;
 using PCL.Core.App;
 
 namespace PCL.Core.IO;
@@ -15,11 +14,7 @@ public static partial class Files
         var fullPath2 = Path
             .GetFullPath(path2)
             .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        var comparison = RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
-            || RuntimeInformation.IsOSPlatform(OSPlatform.OSX)
-                ? StringComparison.OrdinalIgnoreCase
-                : StringComparison.Ordinal;
-        return string.Equals(fullPath1, fullPath2, comparison);
+        return string.Equals(fullPath1, fullPath2, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -35,10 +30,7 @@ public static partial class Files
 
         return child.StartsWith(
             baseDir.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar,
-            RuntimeInformation.IsOSPlatform(OSPlatform.Windows)
-                ? StringComparison.OrdinalIgnoreCase
-                : StringComparison.Ordinal
-        );
+            StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>

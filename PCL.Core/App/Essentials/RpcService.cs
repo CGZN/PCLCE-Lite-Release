@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics;
@@ -60,20 +60,6 @@ public sealed partial class RpcService
         ImmutableList<(RpcFunction func, string name)> items)
     {
         foreach (var (func, name) in items) AddFunction(name, func);
-    }
-
-    [LifecycleDependencyInjection("rpc-property", AttributeTargets.Property)]
-    private static void _CollectRpcPropertyRegistry(
-        ImmutableList<(PropertyAccessor<string> prop, string name)> items)
-    {
-        foreach (var (prop, name) in items)
-            AddProperty(
-                new RpcProperty(
-                    name,
-                    () => prop.Value,
-                    value => prop.Value = value ?? "",
-                    prop.CanSet
-                ));
     }
 
     private static bool _EchoPipeCallback(StreamReader reader, StreamWriter writer, Process? client)
@@ -200,34 +186,6 @@ public sealed partial class RpcService
 
     private static readonly Dictionary<string, RpcProperty> _PropertyMap = new();
 
-    /// <summary>添加一个新的 RPC 属性，若有多个使用 foreach 即可</summary>
-    /// <param name="prop">要添加的属性</param>
-    /// <returns>是否成功添加（若已存在相同名称的属性则无法添加）</returns>
-    public static bool AddProperty(RpcProperty prop)
-    {
-        return _PropertyMap.TryAdd(prop.Name, prop);
-    }
-
-    /// <summary>通过指定的名称删除已存在的 RPC 属性</summary>
-    /// <param name="name">属性名称</param>
-    /// <returns>是否成功删除（若不存在该名称则无法删除）</returns>
-    public static bool RemoveProperty(string name)
-    {
-        return _PropertyMap.Remove(name);
-    }
-
-    /// <summary>删除已存在的 RPC 属性，实质上仍然是通过属性的名称删除，但会检查是否是同一个对象</summary>
-    /// <param name="prop">要删除的属性</param>
-    /// <returns></returns>
-    public static bool RemoveProperty(RpcProperty prop)
-    {
-        var key = prop.Name;
-        var result = _PropertyMap.TryGetValue(key, out var value);
-        if (!result || value != prop) return false;
-        _PropertyMap.Remove(key);
-        return true;
-    }
-
     #endregion
 
     #region Function
@@ -270,14 +228,6 @@ public sealed partial class RpcService
     public static bool AddFunction(string name, RpcFunction func)
     {
         return _FunctionMap.TryAdd(name, func);
-    }
-
-    /// <summary>通过指定的名称删除已存在的 RPC 函数</summary>
-    /// <param name="name">函数名称</param>
-    /// <returns>是否成功删除（若不存在该名称则无法删除）</returns>
-    public static bool RemoveFunction(string name)
-    {
-        return _FunctionMap.Remove(name);
     }
 
     #endregion

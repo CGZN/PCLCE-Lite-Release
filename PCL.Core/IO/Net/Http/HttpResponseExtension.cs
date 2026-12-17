@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -46,20 +46,6 @@ public static class HttpResponseExtension
             }
         }
 
-        public async Task<byte[]> AsByteArrayAsync(CancellationToken ct = default)
-        {
-            try
-            {
-                return await responseMessage.Content.ReadAsByteArrayAsync(ct).ConfigureAwait(false);
-            } catch(TaskCanceledException)
-            {
-                throw new TimeoutException("The request was canceled due to a timeout.");
-            } catch(OperationCanceledException)
-            {
-                throw new TimeoutException("The operation was canceled.");
-            }
-        }
-
         public async Task<T?> AsJsonAsync<T>(
             JsonSerializerOptions? options = null,
             CancellationToken cancellationToken = default)
@@ -75,24 +61,6 @@ public static class HttpResponseExtension
             }
         }
 
-        public Dictionary<string, string[]> GetHeaders()
-        {
-            return responseMessage.Headers
-                .Concat(responseMessage.Content.Headers)
-                .ToDictionary(k => k.Key, v => v.Value.ToArray());
-        }
-
-        public Dictionary<string, string[]> GetContentHeaders()
-        { return responseMessage.Content.Headers.ToDictionary(k => k.Key, v => v.Value.ToArray()); }
-
-        public string[] GetHeader(string name)
-        {
-            if(responseMessage.Headers.TryGetValues(name, out var values) ||
-                responseMessage.Content.Headers.TryGetValues(name, out values))
-                return values.ToArray();
-
-            return [];
-        }
 
         public bool TryGetHeader(string name, out string[] values)
         {
@@ -105,40 +73,6 @@ public static class HttpResponseExtension
 
             values = [];
             return false;
-        }
-
-        public string? GetFirstHeaderValue(string name) { return responseMessage.GetHeader(name).FirstOrDefault(); }
-
-        public bool TryGetFirstHeaderValue(string name, out string value)
-        {
-            var values = responseMessage.GetHeader(name);
-            if(values.Length == 0)
-            {
-                value = string.Empty;
-                return false;
-            }
-            value = values.First();
-            return true;
-        }
-
-        public void EnsureSuccessStatusCode()
-        {
-            if(!responseMessage.IsSuccess)
-                throw new HttpRequestException(
-                    $"HTTP request failed with status code {responseMessage.StatusCode}: {responseMessage.ReasonPhrase}");
-        }
-
-        public async Task EnsureSuccessStatusCodeWithContentAsync(CancellationToken ct = default)
-        {
-            if(!responseMessage.IsSuccess)
-            {
-                var content = await responseMessage
-                    .AsStringAsync(ct)
-                    .ConfigureAwait(false);
-
-                throw new HttpRequestException(
-                    $"HTTP request failed with status code {responseMessage.StatusCode}: {responseMessage.ReasonPhrase}. Response content: {content}");
-            }
         }
     }
 }

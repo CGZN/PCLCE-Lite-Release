@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -66,16 +66,12 @@ public sealed partial class DialogViewModel : ObservableObject
 
     public bool IsWarn => Request.IsWarn;
 
-    public bool HighLight => Request.HighLight;
-
     /// <summary>选择模式下的可选项。</summary>
     public IReadOnlyList<DialogOptionState> Options { get; }
 
     public bool MultiSelect => (Request as SelectDialogRequest)?.MultiSelect ?? false;
 
     public DialogResult? Result { get; private set; }
-
-    public bool IsExited => IsClosed;
 
     internal TaskCompletionSource<DialogResult> Completion { get; } =
         new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -130,12 +126,6 @@ public sealed partial class DialogViewModel : ObservableObject
     public void Select(int index)
     {
         SelectedIndex = index;
-    }
-
-    public void Toggle(int index)
-    {
-        if (index < 0 || index >= Options.Count) return;
-        Options[index].IsChecked = !Options[index].IsChecked;
     }
 
     /// <summary>关闭弹窗。重复调用无副作用。</summary>

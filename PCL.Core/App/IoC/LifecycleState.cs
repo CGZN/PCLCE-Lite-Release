@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.Logging;
@@ -42,37 +42,10 @@ partial class Lifecycle
         }
     }
 
-    /// <summary>生命周期状态改变时触发的事件。<br /> <b>非异步执行，请注意自行实现必要的异步，否则会卡住生命周期管理线程。</b></summary>
-    public static event Action<LifecycleState>? StateChanged
-    {
-        add
-        {
-            lock (_StateLock)
-            {
-                _stateChanged += value;
-            }
-        }
-        remove
-        {
-            lock (_StateLock)
-            {
-                _stateChanged -= value;
-            }
-        }
-    }
-
     private static void _NextState(LifecycleState? enforce = null)
     {
         if (enforce is { } state) CurrentState = state;
         else CurrentState++;
-    }
-
-    /// <summary>阻塞当前线程并等待到达指定生命周期状态。</summary>
-    /// <param name="state">指定生命周期状态</param>
-    /// <returns>是否真正“等待”过（若调用该方法时已经到达或晚于指定状态，则为 <c>false</c>）</returns>
-    public static bool WaitForState(LifecycleState state)
-    {
-        return WaitForState(state, TimeSpan.FromSeconds(30));
     }
 
     public static bool WaitForState(LifecycleState state, TimeSpan timeout)
@@ -104,49 +77,8 @@ partial class Lifecycle
         }
     }
 
-    /// <summary>异步等待到达指定生命周期状态。</summary>
-    /// <param name="state">指定生命周期状态</param>
-    /// <returns>结果表示是否真正“等待”过的 <see cref="Task" /> 实例（若调用该方法时已经到达或晚于指定状态，则结果为 <c>false</c>）</returns>
-    public static Task<bool> WaitForStateAsync(LifecycleState state)
-    {
-        return WaitForStateAsync(state, TimeSpan.FromSeconds(30));
-    }
 
-    public static async Task<bool> WaitForStateAsync(LifecycleState state, TimeSpan timeout)
-    {
-        var tcs = new TaskCompletionSource<bool>(
-            TaskCreationOptions.RunContinuationsAsynchronously);
-        lock (_StateLock)
-        {
-            if (_currentState >= state) return false;
-            _stateChanged += TempHandler;
-        }
-
-        try
-        {
-            await tcs.Task.WaitAsync(timeout).ConfigureAwait(false);
-            return true;
-        }
-        catch (TimeoutException)
-        {
-            LogWrapper.Warn("Lifecycle", $"等待生命周期状态 {state} 超时（{timeout.TotalSeconds:0.#} 秒）");
-            return true;
-        }
-        finally
-        {
-            lock (_StateLock)
-            {
-                _stateChanged -= TempHandler;
-            }
-        }
-
-        void TempHandler(LifecycleState s)
-        {
-            if (s >= state) tcs.TrySetResult(true);
-        }
-    }
-
-    /// <summary>快速注册改变到目标生命周期状态的事件，与直接注册 <see cref="StateChanged" /> 的区别是会自动判断目标状态并自动移除事件注册。</summary>
+    /// <summary>快速注册改变到目标生命周期状态的事件，会自动判断目标状态并自动移除事件注册。</summary>
     /// <param name="when">目标生命周期状态</param>
     /// <param name="action">事件触发委托</param>
     public static void When(LifecycleState when, Action action)
@@ -210,7 +142,7 @@ public enum LifecycleState
     Running,
 
     /// <summary>
-    /// <b>尝试关闭程序</b><br /> 可能有服务需要阻止启动器退出？类似 WPF 窗体的 Closing 事件，但启动器应该没这需求吧...<br />
+    /// <b>尝试关闭程序</b><br /> 供需要拦截退出的服务使用，类似 Avalonia 窗口的 Closing 事件。<br />
     /// 非异步启动将在 STA 线程执行，耗时操作可能导致主窗体卡顿。
     /// </summary>
     Closing,

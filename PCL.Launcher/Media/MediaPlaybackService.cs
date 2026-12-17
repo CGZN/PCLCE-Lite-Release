@@ -8,7 +8,7 @@ namespace PCL.Media;
 
 /// <summary>
 ///     背景音乐服务：负责播放列表、播放状态、音量与失败回退。
-///     使用 MiniAudioEx 作为跨平台音频后端。
+///     使用 MiniAudioEx 作为音频后端。
 /// </summary>
 public sealed class MediaPlaybackService : IMediaService, IDisposable
 {

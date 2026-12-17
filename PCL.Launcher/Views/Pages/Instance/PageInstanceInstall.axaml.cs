@@ -1,6 +1,4 @@
-using System.Text.Json.Nodes;
-using Avalonia.Controls;
-using Avalonia.Media;
+﻿using System.Text.Json.Nodes;
 using Avalonia.Threading;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
@@ -14,7 +12,7 @@ using PCL.Views.Pages.Download;
 namespace PCL.Views.Pages.Instance;
 
 /// <summary>
-/// 实例安装/修改页：进入后直接展示当前实例的加载器选择，点击 Minecraft 卡片才回到版本列表。 加载器选择复用
+/// 实例安装/修改页：直接展示当前实例的加载器选择，Minecraft 版本固定为当前实例版本且不可修改。 加载器选择复用
 /// <see cref="InstallLoaderSelector" />。
 /// </summary>
 public partial class PageInstanceInstall : MyPageRight, IRefreshable
@@ -35,7 +33,8 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
     private Loading.LoaderCombo<string>? _installCombo;
     private McInstance? _instance;
     private string _instanceFolder = "";
-    private string _versionIcon = $"{LauncherPaths.ImageRoot}Icons/NoIcon.png";
+
+    private static string VanillaIcon => $"{LauncherPaths.ImageRoot}Blocks/Grass.png";
 
     public PageInstanceInstall()
     {
@@ -49,47 +48,13 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         _vm.SetSelectedInfoProvider(BuildSelectedInfo);
         _uiBuilt = true;
 
-        VersionList.Initialize(DownloadVersionListMode.Install, OnVersionSelected, true);
-        VersionList.Activate();
-
-        disabledPageAnimControls.Add(BtnStart);
-        CardMinecraft.PreviewSwap += (_, e) =>
-        {
-            ExitSelection();
-            e.handled = true;
-        };
-
         BtnStart.Click += (_, _) => _ = StartInstallAsync();
 
         CompDownloadLoaders.DlFabricApiLoader.OnStateChangedUi += OnComponentListStateChanged;
         CompDownloadLoaders.DlLegacyFabricApiLoader.OnStateChangedUi += OnComponentListStateChanged;
         CompDownloadLoaders.DlOptiFabricLoader.OnStateChangedUi += OnComponentListStateChanged;
         GameDownload.DlLabyModListLoader.OnStateChangedUi += OnComponentListStateChanged;
-
-        PageLoaderInit(
-            LoadMinecraft,
-            PanLoad,
-            PanAllBack,
-            null,
-            GameDownload.dlClientListLoader,
-            _ => EnterCurrentSelection(false));
-        PanMinecraft.IsVisible = false;
-        PanSelect.IsVisible = false;
     }
-
-    private bool CanAnimateStage =>
-        ContainerAnimation.CanAnimate(this)
-        && PanMinecraft.IsLoaded
-        && PanSelect.IsLoaded;
-
-    private string StageAnimationKey => "InstanceInstall Stage " + pageUuid;
-
-    private bool IsInstanceVersionSelected =>
-        _instance is not null
-        && string.Equals(
-            _vm.VersionName,
-            _instance.Info.VanillaName,
-            StringComparison.Ordinal);
 
     public void Refresh()
     {
@@ -99,123 +64,90 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         ReloadInstance(InstancePageHelper.ResolveInstance(null));
         if (_instance is null)
         {
-            UpdateSummary(null);
-            UpdateActionAvailability();
-            ExitSelection();
+            ClearSummary();
+            ResetSelection();
             return;
         }
 
         RestartVersionCatalogs();
-        PageLoaderRestart();
-        if (GameDownload.dlClientListLoader.State == LoadState.Finished)
-            EnterCurrentSelection(true);
-    }
-
-    public void Reload()
-    {
-        Refresh();
+        EnterCurrentSelection(true);
     }
 
     public override void OnNavigatedTo(PageParameter? parameter)
     {
         _selector.Activate();
-        VersionList.Activate();
         ReloadInstance(InstancePageHelper.ResolveInstance(parameter));
         if (_instance is null)
         {
-            UpdateSummary(null);
-            UpdateActionAvailability();
-            ExitSelection();
+            ClearSummary();
+            ResetSelection();
             return;
         }
 
         _vm.IsInstalling = false;
         _selector.SetInstalling(false);
-        if (GameDownload.dlClientListLoader.State != LoadState.Finished)
-            return;
-
         EnterCurrentSelection(false);
     }
 
-    private void UpdateSummary(McInstance? instance, bool resetVersion = true)
+    private void ClearSummary()
     {
-        if (instance is null)
-        {
-            _vm.InstanceName = "";
-            _vm.CurrentInfo = "";
-            _vm.RefreshSelectedInfo();
-            if (resetVersion)
-                _vm.VersionName = "";
-            return;
-        }
-
-        var info = instance.Info;
-        _vm.InstanceName = instance.Name;
-        if (resetVersion)
-        {
-            _vm.VersionName = info.VanillaName;
-            _vm.VersionUrl = instance.JsonObject?["url"]?.ToString();
-        }
-
-        _vm.CurrentInfo = FormatLoaders(instance);
-        if (!_vm.IsSelecting)
-            _vm.RefreshSelectedInfo();
-    }
-
-    private static string FormatLoaders(McInstance instance)
-    {
-        var info = instance.Info;
-        var loaders = new List<string>();
-        if (info.HasForge)
-            loaders.Add($"Forge {info.Forge ?? string.Empty}");
-        if (info.HasNeoForge)
-            loaders.Add($"NeoForge {info.NeoForge ?? string.Empty}");
-        if (info.HasCleanroom)
-            loaders.Add($"Cleanroom {info.Cleanroom ?? string.Empty}");
-        if (info.HasFabric)
-            loaders.Add($"Fabric {(info.Fabric ?? string.Empty).Replace("+build", "")}");
-        if (info.HasLegacyFabric)
-            loaders.Add($"Legacy Fabric {info.LegacyFabric ?? string.Empty}");
-        if (info.HasLiteLoader)
-            loaders.Add("LiteLoader");
-        if (info.HasOptiFine)
-            loaders.Add($"OptiFine {FormatOptiFine(info)}");
-        if (info.HasLabyMod)
-        {
-            var labyMod = (info.LabyMod ?? string.Empty)
-                .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                .FirstOrDefault();
-            loaders.Add($"LabyMod {labyMod}");
-        }
-
-        if (info.HasQuilt)
-            loaders.Add($"Quilt {info.Quilt ?? string.Empty}");
-        return loaders.Count == 0
-            ? Lang.Text("Instance.Install.NoExtraInstall")
-            : string.Join(", ", loaders);
-    }
-
-    private static string FormatOptiFine(McInstanceInfo info)
-    {
-        var version = info.OptiFine ?? string.Empty;
-        if (!version.StartsWith("HD_U", StringComparison.OrdinalIgnoreCase))
-            version = $"HD_U_{version}";
-        return version.Replace("HD_U_", "").Replace("_", " ");
+        _vm.InstanceName = "";
+        _vm.VersionName = "";
+        _vm.RefreshSelectedInfo();
     }
 
     private void EnterCurrentSelection(bool forceRestartLoaders)
     {
-        if (!_uiBuilt || _instance is null)
+        if (!_uiBuilt || _instance is null || _vm.IsInstalling)
             return;
 
-        var info = _instance.Info;
-        BeginSelection(
-            false,
+        var instance = _instance;
+        var info = instance.Info;
+        LoadCurrentApiInfo(instance);
+        _vm.IsSelecting = true;
+
+        _vm.InstanceName = instance.Name;
+        _vm.VersionName = info.VanillaName;
+        _selector.SetMinecraft(
             info.VanillaName,
-            _instance.JsonObject?["url"]?.ToString(),
-            $"{LauncherPaths.ImageRoot}Blocks/Grass.png",
-            forceRestartLoaders,
-            true);
+            instance.JsonObject?["url"]?.ToString(),
+            true,
+            forceRestartLoaders);
+        _selector.ApplyExisting(instance);
+        TryResolveExistingLabyMod();
+        TryApplyCurrentApis();
+        _selector.CollapseAll();
+
+        _baselineInfo = FormatWpfSelectInfo(_selector.Selection, info.VanillaName);
+
+        _vm.SetAction("Instance.Install.Action.StartModify");
+        PanSelect.IsVisible = true;
+        BtnStart.Show = true;
+        OnSelectionChanged();
+    }
+
+    private void ResetSelection()
+    {
+        if (_vm.IsInstalling)
+            return;
+        _vm.IsSelecting = false;
+        _selector.ClearAll();
+        WarningsView.SetWarnings(new InstallLoaderSelector.InstallLoaderWarningState());
+        _vm.RefreshSelectedInfo();
+        _vm.SetAction("Instance.Install.Action.StartModify");
+        BtnStart.SvgIcon = "lucide/download";
+        _vm.CanStartInstall = false;
+        UpdateActionAvailability();
+    }
+
+    private void UpdateActionAvailability()
+    {
+        if (_instance is not null)
+            return;
+        _vm.CanStartInstall = false;
+        _vm.IsSelecting = false;
+        PanSelect.IsVisible = false;
+        BtnStart.Show = false;
     }
 
     private void ReloadInstance(McInstance? resolved)
@@ -245,202 +177,6 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         }
     }
 
-    private void BeginSelection(
-        bool reset,
-        string? versionName = null,
-        string? versionUrl = null,
-        string? versionIcon = null,
-        bool forceRestartLoaders = false,
-        bool captureBaseline = false)
-    {
-        if (_instance is null || _vm.IsInstalling)
-            return;
-
-        LoadCurrentApiInfo(_instance);
-        _vm.IsSelecting = true;
-
-        var info = _instance.Info;
-        _vm.InstanceName = _instance.Name;
-        var selectedName = string.IsNullOrEmpty(versionName) ? info.VanillaName : versionName;
-        _vm.VersionName = selectedName;
-        _vm.VersionUrl = versionUrl ?? _instance.JsonObject?["url"]?.ToString();
-        _versionIcon = versionIcon ?? $"{LauncherPaths.ImageRoot}Blocks/Grass.png";
-        _vm.MinecraftIcon = _versionIcon;
-
-        _selector.SetMinecraft(
-            selectedName,
-            _vm.VersionUrl,
-            true,
-            forceRestartLoaders);
-        if (string.Equals(selectedName, info.VanillaName, StringComparison.Ordinal))
-        {
-            _selector.ApplyExisting(_instance);
-            TryResolveExistingLabyMod();
-            TryApplyCurrentApis();
-        }
-
-        if (captureBaseline)
-        {
-            _baselineInfo = FormatWpfSelectInfo(_selector.Selection, selectedName);
-            _vm.CurrentInfo = _baselineInfo;
-        }
-
-        _vm.SetAction(
-            reset ? "Instance.Install.Action.StartReset" : "Instance.Install.Action.StartModify");
-        OnSelectionChanged();
-        ShowSelectStage();
-    }
-
-    private void ExitSelection()
-    {
-        if (_vm.IsInstalling)
-            return;
-        _vm.IsSelecting = false;
-        _selector.ClearAll();
-        WarningsView.SetWarnings(new InstallLoaderSelector.InstallLoaderWarningState());
-        _vm.RefreshSelectedInfo();
-        _vm.SetAction("Instance.Install.Action.StartModify");
-        BtnStart.SvgIcon = "lucide/download";
-        _vm.CanStartInstall = false;
-        ShowSummaryStage();
-        UpdateActionAvailability();
-    }
-
-    /// <summary>切换到加载器选择阶段，对应 WPF 的 EnterSelectPage。</summary>
-    private void ShowSelectStage()
-    {
-        _vm.IsSelecting = true;
-        disabledPageAnimControls.Remove(BtnStart);
-        BtnStart.Show = true;
-        ShowBackHint();
-        if (PanSelect.IsVisible && !PanMinecraft.IsVisible)
-            return;
-
-        var wasSelectVisible = PanSelect.IsVisible;
-        AnimationService.CancelAnimationByName(StageAnimationKey);
-        PanSelect.IsVisible = true;
-        PanBack?.ScrollToHome();
-        // 与 WPF 相同：进入选择页时折叠所有卡片
-        _selector.CollapseAll();
-        // 选择页的内容可能被刷新/切页动画隐藏过，但不会因加载结束而再次显示，这里手动恢复
-        ResetAnimControls(PanSelect);
-
-        if (!CanAnimateStage)
-        {
-            PanMinecraft.IsVisible = false;
-            PanMinecraft.Opacity = 1d;
-            PanSelect.Opacity = 1d;
-            PanBack?.IsHitTestVisible = true;
-            return;
-        }
-
-        if (!wasSelectVisible)
-            PanSelect.Opacity = 0d;
-        PanBack?.IsHitTestVisible = false;
-        AnimationService.Run(
-            new List<IAnimation>
-            {
-                new OpacityAnimation(PanMinecraft, -PanMinecraft.Opacity, 100, 10),
-                new ActionAnimation(() => PanBack?.ScrollToHome(), true),
-                new OpacityAnimation(PanSelect, 1d - PanSelect.Opacity, 250, 150),
-                new ActionAnimation(
-                    () =>
-                    {
-                        PanMinecraft.IsVisible = false;
-                        PanMinecraft.Opacity = 1d;
-                        PanBack?.IsHitTestVisible = true;
-                    },
-                    true)
-            },
-            StageAnimationKey,
-            true);
-    }
-
-    /// <summary>
-    /// 切换到 Minecraft 版本列表阶段，对应 WPF 的 ExitSelectPage。 与 WPF
-    /// 一样每次都重新生成版本列表：页面创建前版本列表可能早已加载完成， 此时不会再收到加载完成事件，若不在这里生成就会出现空白页。
-    /// </summary>
-    private void ShowSummaryStage(bool animate = true)
-    {
-        _vm.IsSelecting = false;
-        if (!disabledPageAnimControls.Contains(BtnStart))
-            disabledPageAnimControls.Add(BtnStart);
-        BtnStart.Show = false;
-        VersionList.Rebuild();
-        if (PanMinecraft.IsVisible && !PanSelect.IsVisible)
-            return;
-
-        var wasMinecraftVisible = PanMinecraft.IsVisible;
-        AnimationService.CancelAnimationByName(StageAnimationKey);
-        PanMinecraft.IsVisible = true;
-        PanBack?.ScrollToHome();
-        ResetAnimControls(PanMinecraft);
-
-        if (!animate || !CanAnimateStage)
-        {
-            PanSelect.IsVisible = false;
-            PanSelect.Opacity = 1d;
-            PanMinecraft.Opacity = 1d;
-            PanBack?.IsHitTestVisible = true;
-            return;
-        }
-
-        if (!wasMinecraftVisible)
-            PanMinecraft.Opacity = 0d;
-        PanBack?.IsHitTestVisible = false;
-        AnimationService.Run(
-            new List<IAnimation>
-            {
-                new OpacityAnimation(PanSelect, -PanSelect.Opacity, 90, 10),
-                new ActionAnimation(() => PanBack?.ScrollToHome(), true),
-                new OpacityAnimation(PanMinecraft, 1d - PanMinecraft.Opacity, 150, 100),
-                new ActionAnimation(
-                    () =>
-                    {
-                        PanSelect.IsVisible = false;
-                        PanSelect.Opacity = 1d;
-                        PanBack?.IsHitTestVisible = true;
-                    },
-                    true)
-            },
-            StageAnimationKey,
-            true);
-    }
-
-    /// <summary>把面板内参与页面动画的控件恢复为完全显示（页面退出动画会把它们设为透明且不可点击）。</summary>
-    private void ResetAnimControls(Control panel)
-    {
-        foreach (var control in GetAllAnimControls(panel))
-        {
-            if (control is MyExtraTextButton)
-                continue;
-            if (control is not MyListItem)
-                control.IsHitTestVisible = true;
-            control.Opacity = 1d;
-            if (control.RenderTransform is TranslateTransform)
-                control.RenderTransform = null;
-        }
-    }
-
-    private static void ShowBackHint()
-    {
-        if (States.Hint.InstallPageBack)
-            return;
-        States.Hint.InstallPageBack = true;
-        HintService.Show(Hints.Info(Lang.Text("Download.Install.Hint.MinecraftBack")));
-    }
-
-    private void UpdateActionAvailability()
-    {
-        if (_instance is not null)
-            return;
-        _vm.CanStartInstall = false;
-        _vm.IsSelecting = false;
-        PanMinecraft.IsVisible = true;
-        PanSelect.IsVisible = false;
-        BtnStart.Show = false;
-    }
-
     private void OnSelectionChanged()
     {
         if (_selector is null || _instance is null || !_vm.IsSelecting)
@@ -456,7 +192,7 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
             ? "lucide/rotate-ccw"
             : "lucide/pencil";
         _vm.CanStartInstall = !_vm.IsInstalling && !string.IsNullOrEmpty(_vm.VersionName);
-        _vm.VersionIcon = McInstallFlow.ResolveSelectionIcon(_selector.Selection, _versionIcon);
+        _vm.VersionIcon = McInstallFlow.ResolveSelectionIcon(_selector.Selection, VanillaIcon);
         WarningsView.SetWarnings(_selector.GetWarningFlags());
     }
 
@@ -472,10 +208,8 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
 
     private string BuildSelectedInfo()
     {
-        if (_instance is null)
+        if (_instance is null || !_vm.IsSelecting)
             return string.Empty;
-        if (!_vm.IsSelecting)
-            return _vm.CurrentInfo;
 
         var selectedInfo = FormatWpfSelectInfo(_selector.Selection, _vm.VersionName);
         return IsCurrentSelection() || string.IsNullOrEmpty(_baselineInfo)
@@ -519,22 +253,6 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
     {
         if (!string.IsNullOrWhiteSpace(version))
             parts.Add($"{Lang.Text(nameKey)} {version}");
-    }
-
-    private void OnVersionSelected(JsonObject version)
-    {
-        if (_instance is null)
-            return;
-
-        var versionName = version["id"]?.ToString() ?? "";
-        if (string.IsNullOrEmpty(versionName))
-            return;
-
-        BeginSelection(
-            false,
-            versionName,
-            version["url"]?.ToString(),
-            DownloadVersionList.GetVersionIcon(version));
     }
 
     private void OnComponentListStateChanged(
@@ -630,7 +348,7 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
 
     private void TryApplyCurrentApis()
     {
-        if (_instance is null || _selector is null || !IsInstanceVersionSelected)
+        if (_instance is null || _selector is null)
             return;
 
         var info = _instance.Info;
@@ -680,8 +398,7 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
     {
         if (_instance is null
             || !_instance.Info.HasLabyMod
-            || _selector is null
-            || !IsInstanceVersionSelected)
+            || _selector is null)
             return;
 
         var selection = _selector.Selection;
@@ -810,13 +527,6 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
             return;
         }
 
-
-        if (string.IsNullOrEmpty(_vm.VersionName))
-        {
-            BeginSelection(false);
-            return;
-        }
-
         TryResolveExistingLabyMod();
         var instance = _instance;
         var selection = _selector.Selection;
@@ -845,8 +555,8 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         {
             targetInstanceName = instance.Name,
             targetInstanceFolder = instance.PathInstance,
-            minecraftJson = _vm.VersionUrl ?? instance.JsonObject?["url"]?.ToString(),
-            minecraftName = _vm.VersionName
+            minecraftJson = instance.JsonObject?["url"]?.ToString(),
+            minecraftName = instance.Info.VanillaName
         };
         selection.ApplyTo(request);
         if (IsSameApi(selection.FabricApi, _currentFabricApi, _currentFabricApiPath))
@@ -863,10 +573,10 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         _installCombo = McInstallFlow.TryStart(
             request,
             true,
-            $"{instance.Name} {_vm.ActionText}",
+            () => $"{instance.Name} {Lang.Text(isReset ? "Common.Action.Reset" : "Common.Action.Modify")}",
             instance.PathInstance,
             "开始实例修改失败",
-            OnInstallStateChanged);
+            (loader, newState) => OnInstallStateChanged(loader, newState, isReset));
         if (_installCombo is null)
             return;
         _vm.IsInstalling = true;
@@ -899,7 +609,8 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
 
     private void OnInstallStateChanged(
         Loading.LoaderBase loader,
-        LoadState newState)
+        LoadState newState,
+        bool isReset)
     {
         if (newState is LoadState.Waiting or LoadState.Loading)
             return;
@@ -913,7 +624,9 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
         if (newState == LoadState.Finished)
         {
             HintService.Show(
-                Hints.Success($"{finishedName} {Lang.Text("Download.Install.Finished")}"));
+                Hints.Success(Lang.Text(
+                    "Common.Status.TaskSuccess",
+                    $"{finishedName} {Lang.Text(isReset ? "Common.Action.Reset" : "Common.Action.Modify")}")));
             InstanceList.mcInstanceListForceRefresh = true;
             McInstallFlow.ApplyFinished(finishedName);
             RefreshInstanceAfterInstall();
@@ -944,4 +657,5 @@ public partial class PageInstanceInstall : MyPageRight, IRefreshable
             LauncherCommon.Log(ex, "安装完成后刷新实例信息失败");
         }
     }
+
 }

@@ -340,7 +340,7 @@ public class JavaManager(
             .TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
     }
 
-    /// <summary>逐级解析路径中的目录软链，使 /usr/lib/jvm/jre-25-openjdk 这类目录软链与真实目录归一到同一个 JavaFolder。</summary>
+    /// <summary>逐级解析路径中的目录软链，使符号链接目录与真实目录归一到同一个 JavaFolder。</summary>
     private static string _ResolveDirectoryPath(string directory)
     {
         var fullPath = Path.GetFullPath(directory);

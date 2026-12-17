@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PCL.Core.Minecraft.IdentityModel;
 
@@ -29,11 +29,6 @@ public class IdentityModelAuthenticationException(
     /// 协议错误代码。
     /// </summary>
     public string? Error { get; } = error;
-
-    /// <summary>
-    /// 协议错误描述。
-    /// </summary>
-    public string? ErrorDescription { get; } = errorDescription;
 
     private static string _BuildMessage(string? error, string? errorDescription)
     {

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using PCL.Core.App.Configuration;
 
 namespace PCL.Core.App;
@@ -9,10 +9,6 @@ namespace PCL.Core.App;
 // ReSharper disable InconsistentNaming
 public static partial class States
 {
-    /// <summary>
-    /// 唯一标识符。
-    /// </summary>
-    [ConfigItem<string>("Identify", "")] public static partial string Identifier { get; set; }
     
     /// <summary>
     /// 自定义变量。
@@ -44,19 +40,9 @@ public static partial class States
         // [ConfigItem<int>("HintDownload", 0)] public partial int Download { get; set; }
 
         /// <summary>
-        /// 单击 Minecraft 返回游戏版本选择提示。
-        /// </summary>
-        [ConfigItem<bool>("HintInstallBack", false)] public partial bool InstallPageBack { get; set; }
-
-        /// <summary>
         /// 隐藏实例提示。
         /// </summary>
         [ConfigItem<bool>("HintHide", false)] public partial bool HideGameInstance { get; set; }
-
-        /// <summary>
-        /// 手动安装版本提示。
-        /// </summary>
-        [ConfigItem<bool>("HintHandInstall", false)] public partial bool ManualInstall { get; set; }
 
         /// <summary>
         /// 清理垃圾提示。
@@ -79,24 +65,9 @@ public static partial class States
         [ConfigItem<bool>("HintCustomWarn", false)] public partial bool UntrustedHomepage { get; set; }
 
         /// <summary>
-        /// 全局设置中在实例独立设置中寻找更多高级启动选项的提示。
-        /// </summary>
-        [ConfigItem<bool>("HintMoreAdvancedSetup", false)] public partial bool MoreInstanceSetup { get; set; }
-
-        /// <summary>
-        /// 进入实例独立设置提示。
-        /// </summary>
-        [ConfigItem<bool>("HintIndieSetup", false)] public partial bool IndieSetup { get; set; }
-
-        /// <summary>
         /// 选择档案以启动游戏提示。
         /// </summary>
         [ConfigItem<bool>("HintProfileSelect", false)] public partial bool LaunchWithProfile { get; set; }
-
-        /// <summary>
-        /// 导出配置提示。
-        /// </summary>
-        [ConfigItem<bool>("HintExportConfig", false)] public partial bool ExportConfig { get; set; }
 
         /// <summary>
         /// 实时日志最大行数提示。
@@ -139,10 +110,6 @@ public static partial class States
     /// </summary>
     [ConfigGroup("Game")] partial class GameStatesGroup
     {
-        /// <summary>
-        /// Java 列表版本。
-        /// </summary>
-        [ConfigItem<int>("CacheJavaListVersion", 0)] public partial int JavaListVersion { get; set; }
 
         /// <summary>
         /// MC 版本 Drops。
@@ -199,18 +166,6 @@ public static partial class States
         /// 窗口宽度。
         /// </summary>
         [ConfigItem<double>("WindowWidth", 900, ConfigSource.Local)] public partial double WindowWidth { get; set; }
-
-        [ConfigItem<bool>("WindowPositionSaved", false, ConfigSource.Local)]
-        public partial bool WindowPositionSaved { get; set; }
-
-        [ConfigItem<double>("WindowLeft", 0d, ConfigSource.Local)]
-        public partial double WindowLeft { get; set; }
-
-        [ConfigItem<double>("WindowTop", 0d, ConfigSource.Local)]
-        public partial double WindowTop { get; set; }
-
-        [ConfigItem<bool>("WindowMaximized", false, ConfigSource.Local)]
-        public partial bool WindowMaximized { get; set; }
     }
 
     /// <summary>
@@ -218,11 +173,6 @@ public static partial class States
     /// </summary>
     [ConfigGroup("System")] partial class SystemStatesGroup
     {
-        /// <summary>
-        /// 识别码。
-        /// </summary>
-        [ConfigItem<string>("LaunchUuid", "")] public partial string LaunchUuid { get; set; }
-
         /// <summary>
         /// 上次导出配置路径。
         /// </summary>
@@ -243,28 +193,6 @@ public static partial class States
         /// </summary>
         [ConfigItem<int>("SystemLaunchCount", 0, ConfigSource.SharedEncrypt)] public partial int LaunchCount { get; set; }
 
-        // [ConfigItem<int>("SystemHighestSavedBetaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastSavedBetaVersion { get; set; }
-
-        /// <summary>
-        /// 上个最高 Beta 版本。
-        /// </summary>
-        [ConfigItem<int>("SystemHighestBetaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastBetaVersion { get; set; }
-
-        /// <summary>
-        /// 上个最高 Alpha 版本。
-        /// </summary>
-        [ConfigItem<int>("SystemHighestAlphaVersionReg", 0, ConfigSource.SharedEncrypt)] public partial int LastAlphaVersion { get; set; }
-
-        /// <summary>
-        /// 全局配置版本。
-        /// </summary>
-        [ConfigItem<int>("SystemSetupVersionReg", 1)] public partial int SetupVersionGlobal { get; set; }
-
-        /// <summary>
-        /// 本地配置版本。
-        /// </summary>
-        [ConfigItem<int>("SystemSetupVersionIni", 1, ConfigSource.Local)] public partial int SetupVersionLocal { get; set; }
-
         /// <summary>
         /// 启动器公告。
         /// </summary>
@@ -281,11 +209,6 @@ public static partial class States
         /// 自定义下载目标目录。
         /// </summary>
         [ConfigItem<string>("CacheDownloadFolder", "")] public partial string DownloadFolder { get; set; }
-
-        /// <summary>
-        /// 自定义下载 UA。
-        /// </summary>
-        [ConfigItem<string>("ToolDownloadCustomUserAgent", "")] public partial string DownloadUserAgent { get; set; }
         
         /// <summary>
         /// 最新 MC 正式版
@@ -309,7 +232,6 @@ public static partial class States
         [ConfigItem<string>("Logo", "")] public partial ArgConfig<string> LogoPath { get; }
         [ConfigItem<bool>("LogoCustom", false)] public partial ArgConfig<bool> IsLogoCustom { get; }
         [ConfigItem<string>("CustomInfo", "")] public partial ArgConfig<string> CustomInfo { get; }
-        [ConfigItem<string>("Info", "")] public partial ArgConfig<string> Info { get; }
         [ConfigItem<string>("ReleaseTime", "")] public partial ArgConfig<string> ReleaseTime { get; }
         [ConfigItem<int>("State", 0)] public partial ArgConfig<int> State { get; }
         [ConfigItem<string>("VersionFabric", "")] public partial ArgConfig<string> FabricVersion { get; }

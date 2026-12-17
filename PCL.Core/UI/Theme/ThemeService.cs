@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.IoC;
@@ -300,13 +300,6 @@ public sealed partial class ThemeService
                     tone.ASemiWhite)
                 .ToCatColor("Bg1")
         ];
-    }
-
-    /// <summary>清除灰度配色的计算缓存。</summary>
-    public static void InvalidateGrayCache()
-    {
-        LightGrayCache = null!;
-        DarkGrayCache = null!;
     }
 
     /// <summary>

@@ -14,18 +14,12 @@ public sealed class ExternalCommandRunnerTest
     public async Task RunAsyncCapturesStandardOutput()
     {
         var runner = new ExternalCommandRunner();
-        var (fileName, arguments) = OperatingSystem.IsWindows()
-            ? ("cmd.exe", new[]
-            {
-                "/c",
-                "echo",
-                "pcl-command-test"
-            })
-            : ("sh", new[]
-            {
-                "-c",
-                "printf pcl-command-test"
-            });
+        var (fileName, arguments) = ("cmd.exe", new[]
+        {
+            "/c",
+            "echo",
+            "pcl-command-test"
+        });
 
         var result = await runner.RunAsync(
             fileName,
@@ -41,7 +35,7 @@ public sealed class ExternalCommandRunnerTest
     public void ExistsOnPathFindsSystemShell()
     {
         var runner = new ExternalCommandRunner();
-        var command = OperatingSystem.IsWindows() ? "cmd.exe" : "sh";
+        var command = "cmd.exe";
 
         Assert.IsTrue(runner.ExistsOnPath(command));
         Assert.IsFalse(runner.ExistsOnPath("pcl-command-that-does-not-exist"));

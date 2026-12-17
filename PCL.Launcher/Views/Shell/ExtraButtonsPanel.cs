@@ -106,7 +106,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         }
 
         _download.ShowRefresh();
-        _download.Progress = Math.Clamp(Loading.loaderTaskbarProgress, 0d, 1d);
     }
 
     public void RefreshShutdownButton()

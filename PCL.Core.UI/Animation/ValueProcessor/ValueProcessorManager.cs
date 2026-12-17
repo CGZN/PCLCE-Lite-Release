@@ -1,4 +1,4 @@
-namespace PCL.Core.UI.Animation.ValueProcessor;
+﻿namespace PCL.Core.UI.Animation.ValueProcessor;
 
 public static class ValueProcessorManager
 {
@@ -60,24 +60,11 @@ public static class ValueProcessorManager
         return p.Scale(value, factor);
     }
 
-    public static object Scale(object value, double factor)
-    {
-        var t = value.GetType();
-        return Scalers.TryGetValue(t, out var func) ? func(value, factor) : value;
-    }
-
     public static T DefaultValue<T>()
     {
         var p = Cache<T>.processor
             ?? throw new InvalidOperationException($"类型未注册：{typeof(T)}");
         return p.DefaultValue();
-    }
-
-    public static bool Equal<T>(T value1, T value2)
-    {
-        var p = Cache<T>.processor
-            ?? throw new InvalidOperationException($"类型未注册：{typeof(T)}");
-        return p.Equal(value1, value2);
     }
 
     private static class Cache<T>

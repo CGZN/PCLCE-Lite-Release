@@ -1,11 +1,13 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using FluentValidation;
+using PCL.Core.Utils.Validate;
 using PCL.UI.Controls.Behaviors;
 
 namespace PCL.UI.Controls;
@@ -29,6 +31,7 @@ public class MyTextBox : TextBox
     private const int AnimationTimeOfError = 200;
     private const int AnimationTimeOfDisabled = 200;
     private const int AnimationTimeOfValidate = 150;
+    private const int ValidateDebounceMilliseconds = 200;
     private const double ErrorLayerHeight = 21d;
 
     public static readonly StyledProperty<string> ValidateResultProperty =
@@ -50,7 +53,9 @@ public class MyTextBox : TextBox
 
     public int Uuid = InputTheme.NewUuid();
 
+    private readonly DispatcherTimer _validateTimer;
     private TextBlock? _errorText;
+    private TextChangedEventArgs? _pendingTextChanged;
     private bool _isErrorVisible;
     private bool _isTextChangedFromUser;
     private bool _isValidated = true;
@@ -69,6 +74,12 @@ public class MyTextBox : TextBox
 
     public MyTextBox()
     {
+        _validateTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(ValidateDebounceMilliseconds)
+        };
+        _validateTimer.Tick += (_, _) => Validate();
+
         using (AnimationService.SuspendControl())
         {
             BorderThickness = new Thickness(1d);
@@ -81,10 +92,21 @@ public class MyTextBox : TextBox
 
         TextChanged += OnTextChanged;
 
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter && _validateTimer.IsEnabled)
+                Validate();
+        };
+
         PointerEntered += (_, _) => RefreshColor();
         PointerExited += (_, _) => RefreshColor();
         GotFocus += (_, _) => RefreshColor();
-        LostFocus += (_, _) => RefreshColor();
+        LostFocus += (_, _) =>
+        {
+            if (_validateTimer.IsEnabled)
+                Validate();
+            RefreshColor();
+        };
         Loaded += (_, _) =>
         {
             UpdateHintText();
@@ -92,7 +114,12 @@ public class MyTextBox : TextBox
             RefreshColor(false);
             RefreshTextColor(false);
         };
-        Unloaded += (_, _) => StopAnimations();
+        Unloaded += (_, _) =>
+        {
+            _validateTimer.Stop();
+            _pendingTextChanged = null;
+            StopAnimations();
+        };
     }
 
     private string BorderColorKey => InputAnimation.Key("MyTextBox BorderColor", Uuid);
@@ -124,7 +151,7 @@ public class MyTextBox : TextBox
     /// <summary>
     ///     是否通过了输入验证。
     /// </summary>
-    public bool IsValidated => _isValidated;
+    public bool IsValidated => _isValidated && !_validateTimer.IsEnabled;
 
     /// <summary>
     ///     输入验证的规则。
@@ -187,8 +214,14 @@ public class MyTextBox : TextBox
     /// </summary>
     public void Validate()
     {
+        _validateTimer.Stop();
+        var pendingTextChanged = _pendingTextChanged;
+        _pendingTextChanged = null;
+
+        // 先刷新原始结果，再计算显示状态，避免 IsValidated 的防抖判断干扰
         var stringResult = GetValidateResult();
         ValidateResult = stringResult;
+        _isValidated = string.IsNullOrEmpty(stringResult);
 
         var newState = IsValidated
             ? ValidateState.Success
@@ -207,19 +240,12 @@ public class MyTextBox : TextBox
 
         if (stateChanged)
             ValidateChanged?.Invoke(this, EventArgs.Empty);
-    }
 
-    /// <summary>
-    ///     强制显示结果为正常，类似尚未输入过文本的状态。不影响实际的检查结果。
-    /// </summary>
-    public void ForceShowAsSuccess()
-    {
-        _isTextChangedFromUser = false;
-        _shownValidateResult = ValidateState.Success;
-        UpdateErrorLayer(true);
-        RefreshColor();
-        RefreshTextColor();
-        ValidateChanged?.Invoke(this, EventArgs.Empty);
+        if (!IsValidated)
+            return;
+
+        foreach (var handler in changedEventList.ToArray())
+            handler(this, pendingTextChanged ?? new TextChangedEventArgs(TextChangedEvent));
     }
 
     private void OnTextChanged(object? sender, TextChangedEventArgs e)
@@ -228,15 +254,25 @@ public class MyTextBox : TextBox
 
         // 改变输入记录
         _isTextChangedFromUser = IsLoaded;
+        _pendingTextChanged = e;
 
-        // 进行输入验证
-        Validate();
-        if (!IsValidated)
+        // 文件系统校验会访问磁盘，连续输入时合并执行
+        if (NeedsDeferredValidation())
+        {
+            _validateTimer.Stop();
+            _validateTimer.Start();
             return;
+        }
 
-        // 改变文本
-        foreach (var handler in changedEventList.ToArray())
-            handler(this, e);
+        Validate();
+    }
+
+    private bool NeedsDeferredValidation()
+    {
+        foreach (var rule in ValidateRules)
+            if (rule is FileSystemValidator)
+                return true;
+        return false;
     }
 
     private void UpdateHintText()
@@ -260,7 +296,7 @@ public class MyTextBox : TextBox
 
     private void UpdateErrorLayer(bool animate)
     {
-        var shouldShow = ShowValidateResult && !IsValidated && _isTextChangedFromUser;
+        var shouldShow = ShowValidateResult && !_isValidated && _isTextChangedFromUser;
         Classes.Set("invalid", shouldShow);
 
         if (_errorText is null)
@@ -545,8 +581,6 @@ public class MyTextBox : TextBox
         NotInited,
         Success,
         FailedButTextNotChanged,
-        FailedAndShowDetail,
-        FailedAndHideDetail,
-        NotLoaded
+        FailedAndShowDetail
     }
 }

@@ -1,8 +1,7 @@
-namespace PCL.Core.UI.Animation.Easings;
+﻿namespace PCL.Core.UI.Animation.Easings;
 
 public class CircularEaseInOut : Easing
 {
-    public static CircularEaseInOut Shared { get; } = new();
 
     protected override double EaseCore(double progress)
     {

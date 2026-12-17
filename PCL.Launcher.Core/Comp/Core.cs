@@ -234,59 +234,6 @@ public static partial class Comp
     }
 
     /// <summary>
-    ///     将可能带有加载器前缀或分组标记的版本标识转换为当前语言下的显示文本。<br />
-    ///     与 <see cref="FormatGameVersion" /> 的区别在于它会替换字符串中任意位置的标记，
-    ///     适用于 <c>Forge 1.20.1-pre</c> 这类拼接后的分组键。
-    /// </summary>
-    /// <param name="versionKey">分组键或版本标识。</param>
-    public static string FormatGameVersionInKey(string? versionKey)
-    {
-        return string.IsNullOrEmpty(versionKey)
-            ? Lang.Text("Download.Comp.Detail.CompItem.UnknownVersion")
-            : versionKey
-                .Replace(
-                    CompFile.UnknownGameVersion,
-                    Lang.Text("Download.Comp.Detail.CompItem.UnknownVersion"),
-                    StringComparison.Ordinal)
-                .Replace(
-                    CompFile.AncientGameVersion,
-                    Lang.Text("Download.Comp.Detail.CompItem.AncientVersion"),
-                    StringComparison.Ordinal)
-                .Replace(
-                    CompFile.PreviewVersionSuffix,
-                    Lang.Text("Download.Comp.Detail.CompItem.PreviewSuffix"),
-                    StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    ///     将标签资源键列表转换为当前语言下的显示文本列表，用于本地搜索等场景。<br />
-    ///     资源键本身对用户不可见，直接拼接键名会导致搜索失效。
-    /// </summary>
-    /// <param name="tagKeys">标签资源键列表。</param>
-    public static IEnumerable<string> GetLocalizedTags(IEnumerable<string>? tagKeys)
-    {
-        return tagKeys is null
-            ? []
-            : tagKeys
-                .Where(key => !string.IsNullOrWhiteSpace(key))
-                .Select(Lang.Text)
-                .Where(text => !string.IsNullOrEmpty(text));
-    }
-
-    /// <summary>
-    ///     去掉 <see cref="CompFile.GameVersions" /> 中的预发布标记，得到可与其他版本字符串比较的基础版本号。
-    /// </summary>
-    /// <param name="version">语言中立的版本标识。</param>
-    public static string StripGameVersionPreview(string? version)
-    {
-        return string.IsNullOrEmpty(version)
-            ? ""
-            : version.EndsWith(CompFile.PreviewVersionSuffix, StringComparison.Ordinal)
-                ? version[..^CompFile.PreviewVersionSuffix.Length]
-                : version;
-    }
-
-    /// <summary>
     ///     判断游戏版本列表是否包含指定版本。<br />
     ///     双方都会先通过 <see cref="NormalizeGameVersion" /> 规范化为语言中立形式，
     ///     因此可以直接用实例的 <c>VanillaName</c> 或存储键进行比较。
@@ -302,16 +249,6 @@ public static partial class Comp
             NormalizeGameVersion(v),
             normalized,
             StringComparison.OrdinalIgnoreCase));
-    }
-
-    /// <summary>
-    ///     取列表中第一个可用于下载请求的 Minecraft 版本号（已去掉预发布标记）。
-    /// </summary>
-    /// <param name="versions">语言中立的版本标识列表。</param>
-    public static string? FirstGameVersion(IEnumerable<string>? versions)
-    {
-        var version = versions?.FirstOrDefault(v => v.Contains('.'));
-        return version is null ? null : NormalizeGameVersion(version);
     }
 
     public static string GetCompTypeName(CompType type)

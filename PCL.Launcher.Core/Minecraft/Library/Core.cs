@@ -10,7 +10,7 @@ public static partial class Libraries
         ApplicationRuntime.GetService<IMinecraftPlatformRules>()
         ?? throw new InvalidOperationException("Minecraft 平台规则服务尚未初始化");
 
-    /// <summary>当前平台在 JSON 的 natives 对象中对应的系统键（macOS 写作 osx）。</summary>
+    /// <summary>当前平台在 JSON 的 natives 对象中对应的系统键（Windows 为 windows）。</summary>
     private static string[] McNativesOsNames => [.. Rules.NativeOsNames];
 
     /// <summary>当前平台与架构对应的 Natives classifier 名称，按优先级排列。</summary>

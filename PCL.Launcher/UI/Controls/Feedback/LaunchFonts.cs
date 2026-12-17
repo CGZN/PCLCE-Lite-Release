@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Media;
 using Avalonia.Threading;
 using PCL.Core.App;
@@ -116,18 +116,6 @@ internal static class LaunchFonts
     public static FontFamily BuildRepresentativeFontFamily(LocalizationLanguage language)
     {
         return Parse(GetDefaultFamilies(language.FontProfile), FontFamily.Default);
-    }
-
-    /// <summary>
-    ///     MOTD 使用的字体：配置了 <c>Config.Preference.MotdFont</c> 时使用该字体，
-    ///     否则回到默认字体链。
-    /// </summary>
-    public static FontFamily ResolveMotdFont()
-    {
-        var configured = ConfigService.IsInitialized ? Config.Preference.MotdFont : string.Empty;
-        return string.IsNullOrWhiteSpace(configured)
-            ? ForCurrentLanguage()
-            : Build(configured);
     }
 
     /// <summary>生成字体链；<paramref name="customFontName" /> 为空时使用语言默认值。</summary>

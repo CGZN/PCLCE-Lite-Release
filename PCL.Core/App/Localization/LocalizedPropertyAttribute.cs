@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PCL.Core.App.Localization;
 
@@ -6,5 +6,4 @@ namespace PCL.Core.App.Localization;
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class LocalizedPropertyAttribute(string key) : Attribute
 {
-    public string Key { get; } = key;
 }

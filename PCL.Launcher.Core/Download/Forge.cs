@@ -503,11 +503,6 @@ public static partial class GameDownload
         public Version version = version ?? new Version();
 
         /// <summary>
-        ///     加载器名称。Forge / NeoForge / Cleanroom。
-        /// </summary>
-        public string LoaderName => forgeType.ToString();
-
-        /// <summary>
         ///     文件扩展名。不以小数点开头。
         /// </summary>
         public string FileExtension =>

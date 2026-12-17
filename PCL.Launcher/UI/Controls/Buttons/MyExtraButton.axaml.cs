@@ -1,4 +1,4 @@
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -392,14 +392,6 @@ public partial class MyExtraButton : Grid
     private void _RefreshScaleAfterRelease()
     {
         ExtraButtonInteraction.ReleaseScale(this, PanScale, ScaleKey);
-    }
-
-    private void _ResetHeldState()
-    {
-        _isLeftMouseHeld = false;
-        _isRightMouseHeld = false;
-        ExtraButtonInteraction.ResetScale(this, PanScale, ScaleKey);
-        RefreshColor();
     }
 
     private void _StopAnimations()

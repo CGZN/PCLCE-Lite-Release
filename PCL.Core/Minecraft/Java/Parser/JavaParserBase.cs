@@ -8,7 +8,7 @@ using PCL.Core.Utils;
 
 namespace PCL.Core.Minecraft.Java.Parser;
 
-/// <summary>Java 安装解析的公共入口与品牌/版本工具，具体二进制读取由平台实现负责。</summary>
+/// <summary>Java 安装解析的公共入口与品牌/版本工具，具体二进制读取由 Windows 实现负责。</summary>
 public abstract partial class JavaParserBase : IJavaParser
 {
     private static readonly Dictionary<string, JavaBrandType> _BrandMap = new()
@@ -52,8 +52,6 @@ public abstract partial class JavaParserBase : IJavaParser
 
     protected abstract JavaInstallation? ParseCore(string javaExePath);
 
-    [GeneratedRegex(@"\d+(?:[._]\d+)*")]
-    protected static partial Regex VersionPattern();
 
     protected static Version? ParseVersion(string? value)
     {

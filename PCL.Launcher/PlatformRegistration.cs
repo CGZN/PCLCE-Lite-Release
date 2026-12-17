@@ -1,22 +1,19 @@
 using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Platform;
-// ReSharper disable once RedundantUsingDirective
-using PCL.Core.Logging;
 
 namespace PCL;
 
-/// <summary>组装指定平台的服务并初始化应用运行时。</summary>
+/// <summary>组装平台服务并初始化应用运行时。</summary>
 public static class PlatformRegistration
 {
-    public static ApplicationServices Register(PlatformKind kind)
+    public static ApplicationServices Register()
     {
-        var platform = PlatformModuleFactory.Create(kind);
-        var ui = UiModuleFactory.Create(kind);
+        PlatformDetector.EnsureSupported();
         var services = new ApplicationServices
         {
-            Platform = platform,
-            Ui = ui
+            Platform = PlatformModuleFactory.Create(),
+            Ui = UiModuleFactory.Create()
         };
 
         ValidateRequiredServices(services);

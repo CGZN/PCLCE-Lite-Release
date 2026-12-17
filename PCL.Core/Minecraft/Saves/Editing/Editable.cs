@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PCL.Core.Minecraft.Saves.Editing;
 
@@ -24,16 +24,6 @@ public readonly record struct Editable<T> where T : struct
 
     /// <summary>新值。如果 <see cref="HasValue"/> 为 false，则抛出异常。</summary>
     public T Value => _hasValue ? _value : throw new InvalidOperationException("Editable 没有值。");
-
-    /// <summary>有值则返回新值，否则返回 <paramref name="defaultValue"/>。</summary>
-    public T GetValueOrDefault(T defaultValue) => _hasValue ? _value : defaultValue;
-
-    /// <summary>尝试获取新值。</summary>
-    public bool TryGetValue(out T value)
-    {
-        value = _value;
-        return _hasValue;
-    }
 
     /// <summary>返回值的字符串表示，无值时返回 "&lt;unspecified&gt;"。</summary>
     public override string ToString() => _hasValue ? _value!.ToString() ?? "" : "<unspecified>";

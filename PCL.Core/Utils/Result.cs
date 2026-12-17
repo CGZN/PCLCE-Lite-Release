@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
@@ -50,16 +50,6 @@ public sealed class Result<TOk, TErr>
     public bool IsFailure => !_isSuccess;
 
     /// <summary>
-    /// 获取成功值（仅在 IsSuccess 为 true 时有效）。
-    /// </summary>
-    public TOk Value => IsSuccess ? _value! : throw new InvalidOperationException("Cannot access Value of a failed Result.");
-
-    /// <summary>
-    /// 获取错误值（仅在 IsFailure 为 true 时有效）。
-    /// </summary>
-    public TErr Error => IsFailure ? _error! : throw new InvalidOperationException("Cannot access Error of a successful Result.");
-
-    /// <summary>
     /// 使用模式匹配处理成功和失败情况。
     /// </summary>
     public TR Match<TR>(Func<TOk, TR> onSuccess, Func<TErr, TR> onError)
@@ -86,47 +76,6 @@ public sealed class Result<TOk, TErr>
     /// </summary>
     public Result<T2, TErr> Map<T2>(Func<TOk, T2> mapper)
         => IsSuccess ? Result<T2, TErr>.Ok(mapper(_value!)) : Result<T2, TErr>.Err(_error!);
-
-    /// <summary>
-    /// 将 Result&lt;T, E&gt; 转换为 Result&lt;T, E2&gt;，通过映射错误值。
-    /// </summary>
-    public Result<TOk, TErr2> MapError<TErr2>(Func<TErr, TErr2> mapper)
-        => IsSuccess ? Result<TOk, TErr2>.Ok(_value!) : Result<TOk, TErr2>.Err(mapper(_error!));
-
-    /// <summary>
-    /// 如果成功，使用函数返回另一个 Result，实现链式调用。
-    /// 类似于 Rust 的 and_then。
-    /// </summary>
-    public Result<T2, TErr> Bind<T2>(Func<TOk, Result<T2, TErr>> mapper)
-        => IsSuccess ? mapper(_value!) : Result<T2, TErr>.Err(_error!);
-
-    /// <summary>
-    /// 如果失败，使用函数返回另一个 Result。
-    /// 类似于 Rust 的 or_else。
-    /// </summary>
-    public Result<TOk, TErr2> BindError<TErr2>(Func<TErr, Result<TOk, TErr2>> mapper)
-        => IsFailure ? mapper(_error!) : Result<TOk, TErr2>.Ok(_value!);
-
-    /// <summary>
-    /// 如果失败，提供一个默认值。
-    /// </summary>
-    public TOk OrElse(TOk defaultValue) => IsSuccess ? _value! : defaultValue;
-
-    /// <summary>
-    /// 如果失败，提供一个函数生成默认值。
-    /// </summary>
-    public TOk OrElse(Func<TOk> defaultValueFactory) => IsSuccess ? _value! : defaultValueFactory();
-
-    /// <summary>
-    /// 如果失败，抛出异常。
-    /// </summary>
-    public TOk Expect(string message) => IsSuccess ? _value! : throw new InvalidOperationException(message);
-
-    /// <summary>
-    /// 如果失败，抛出指定的异常。
-    /// </summary>
-    public TOk UnwrapOrThrow<TException>(Func<TErr, TException> exceptionFactory) where TException : Exception
-        => IsSuccess ? _value! : throw exceptionFactory(_error!);
 
     // 重写 ToString 用于调试
     private string _DebuggerDisplay => IsSuccess ? $"Ok({_value})" : $"Err({_error})";

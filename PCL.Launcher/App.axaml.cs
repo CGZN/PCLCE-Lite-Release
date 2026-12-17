@@ -21,13 +21,6 @@ public class App : Application
         AvaloniaXamlLoader.Load(this);
         LaunchFonts.InstallGlobalFont();
         LocalizationService.LanguageChanged += LaunchFonts.InstallGlobalFont;
-        Lifecycle.When(
-            LifecycleState.WindowCreated,
-            () =>
-            {
-                if (Lifecycle.CurrentApplication?.MainWindow is IAvaloniaWindowHost window)
-                    PlatformStartup.Shell.OnWindowCreated(window.Window);
-            });
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -35,7 +28,6 @@ public class App : Application
         ThemeCoordinator.Install();
         Tooltip.Enable();
         ClipboardInterceptor.Enable();
-        PlatformStartup.Shell.OnFrameworkInitialized(this);
 
         if (Lifecycle.CurrentApplication is IAvaloniaApplicationHost host)
             host.Attach(this);

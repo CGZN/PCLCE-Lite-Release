@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.IO;
 
@@ -7,12 +7,6 @@ namespace PCL.Core.IO;
 public class ByteStream(Stream stream)
 {
     private static readonly string[] _Units = ["B", "KiB", "MiB", "GiB", "TiB", "PiB", "EiB", "ZiB", "YiB"];
-    public long Length => stream.Length;
-
-    public string GetReadableLength()
-    {
-        return GetReadableLength(Length);
-    }
 
     /// <summary>
     ///     格式化大小

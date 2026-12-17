@@ -13,7 +13,7 @@ using PCL.UI.Controls;
 
 namespace PCL.Views.Shell;
 
-/// <summary>自绘标题栏：左侧 Logo 与四个主入口，二级页面显示返回键与标题，右侧为窗口按钮。 (macOS下会被<see cref="UseSystemCaptionButtons" />隐藏自绘按钮，变成系统原生红绿灯) Logo 模式、自定义文本与左右布局由配置与主题驱动，文本全部走本地化。</summary>
+/// <summary>自绘标题栏：左侧 Logo 与四个主入口，二级页面显示返回键与标题，右侧为窗口按钮。Logo 模式、自定义文本与左右布局由配置与主题驱动，文本全部走本地化。</summary>
 public partial class TitleBar : UserControl
 {
     private const string TitleLayerAnimationKey = "TitleBar Title Layer";
@@ -24,13 +24,10 @@ public partial class TitleBar : UserControl
 
     private readonly double _defaultHeight;
 
-    private bool _isExtended;
-
     private bool _isSecondary;
 
-    private double _leadingInset;
-
     private bool _updating;
+    private int _tabSelectionGeneration;
 
     public TitleBar()
     {
@@ -50,11 +47,34 @@ public partial class TitleBar : UserControl
 
         ThemeService.ColorThemeChanged += _OnColorThemeChanged;
         ThemeService.ColorModeChanged += _OnColorModeChanged;
+        HiddenFeatureState.Changed += OnHiddenFeatureStateChanged;
         Unloaded += (_, _) =>
         {
+            HiddenFeatureState.Changed -= OnHiddenFeatureStateChanged;
             ThemeService.ColorThemeChanged -= _OnColorThemeChanged;
             ThemeService.ColorModeChanged -= _OnColorModeChanged;
         };
+    }
+
+    private void OnHiddenFeatureStateChanged()
+    {
+        if (!Dispatcher.UIThread.CheckAccess())
+        {
+            Dispatcher.UIThread.Post(OnHiddenFeatureStateChanged);
+            return;
+        }
+
+        var previous = _tabButtons.FirstOrDefault(pair => pair.Value.Checked).Key;
+        BuildMainTabs();
+        if (MainTabDescriptor.Normalize(previous) != previous)
+        {
+            SetTabChecked(MainTab.Launch);
+            PageRouter.Navigate(MainTab.Launch);
+        }
+        else
+        {
+            SetTabChecked(previous);
+        }
     }
 
     private bool CanAnimateShell =>
@@ -81,6 +101,7 @@ public partial class TitleBar : UserControl
     }
 
     public event Action<MainTab>? TabSelected;
+    public event Action? TabSelecting;
 
     public event Action? BackRequested;
 
@@ -116,6 +137,7 @@ public partial class TitleBar : UserControl
 
     public void UpdateState(PageNavigationState state)
     {
+        _tabSelectionGeneration++;
         _updating = true;
         try
         {
@@ -146,25 +168,7 @@ public partial class TitleBar : UserControl
     private int EffectiveTitleType()
     {
         if (ThemeService.CurrentTheme == ColorTheme.HmclBlue) return 4;
-        return _isExtended ? (int)LauncherTitleType.None : (int)Config.Preference.WindowTitleType;
-    }
-
-    /// <summary>当窗口使用系统标题栏按钮（macOS 红绿灯）时，隐藏自绘的最小化与关闭按钮。</summary>
-    public void UseSystemCaptionButtons()
-    {
-        BtnTitleMin.IsVisible = false;
-        BtnTitleClose.IsVisible = false;
-    }
-
-    public void SetSystemTitleBarLayout(double? height, double leadingInset)
-    {
-        _isExtended = height is not null;
-        PanTitle.Height = height ?? _defaultHeight;
-        _leadingInset = leadingInset;
-        var margin = new Thickness(leadingInset, 0d, 0d, 0d);
-        PanTitleLeft.Margin = margin;
-        PanInnerTitle.Margin = margin;
-        RefreshTitleAppearance();
+        return (int)Config.Preference.WindowTitleType;
     }
 
     private void ApplyTitleLeftClamp()
@@ -176,7 +180,7 @@ public partial class TitleBar : UserControl
     private void ApplyLeftAlign(bool leftAlign, int titleType)
     {
         var width = leftAlign && titleType == 0
-            ? new GridLength(_leadingInset)
+            ? new GridLength(0d)
             : new GridLength(1d, GridUnitType.Star);
         PanTitleMain.ColumnDefinitions[0].Width = width;
         ApplyTitleLeftClamp();
@@ -280,7 +284,10 @@ public partial class TitleBar : UserControl
         PanTitleSelect.Children.Clear();
         _tabButtons.Clear();
 
-        foreach (var descriptor in PageCatalog.MainTabs.OrderBy(tab => tab.Order))
+        var tabs = PageCatalog.MainTabs
+            .Where(tab => tab.IsVisible?.Invoke() ?? true)
+            .OrderBy(tab => tab.Order);
+        foreach (var descriptor in tabs)
         {
             var button = new MyRadioButton
             {
@@ -296,20 +303,23 @@ public partial class TitleBar : UserControl
             _tabButtons[descriptor.Id] = button;
             PanTitleSelect.Children.Add(button);
         }
-
-        SetTabChecked(MainTab.Launch);
     }
 
     private void SetTabChecked(MainTab tab)
     {
+        var target = MainTabDescriptor.Normalize(tab);
         foreach (var (id, button) in _tabButtons)
-            button.Checked = id == tab;
+            button.Checked = id == target;
     }
 
     private void Tab_OnCheck(MyRadioButton sender, bool raiseByMouse)
     {
         if (_updating || !raiseByMouse) return;
-        if (sender.CheckCommandParameter is MainTab tab)
+        if (sender.CheckCommandParameter is not MainTab tab) return;
+        var generation = ++_tabSelectionGeneration;
+        TabSelecting?.Invoke();
+        if (generation == _tabSelectionGeneration && sender.Checked && IsLoaded
+            && TopLevel.GetTopLevel(this) is { IsHitTestVisible: true })
             TabSelected?.Invoke(tab);
     }
 

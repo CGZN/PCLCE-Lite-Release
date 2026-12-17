@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Views.Pages.Download;
@@ -15,9 +15,6 @@ public partial class MinecraftVersionListView : UserControl
         InitializeComponent();
         Grid.SetIsSharedSizeScope(PanVersions, true);
     }
-
-    internal MinecraftVersionCatalog Catalog =>
-        _catalog ?? throw new InvalidOperationException("版本列表尚未初始化。");
 
     public bool HasVersions => _catalog?.HasVersions == true;
 

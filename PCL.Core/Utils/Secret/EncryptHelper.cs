@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Buffers.Binary;
 using System.ComponentModel;
 using System.IO;
@@ -12,20 +12,17 @@ using PCL.Core.Utils.Encryption;
 using PCL.Core.Utils.Exts;
 using Aes = System.Runtime.Intrinsics.X86.Aes;
 
-
 namespace PCL.Core.Utils.Secret;
 
 public static class EncryptHelper
 {
     private static readonly byte[] _Key = [.. "PCL CE Encryption Key"u8];
 
-    /// <summary>密钥文件的本地保护方案，由平台决定（Windows DPAPI / 其他平台机器绑定 AES-GCM）。</summary>
+    /// <summary>密钥文件的本地保护方案（Windows DPAPI）。</summary>
     private static readonly Lazy<IKeyProtector> _KeyProtectorFactory = new(() =>
         ApplicationRuntime.IsInitialized
             ? ApplicationRuntime.Current.Platform.CreateKeyProtector(_Key)
-            : OperatingSystem.IsWindows()
-                ? new WindowsKeyProtector(_Key)
-                : new UnixKeyProtector(_Key));
+            : new WindowsKeyProtector(_Key));
 
     private static readonly Lazy<(IEncryptionProvider Provider, uint Version)> _DefaultProvider =
         new(_SelectBestEncryption);
@@ -112,11 +109,6 @@ public static class EncryptHelper
 
         private const uint MagicNumber = 0x454E4321;
 
-        public static EncryptionData FromBase64(string base64)
-        {
-            return FromBytes(Convert.FromBase64String(base64));
-        }
-
         public static EncryptionData FromBytes(ReadOnlySpan<byte> bytes)
         {
             // 0 - 4  MagicNumber |  4 - 8 version || 8 - 12 bytes rData length | n bytes rData
@@ -179,7 +171,7 @@ public static class EncryptHelper
 
     /// <summary>
     /// 用户密钥。只在成功获取后缓存——失败不会被记住，下次访问会重新尝试。<br /> 注意：密钥文件的 version（1 = 旧版 CAPI DPAPI，2 =
-    /// CNG DPAPI，3 = 非 Windows 平台机器绑定 AES-GCM）与 <see cref="SecretEncrypt" /> 的数据算法
+    /// CNG DPAPI）与 <see cref="SecretEncrypt" /> 的数据算法
     /// version（0/1/2）语义无关。
     /// </summary>
     internal static byte[] EncryptionKey
@@ -235,7 +227,7 @@ public static class EncryptHelper
         return _CreateKey(keyFile);
     }
 
-    /// <summary>读取密钥；旧版本保护（Windows v1）会在解密成功后惰性迁移为当前平台的存储版本。内容不可用时抛出。</summary>
+    /// <summary>读取密钥；旧版本保护（v1）会在解密成功后惰性迁移为当前存储版本。内容不可用时抛出。</summary>
     private static byte[] _ReadKey(string keyFile)
     {
         var data = EncryptionData.FromBytes(File.ReadAllBytes(keyFile));
@@ -254,10 +246,7 @@ public static class EncryptHelper
         var key = new byte[32];
         RandomNumberGenerator.Fill(key);
         if (!KeyProtector.TryProtect(key, out var storeData))
-            throw new InvalidOperationException(
-                OperatingSystem.IsWindows()
-                    ? "本机 DPAPI 不可用，无法创建用户密钥"
-                    : "本机密钥保护不可用，无法创建用户密钥");
+            throw new InvalidOperationException("本机 DPAPI 不可用，无法创建用户密钥");
         _QuarantineBrokenKeyFile(keyFile); // 已确认能重建，才动原文件
         if (!_WriteKeyFile(keyFile, storeData))
             LogWrapper.Error("Encryption", $"用户密钥写入失败，本次运行仅使用内存密钥：{keyFile}");
@@ -283,16 +272,6 @@ public static class EncryptHelper
                 fs.Write(storeData);
                 fs.Flush(true);
             }
-
-            if (!OperatingSystem.IsWindows())
-                try
-                {
-                    File.SetUnixFileMode(tmpFile, UnixFileMode.UserRead | UnixFileMode.UserWrite);
-                }
-                catch (PlatformNotSupportedException)
-                {
-                    /* 非 Unix 平台没有 Unix 权限模型 */
-                }
 
             File.Move(tmpFile, keyFile, true);
             return true;

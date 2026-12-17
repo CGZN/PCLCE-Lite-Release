@@ -29,11 +29,7 @@ public sealed class SystemDialogsAsyncTest
         ApplicationRuntime.Initialize(
             new ApplicationServices
             {
-                Platform = new PlatformModule
-                {
-                    Kind = PlatformKind.Linux,
-                    Capabilities = PlatformCapabilities.Linux
-                },
+                Platform = new PlatformModule(),
                 Ui = new UiModule(),
                 Services = provider
             });
@@ -115,9 +111,9 @@ public sealed class SystemDialogsAsyncTest
 
     private sealed class TestFileDialogService : IFileDialogService
     {
-        public const string FolderPath = "/tmp/pcl-selected/";
-        public const string SavePath = "/tmp/pcl-selected.txt";
-        public static readonly string[] Files = ["/tmp/a.jar", "/tmp/b.jar"];
+        public const string FolderPath = @"C:\pcl-selected\";
+        public const string SavePath = @"C:\pcl-selected.txt";
+        public static readonly string[] Files = [@"C:\a.jar", @"C:\b.jar"];
 
         public string? LastTitle { get; private set; }
 

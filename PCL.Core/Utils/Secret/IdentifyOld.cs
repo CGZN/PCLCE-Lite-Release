@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Management;
 using System.Runtime.InteropServices;
 using PCL.Core.App;
@@ -21,8 +21,6 @@ public static class IdentifyOld
             ? DefaultRawCode
             : SHA256Provider.Instance.ComputeHash(CpuId).ToHexString().ToUpper());
 
-    private static readonly Lazy<string> _LaunchId = new(_GetLaunchId);
-
     private static readonly Lazy<string> _LazyEncryptKey =
         new(() => SHA512Provider
             .Instance.ComputeHash(RawCode)
@@ -30,24 +28,17 @@ public static class IdentifyOld
             .Substring(4, 32)
             .ToUpper());
 
-    public static string GetGuid() => Guid.NewGuid().ToString();
-
     [Obsolete("Use Identify.LaunchId instead")]
     public static string? CpuId => _LazyCpuId.Value;
 
     [Obsolete("Use Identify.RawCode instead")]
     public static string RawCode => _LazyRawCode.Value;
 
-    [Obsolete("Use Identify.LaunchId instead")]
-    public static string LaunchId => _LaunchId.Value;
-
     [Obsolete("Use Identify.EncryptKey instead")]
     public static string EncryptKey => _LazyEncryptKey.Value;
 
     private static string? _GetCpuId()
     {
-        if (!OperatingSystem.IsWindows()) return Identify.GetNonWindowsFingerprintMaterial();
-
         try
         {
             using var searcher =
@@ -93,28 +84,5 @@ public static class IdentifyOld
         return null;
     }
 
-    public static string GetMachineId(string randomId)
-    {
-        return SHA512Provider.Instance.ComputeHash($"{randomId}|{CpuId}").ToHexString().ToUpper();
-    }
 
-    private static string _GetLaunchId()
-    {
-        try
-        {
-            if (string.IsNullOrEmpty(States.System.LaunchUuid))
-                States.System.LaunchUuid = GetGuid();
-            var hashCode = GetMachineId(States.System.LaunchUuid)
-                .Substring(6, 16)
-                .Insert(4, "-")
-                .Insert(9, "-")
-                .Insert(14, "-");
-            return hashCode;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Error(ex, "Identify", "无法获取短识别码");
-            return "PCL2-CECE-GOOD-2025";
-        }
-    }
 }

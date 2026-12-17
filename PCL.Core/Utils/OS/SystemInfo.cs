@@ -17,10 +17,10 @@ public static class SystemInfo
         RuntimeInformation.OSArchitecture == Architecture.Arm64;
 
     private static readonly Lazy<bool> _IsGbkEncoding = new(static () =>
-        OperatingSystem.IsWindows() && KernelInterop.GetACP() == 936);
+        KernelInterop.GetACP() == 936);
 
     /// <summary>
-    /// 是否使用 GBK 编码。非 Windows 平台恒为 <c>false</c>。
+    /// 是否使用 GBK 编码。
     /// </summary>
     public static bool IsGBKEncoding => _IsGbkEncoding.Value;
 

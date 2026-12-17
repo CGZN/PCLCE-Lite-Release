@@ -3,7 +3,7 @@ using PCL.Core.Utils.OS;
 
 namespace PCL.Platform;
 
-/// <summary>各平台共用的运行环境检查。</summary>
+/// <summary>运行环境检查基类。</summary>
 public abstract class RuntimeEnvironmentServiceBase : IRuntimeEnvironmentService
 {
     private static readonly string[] _SocialSoftwareFolderNames = ["xwechat_files", "wechat_files", "WeChat Files", "Tencent Files"];

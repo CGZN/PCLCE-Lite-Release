@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
 using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
@@ -21,14 +21,6 @@ public partial class PageInstanceSavesLeftViewModel : ViewModelBase
     public static bool ShowDatapackTab { get; set; } = true;
 
     public static bool IsDatapackTabVisible => ShowDatapackTab;
-
-    public IReadOnlyList<PageInstanceSavesLeftItem> Items { get; } =
-    [
-        .. VersionSavesPage.SubPages.Select(descriptor => new PageInstanceSavesLeftItem(
-            descriptor.Id,
-            descriptor.TitleKey,
-            descriptor.IconKey ?? string.Empty))
-    ];
 
     public void Attach()
     {
@@ -86,8 +78,3 @@ public partial class PageInstanceSavesLeftViewModel : ViewModelBase
     }
 }
 
-/// <summary>存档左栏中的一条导航项。</summary>
-public sealed record PageInstanceSavesLeftItem(
-    SubPageId SubPage,
-    string TitleKey,
-    string SvgIcon);

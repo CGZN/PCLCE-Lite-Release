@@ -140,51 +140,6 @@ public class SchemaManager(string connectionString)
                                                               group_name      TEXT NOT NULL DEFAULT '',
                                                               priority        INTEGER NOT NULL DEFAULT 1
                                                           );
-
-                                                          CREATE TABLE IF NOT EXISTS instance_cache (
-                                                              instance_path   TEXT NOT NULL PRIMARY KEY,
-                                                              instance_name   TEXT NOT NULL,
-                                                              instance_state  TEXT NOT NULL DEFAULT 'Error',
-                                                              card_type       INTEGER NOT NULL DEFAULT 0,
-                                                              is_starred      INTEGER NOT NULL DEFAULT 0,
-                                                              logo            TEXT,
-                                                              description     TEXT,
-                                                              release_time    TEXT,
-                                                              vanilla_name    TEXT,
-                                                              vanilla_version TEXT,
-                                                              drop_number     INTEGER NOT NULL DEFAULT 0,
-                                                              reliable        INTEGER NOT NULL DEFAULT 1,
-                                                              loaders_json    TEXT NOT NULL DEFAULT '[]',
-                                                              main_class      TEXT,
-                                                              assets_index    TEXT,
-                                                              inherits_from   TEXT,
-                                                              java_version    INTEGER,
-                                                              source_json_hash TEXT NOT NULL,
-                                                              format_version  INTEGER NOT NULL DEFAULT 1,
-                                                              cached_at       TEXT NOT NULL DEFAULT (datetime('now')),
-                                                              last_loaded_at  TEXT
-                                                          );
-
-                                                          CREATE TABLE IF NOT EXISTS component_cache (
-                                                              instance_path   TEXT NOT NULL,
-                                                              comp_type       TEXT NOT NULL,
-                                                              file_name       TEXT NOT NULL,
-                                                              relative_path   TEXT NOT NULL,
-                                                              file_hash       TEXT,
-                                                              file_size       INTEGER NOT NULL DEFAULT 0,
-                                                              last_modified   TEXT NOT NULL,
-                                                              enabled         INTEGER NOT NULL DEFAULT 1,
-                                                              mod_name        TEXT,
-                                                              mod_version     TEXT,
-                                                              mod_author      TEXT,
-                                                              mod_description TEXT,
-                                                              mod_loader      TEXT,
-                                                              mod_deps        TEXT,
-                                                              cache_version   INTEGER NOT NULL DEFAULT 7,
-                                                              scanned_at      TEXT NOT NULL DEFAULT (datetime('now')),
-                                                              scan_hash       TEXT,
-                                                              PRIMARY KEY (instance_path, comp_type, file_name)
-                                                          );
                                                           
                                                           CREATE TABLE IF NOT EXISTS cache_stats (
                                                               stat_name  TEXT NOT NULL PRIMARY KEY,
@@ -201,8 +156,6 @@ public class SchemaManager(string connectionString)
                                                       CREATE INDEX IF NOT EXISTS idx_ce_access   ON cache_entries(last_access_at);
                                                       CREATE INDEX IF NOT EXISTS idx_ce_priority ON cache_entries(priority);
                                                       CREATE INDEX IF NOT EXISTS idx_ce_hits     ON cache_entries(hit_count);
-                                                      CREATE INDEX IF NOT EXISTS idx_cc_instance ON component_cache(instance_path);
-                                                      CREATE INDEX IF NOT EXISTS idx_cc_scanhash ON component_cache(instance_path, comp_type, scan_hash);
                                                   
                                               """;
 

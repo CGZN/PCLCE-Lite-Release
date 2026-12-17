@@ -3,7 +3,7 @@ using PCL.Core.Platform;
 
 namespace PCL.Platform;
 
-/// <summary>跨平台外部命令执行器。只负责进程生命周期和标准输出采集，不携带业务参数。</summary>
+/// <summary>外部命令执行器。只负责进程生命周期和标准输出采集，不携带业务参数。</summary>
 public sealed class ExternalCommandRunner : IExternalCommandRunner
 {
     public bool ExistsOnPath(string command)
@@ -18,10 +18,8 @@ public sealed class ExternalCommandRunner : IExternalCommandRunner
         if (string.IsNullOrWhiteSpace(path))
             return false;
 
-        var extensions = OperatingSystem.IsWindows()
-            ? (Environment.GetEnvironmentVariable("PATHEXT") ?? ".EXE;.CMD;.BAT;.COM")
-            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-            : [""];
+        var extensions = (Environment.GetEnvironmentVariable("PATHEXT") ?? ".EXE;.CMD;.BAT;.COM")
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         foreach (
             var directory in path.Split(
@@ -30,9 +28,6 @@ public sealed class ExternalCommandRunner : IExternalCommandRunner
         {
             if (File.Exists(Path.Combine(directory, command)))
                 return true;
-
-            if (!OperatingSystem.IsWindows())
-                continue;
 
             if (extensions
                 .Select(extension => Path.Combine(directory, command + extension))

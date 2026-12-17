@@ -1,4 +1,3 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.Utils.OS;
 
@@ -8,13 +7,9 @@ namespace PCL.Core.Test;
 public class KernelInteropTest
 {
     [TestMethod]
-    public void PhysicalMemoryShouldBeAvailableOnCurrentPlatform()
+    public void PhysicalMemoryShouldBeAvailable()
     {
         var (total, available) = KernelInterop.GetPhysicalMemoryBytes();
-        if (!OperatingSystem.IsWindows()
-            && !OperatingSystem.IsLinux()
-            && !OperatingSystem.IsMacOS())
-            Assert.Inconclusive("当前平台未实现物理内存查询");
 
         Assert.IsGreaterThan(0UL, total, "总物理内存应大于 0");
         Assert.IsLessThanOrEqualTo(total, available, "可用物理内存不应大于总物理内存");

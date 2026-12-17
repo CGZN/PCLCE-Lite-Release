@@ -38,7 +38,7 @@ internal static partial class UiFramePump
     private static string _loggedMode = string.Empty;
 
     private static bool UseTimer =>
-        ForceTimer || AnimationService.PreferTimerClock || _timerPreferred;
+        ForceTimer || _timerPreferred;
 
     public static bool IsRunning { get; private set; }
 
@@ -114,9 +114,7 @@ internal static partial class UiFramePump
                 "timer",
                 ForceTimer
                     ? "PCL_ANIMATION_TIMER=1"
-                    : AnimationService.PreferTimerClock
-                        ? "原生 Wayland 固定帧率"
-                        : "RAF 曾经过密");
+                    : "RAF 曾经过密");
             return;
         }
 
@@ -233,10 +231,7 @@ internal static partial class UiFramePump
         _RequestRaf();
     }
 
-    /// <summary>
-    ///     RAF 回调过密时切换到定时器。原生 Wayland 的合成器在持续动画期间
-    ///     可能以远高于刷新率的频率推进 composition，继续请求 RAF 会让 UI 线程自旋。
-    /// </summary>
+    /// <summary>RAF 回调过密时切换到定时器，避免 UI 线程自旋。</summary>
     private static void SwitchToTimer()
     {
         if (_timerPreferred) return;

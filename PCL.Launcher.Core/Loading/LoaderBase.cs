@@ -1,4 +1,4 @@
-using PCL.Core.App;
+﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils;
 
@@ -23,8 +23,6 @@ public static partial class Loading
 
         public delegate void PreviewFinishEventHandler(LoaderBase loader);
 
-        public const string WaitForExitTimeoutMessage = "等待加载器执行超时。";
-
         /// <summary>
         ///     用于状态改变检测的同步锁。
         /// </summary>
@@ -47,7 +45,6 @@ public static partial class Loading
         /// </summary>
         public int Uuid = LauncherCommon.GetUuid();
 
-
         /// <summary>
         ///     使用 LoaderCombo 加载时，该任务是否会阻碍后续任务的进行。
         /// </summary>
@@ -56,7 +53,7 @@ public static partial class Loading
         public bool hasOnStateChangedThread;
 
         /// <summary>
-        ///     等待加载器结束的异步等待者，用于 <see cref="WaitForExitAsync" /> 与 <see cref="WaitForExitTimeAsync" />。
+        ///     等待加载器结束的异步等待者，用于 <see cref="WaitForExitAsync" />。
         /// </summary>
         private readonly List<TaskCompletionSource> _exitWaiters = [];
 
@@ -278,48 +275,6 @@ public static partial class Loading
             }
         }
 
-        /// <summary>
-        ///     等待加载器完成，直到结束、抛出异常或超时。若加载器尚未开始，则会开始执行。
-        /// </summary>
-        /// <param name="timeout">等待的超时时间，以毫秒为单位。</param>
-        /// <param name="timeoutMessage">若执行超时，将会抛出的异常信息。</param>
-        public void WaitForExitTime(
-            int timeout,
-            object? input = null,
-            string timeoutMessage = WaitForExitTimeoutMessage,
-            object? loaderToSyncProgress = null,
-            bool isForceRestart = false)
-        {
-            Start(input, isForceRestart);
-            while (State == LoadState.Loading)
-            {
-                if (loaderToSyncProgress is not null)
-                    ((dynamic)loaderToSyncProgress).Progress = Progress;
-                Thread.Sleep(10);
-                timeout -= 10;
-                if (timeout < 0)
-                    throw new TimeoutException(timeoutMessage);
-            }
-
-            switch (State)
-            {
-                case LoadState.Finished:
-                    break;
-
-                case LoadState.Aborted:
-                    throw new ThreadInterruptedException("加载器执行已中断。");
-
-                case LoadState.Waiting:
-                case LoadState.Loading:
-                case LoadState.Failed:
-                default:
-                    {
-                        if (Error is null) throw new InvalidOperationException("未知错误！");
-                        throw Error;
-                    }
-            }
-        }
-
         public override bool Equals(object? obj)
         {
             var @base = obj as LoaderBase;
@@ -396,47 +351,6 @@ public static partial class Loading
                 Start(input, isForceRestart);
                 await WaitForWaiterAsync(waiter, loaderToSyncProgress, cancellationToken)
                     .ConfigureAwait(false);
-            }
-            finally
-            {
-                UnregisterExitWaiter(waiter);
-            }
-
-            ThrowIfExitFailed();
-        }
-
-        /// <summary>
-        ///     等待加载器结束，直到结束、抛出异常或超时。<br />
-        ///     不会阻塞调用线程，可以在 UI 线程中安全使用。
-        /// </summary>
-        /// <param name="timeout">等待的超时时间，以毫秒为单位。</param>
-        /// <param name="input">传递给加载器的输入。</param>
-        /// <param name="timeoutMessage">若执行超时，将会抛出的异常信息。</param>
-        /// <param name="loaderToSyncProgress">需要同步进度的加载器，可以为 <see langword="null" />。</param>
-        /// <param name="isForceRestart">是否强制重新执行。</param>
-        /// <param name="cancellationToken">取消等待。取消不会中止加载器本身，只会让本方法抛出 <see cref="OperationCanceledException" />。</param>
-        public async Task WaitForExitTimeAsync(
-            int timeout,
-            object? input = null,
-            string timeoutMessage = WaitForExitTimeoutMessage,
-            LoaderBase? loaderToSyncProgress = null,
-            bool isForceRestart = false,
-            CancellationToken cancellationToken = default)
-        {
-            var waiter = RegisterExitWaiter();
-            try
-            {
-                Start(input, isForceRestart);
-                var waitTask = WaitForWaiterAsync(waiter, loaderToSyncProgress, cancellationToken);
-                var completed = await Task.WhenAny(waitTask, Task.Delay(timeout, cancellationToken))
-                    .ConfigureAwait(false);
-                if (completed != waitTask)
-                {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    throw new TimeoutException(timeoutMessage);
-                }
-
-                await waitTask.ConfigureAwait(false);
             }
             finally
             {

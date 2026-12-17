@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
 
@@ -145,23 +145,6 @@ public class MyVirtualizingElement : Control
                 panel.Children.Insert(index, this);
             }
         }
-    }
-
-    /// <summary>
-    ///     获取实例化后的控件；若尚未实例化则立即实例化。
-    /// </summary>
-    public static Control TryInit(Control element)
-    {
-        var type = element.GetType();
-        if (type.IsGenericType
-            && type.GetGenericTypeDefinition() == typeof(MyVirtualizingElement<>))
-        {
-            var method = type.GetMethod(nameof(Init), Type.EmptyTypes);
-            if (method?.Invoke(element, null) is Control result)
-                return result;
-        }
-
-        return element is MyVirtualizingElement virtualizing ? virtualizing.Init() : element;
     }
 }
 

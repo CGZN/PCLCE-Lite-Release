@@ -6,7 +6,7 @@
 
 **A personal fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-1.3.8-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.2.6-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -56,7 +56,7 @@ The goal of this fork is to "subtract and harden on top of the original, and kee
 | Pre-launch security check | Detects instances using vulnerable Log4j2 (< 2.10) or `lwjgl-freetype` (< 3.4) before launch. Notice only, never blocks; "don't show again" is available |
 | Legacy Log4j mitigation | Injects `-Dlog4j.configurationFile` for 1.7.2–1.16.5, pointing at bundled patched configs consistent with Mojang's official ones, choosing the matching layout version at the 17w15a boundary; can be disabled per instance under Instance settings → Advanced, with `LaunchAdvanceDisableLegacyLog4jFix` as the global switch |
 | Version JSON `logging` field | Implements the official `logging.client` channel: downloads the config to `assets/log_configs`, verifies SHA1, then injects the argument; falls back to the bundled config automatically on failure without interrupting launch |
-| Minecraft2Shell mitigation | Replaces the whole `lwjgl-freetype` 3.4.3 / 3.4.1 group with Mojang's patched branch while assembling the library list; for 3.3.3 only the per-platform native libraries are replaced (the core Java binding stays 3.3.3), and if the override table misses, the pre-launch notice and the instance upgrade entry cover it |
+| Minecraft2Shell mitigation | While assembling the library list, decides dynamically by the `lwjgl-freetype` version itself: native libraries of any 3.3.x / 3.4.x and legacy `-mojang` builds are replaced with Mojang's 2.15.0 patched branch; for 3.4.3 / 3.4.1 the core library is replaced as a whole, while 3.3.x only replaces the per-platform native libraries (the core Java binding stays on its original version); if nothing matches, the pre-launch notice and the instance upgrade entry cover it |
 | Argument precedence | User / modpack supplied > debug-level log4j config > version JSON official config > bundled patched config |
 
 ### Version file maintenance and backups
@@ -71,9 +71,9 @@ The Manage card on the instance overview page provides **Verify version files**,
 ### Interface and branding
 
 - The display name in the title bar and About page is `PCLCE Lite`.
-- The icon is a flat brand-blue `#1171D1` square with a white `PCLCE Lite` wordmark (vertical `PCLCE` on the left, large `Lite` on the right); `icon.png`, `icon.ico`, `icon.icns`, `icon-mac.png`, `icon.svg`, and the embedded About page icon are updated together.
+- The icon is a flat brand-blue `#1171D1` square with a white `PCLCE Lite` wordmark (vertical `PCLCE` on the left, large `Lite` on the right); `icon.png`, `icon.ico`, `icon.icns`, `icon.svg`, and the embedded About page icon are updated together.
 - Fixed preset instance icons not showing; relative paths in existing configs are normalized to packaged resource URIs.
-- The About page's "About" card lists Plain Craft Launcher 2, Plain Craft Launcher Community Edition, PCLCE-65534, and PCLCE Lite with their relationships and official links, with the current version shown on the PCLCE Lite row; the "Developer" card lists LTCat (龙腾猫跃), PCL Community, and CGZN.
+- The About page's "About" card lists Plain Craft Launcher 2, PCL Community Edition, PCLCE-65534, and PCLCE Lite with their relationships and official links, with the current version shown on the PCLCE Lite row; the "Developer" card lists LTCat (龙腾猫跃), PCL Community, and CGZN; "Special thanks" lists individuals and organizations that helped.
 - The Minecraft purchase prompt required by the PCL license is kept: `Beta` / `Release` builds prompt to support the game when no Microsoft profile is detected, and "maybe later" does not block launch; local `Debug` builds do not show it.
 
 ## Who is this for
@@ -118,4 +118,5 @@ As required by the PCL license, this fork:
 
 - [龙腾猫跃](https://github.com/Meloong-Git) — author of Plain Craft Launcher
 - [PCL Community](https://github.com/PCL-Community) — maintainers of PCL Community Edition
+- [MerlinKitsune](https://github.com/MerlinKitsune) — provided some high-quality code
 - Every third-party component author listed in `metadata.json`

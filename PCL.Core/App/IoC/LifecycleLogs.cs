@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -17,9 +17,6 @@ partial class Lifecycle
 
     public static string PendingLogDirectory { get; set; } = Path.Combine(Paths.Data, "Log");
     public static string PendingLogFileName { get; set; } = "LastPending.log";
-
-    /// <summary>Whether the log service has been started and buffered items are being forwarded.</summary>
-    public static bool IsLogServiceStarted => _logService is not null;
 
     /// <summary>
     /// Forwards one item to the log service. Deliberately called outside the pending-list

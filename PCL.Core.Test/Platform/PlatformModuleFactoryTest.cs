@@ -1,6 +1,4 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PCL.Core.Platform;
 using PCL.Platform;
 
 namespace PCL.Core.Test.Platform;
@@ -9,9 +7,8 @@ namespace PCL.Core.Test.Platform;
 public sealed class PlatformModuleFactoryTest
 {
     [TestMethod]
-    public void CreateRejectsUnknownPlatform()
+    public void CreateReturnsPlatformModule()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
-            PlatformModuleFactory.Create((PlatformKind)int.MaxValue));
+        Assert.IsNotNull(PlatformModuleFactory.Create());
     }
 }

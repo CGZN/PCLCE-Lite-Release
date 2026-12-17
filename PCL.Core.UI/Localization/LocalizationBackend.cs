@@ -10,8 +10,8 @@ using PCL.Core.Platform;
 namespace PCL.Core.UI;
 
 /// <summary>
-/// 基于 Avalonia 资源字典的本地化后端：语言资源由 WPF 语言字典按原结构转换而来， 以 <see cref="ResourceInclude" />
-/// 合并到应用资源，查找与语言切换均走 Avalonia 资源体系。 启动器 UI 字体由启动器层的 <c>LaunchFonts</c> 统一管理，本后端不重复设置字体。
+/// 基于 Avalonia 资源字典的本地化后端：语言资源以 <see cref="ResourceInclude" /> 合并到应用资源，
+/// 查找与语言切换均走 Avalonia 资源体系。 启动器 UI 字体由启动器层的 <c>LaunchFonts</c> 统一管理，本后端不重复设置字体。
 /// </summary>
 public sealed class LocalizationBackend(IUiDispatcher dispatcher) : ILocalizationBackend
 {

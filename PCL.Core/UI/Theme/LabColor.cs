@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Wacton.Unicolour;
 
 namespace PCL.Core.UI.Theme;
@@ -77,18 +77,6 @@ public class LabColor
     }
 
     /// <summary>
-    ///     Create a <see cref="LabColor" /> instance.
-    /// </summary>
-    public static LabColor Create(
-        double l,
-        double a,
-        double b,
-        double alpha = 1.0)
-    {
-        return new LabColor(l, a, b, alpha);
-    }
-
-    /// <summary>
     ///     Create a <see cref="LabColor" /> instance from OKLCH values.
     /// </summary>
     public static LabColor FromLch(
@@ -98,33 +86,6 @@ public class LabColor
         double alpha = 1.0)
     {
         var unicolour = new Unicolour(ColourSpace.Oklch, l, c, h, alpha);
-        return CreateInternal(unicolour);
-    }
-
-    /// <summary>
-    ///     Create a <see cref="LabColor" /> instance from RGB values.<br />
-    ///     <b>NOTE</b>: The alpha value is a number typed double, not byte.
-    /// </summary>
-    public static LabColor FromRgb(
-        byte r,
-        byte g,
-        byte b,
-        double alpha = 1.0)
-    {
-        var unicolour = new Unicolour(ColourSpace.Rgb255, r, g, b, alpha);
-        return CreateInternal(unicolour);
-    }
-
-    /// <summary>
-    ///     Create a <see cref="LabColor" /> instance from ScRGB values.
-    /// </summary>
-    public static LabColor FromRgb(
-        double r,
-        double g,
-        double b,
-        double alpha = 1.0)
-    {
-        var unicolour = new Unicolour(ColourSpace.RgbLinear, r, g, b, alpha);
         return CreateInternal(unicolour);
     }
 

@@ -1,8 +1,7 @@
-namespace PCL.Core.UI.Animation.Easings;
+﻿namespace PCL.Core.UI.Animation.Easings;
 
 public class QuarticEaseIn : Easing
 {
-    public static QuarticEaseIn Shared { get; } = new();
 
     protected override double EaseCore(double progress)
     {

@@ -12,7 +12,7 @@ using PCL.Network;
 
 namespace PCL;
 
-/// <summary>设置页面「关于」页的视图模型。</summary>
+/// <summary>设置页面「软件信息」页的视图模型。</summary>
 public partial class PageSetupAboutViewModel : ViewModelBase
 {
     private const string ContributorsApi =

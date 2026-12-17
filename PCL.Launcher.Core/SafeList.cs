@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 
 namespace PCL;
 
@@ -118,19 +118,6 @@ public class SafeList<T> : IDisposable, ICollection<T>
         finally
         {
             _lock.ExitReadLock();
-        }
-    }
-
-    public void RemoveAt(int index)
-    {
-        _lock.EnterWriteLock();
-        try
-        {
-            _internalList.RemoveAt(index);
-        }
-        finally
-        {
-            _lock.ExitWriteLock();
         }
     }
 }

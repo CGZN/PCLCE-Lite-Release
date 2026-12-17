@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -13,8 +13,6 @@ public sealed class HomepageAvaloniaRenderResult
     public Control? Root { get; init; }
 
     public string? Error { get; init; }
-
-    public List<string> Warnings { get; } = [];
 }
 
 /// <summary>

@@ -8,23 +8,8 @@ namespace PCL.Core.Test.Platform;
 public sealed class PlatformDetectorTest
 {
     [TestMethod]
-    public void DetectReturnsCurrentOperatingSystem()
+    public void EnsureSupportedAcceptsWindows()
     {
-        if (!OperatingSystem.IsWindows()
-            && !OperatingSystem.IsLinux()
-            && !OperatingSystem.IsMacOS())
-        {
-            Assert.ThrowsExactly<PlatformNotSupportedException>(() => PlatformDetector.Detect());
-            return;
-        }
-
-        var platform = PlatformDetector.Detect();
-
-        if (OperatingSystem.IsWindows())
-            Assert.AreEqual(PlatformKind.Windows, platform);
-        else if (OperatingSystem.IsLinux())
-            Assert.AreEqual(PlatformKind.Linux, platform);
-        else
-            Assert.AreEqual(PlatformKind.MacOs, platform);
+        PlatformDetector.EnsureSupported();
     }
 }

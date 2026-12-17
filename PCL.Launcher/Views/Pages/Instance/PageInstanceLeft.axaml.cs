@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using PCL.Navigation;
@@ -22,8 +22,6 @@ public partial class PageInstanceLeft : MyPageLeft, IRefreshable
         AttachedToVisualTree += (_, _) => RefreshOnNavigate();
         DetachedFromVisualTree += (_, _) => ViewModel.InvalidateRefresh();
     }
-
-    public static McInstance? CurrentInstance => PageInstanceLeftViewModel.CurrentInstance;
 
     public static PageInstanceLeft? Current { get; private set; }
 

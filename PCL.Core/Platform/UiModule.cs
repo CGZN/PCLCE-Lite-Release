@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PCL.Core.Platform;
 
@@ -6,11 +6,7 @@ namespace PCL.Core.Platform;
 public sealed class UiModule : IDisposable
 {
     public IUiDispatcher Dispatcher => _Get<IUiDispatcher>();
-    public IClipboardService Clipboard => _Get<IClipboardService>();
     public IFileDialogService FileDialogs => _Get<IFileDialogService>();
-    public IResourceStore ResourceStore => _Get<IResourceStore>();
-    public ILocalizationBackend Localization => _Get<ILocalizationBackend>();
-    public IThemeBackend Theme => _Get<IThemeBackend>();
     public ISystemThemeProvider SystemTheme => _Get<ISystemThemeProvider>();
     public ISystemNotificationService Notifications => _Get<ISystemNotificationService>();
 

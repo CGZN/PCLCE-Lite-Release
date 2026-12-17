@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
@@ -140,8 +140,6 @@ public sealed class MySkin : Grid
         get => ViewModel.HasCape;
         set => ViewModel.HasCape = value;
     }
-
-    public bool CanSave => ViewModel.CanSave;
 
     public string Address
     {

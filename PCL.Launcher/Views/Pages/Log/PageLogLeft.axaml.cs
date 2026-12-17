@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Threading;
@@ -38,8 +38,6 @@ public partial class PageLogLeft : MyPageLeft, IRefreshable
     public PageLogLeftViewModel ViewModel { get; } = new();
 
     public Dictionary<int, LogBuffer> LogBuffers => ViewModel.LogBuffers;
-
-    public List<KeyValuePair<int, GameWatcher.Watcher>> ShownLogs => ViewModel.ShownLogs;
 
     public GameWatcher.Watcher? CurrentLog => ViewModel.CurrentLog;
 
@@ -95,11 +93,6 @@ public partial class PageLogLeft : MyPageLeft, IRefreshable
     public void AttachWatcher(GameWatcher.Watcher watcher)
     {
         ViewModel.AttachWatcher(watcher);
-    }
-
-    public static ulong GetMaxLogCount()
-    {
-        return PageLogLeftViewModel.GetMaxLogCount();
     }
 
     public void SelectionChange(int uuid)

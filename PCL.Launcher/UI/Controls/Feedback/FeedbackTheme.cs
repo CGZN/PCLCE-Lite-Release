@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Markup.Xaml.Styling;
@@ -48,52 +48,13 @@ internal static class FeedbackTheme
     /// <summary>
     ///     从资源字典读取画刷，找不到时回退到 <paramref name="fallback" />。
     ///     返回的是主题字典里的共享实例，同一主题下重复调用不会分配新画刷；
-    ///     调用方不要修改返回画刷，需要不同透明度时用 <see cref="Tint" /> 另建。
+    ///     调用方不要修改返回画刷，需要不同透明度时应另建画刷。
     /// </summary>
     public static IBrush GetBrush(StyledElement owner, string key, IBrush fallback)
     {
         return owner.TryFindResource(key, out var resource) && resource is IBrush brush
             ? brush
             : fallback;
-    }
-
-    /// <summary>
-    ///     从资源字典读取画刷颜色，找不到时回退到 <paramref name="fallback" />。
-    /// </summary>
-    public static Color GetColor(StyledElement owner, string key, Color fallback)
-    {
-        return owner.TryFindResource(key, out var resource) && resource is ISolidColorBrush brush
-            ? brush.Color
-            : fallback;
-    }
-
-    /// <summary>
-    ///     把属性绑定到核心 <c>ColorBrush*</c> 动态资源；资源随主题切换自动刷新。
-    /// </summary>
-    public static void BindDynamic(AvaloniaObject target, AvaloniaProperty property, string key)
-    {
-        _ = target.Bind(property, new DynamicResourceExtension(key));
-    }
-
-    /// <summary>
-    ///     基于给定颜色生成附带透明度的画刷，用于提示条的浅色底。
-    /// </summary>
-    public static SolidColorBrush Tint(Color color, double alpha)
-    {
-        return new SolidColorBrush(
-            Color.FromArgb(
-                MathHelper.MathByte(alpha * 255d),
-                color.R,
-                color.G,
-                color.B));
-    }
-
-    /// <summary>
-    ///     当前视觉根是否为深色主题。
-    /// </summary>
-    public static bool IsDarkTheme(StyledElement element)
-    {
-        return element.ActualThemeVariant == ThemeVariant.Dark;
     }
 
     /// <summary>

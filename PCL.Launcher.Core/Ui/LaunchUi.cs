@@ -1,4 +1,4 @@
-using PCL.Core.Platform;
+﻿using PCL.Core.Platform;
 
 namespace PCL;
 
@@ -81,11 +81,6 @@ public static class LaunchUi
     public static void SetGpuPreference(string javaExePath, bool preference)
     {
         Current?.SetGpuPreference(javaExePath, preference);
-    }
-
-    public static int? ShowSelect(string caption, IReadOnlyList<string> options)
-    {
-        return Current?.ShowSelect(caption, options);
     }
 
     public static Task<int?> ShowSelectAsync(string caption, IReadOnlyList<string> options)

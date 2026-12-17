@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.Platform;
@@ -11,9 +11,6 @@ public static class SystemDialogs
 {
     private static IFileDialogService? Service =>
         ApplicationRuntime.IsInitialized ? ApplicationRuntime.Current.Ui.FileDialogs : null;
-
-    /// <summary>当前平台是否有可用的文件对话框实现。</summary>
-    public static bool IsAvailable => Service?.IsAvailable ?? false;
 
     /// <summary>显示保存文件对话框，要求用户选择保存位置。</summary>
     /// <returns>用户选择的完整文件路径，如果取消或无可用的 UI 实现则返回空字符串。</returns>
@@ -79,43 +76,6 @@ public static class SystemDialogs
                 initialDirectory,
                 cancellationToken)
             ?? Task.FromResult("");
-    }
-
-    /// <summary>仅供工作线程使用的兼容入口。界面线程不得调用，否则会抛出异常；新代码应使用 <c>Select*Async</c>。</summary>
-    public static string SelectSaveFileBlockingOnWorkerThread(
-        string? title,
-        string fileName,
-        string? fileFilter = null,
-        string? initialDirectory = null)
-    {
-        return WaitOnWorkerThread(() => SelectSaveFileAsync(
-            title,
-            fileName,
-            fileFilter,
-            initialDirectory));
-    }
-
-    /// <summary>仅供工作线程使用的兼容入口。</summary>
-    public static string SelectFileBlockingOnWorkerThread(
-        string? fileFilter = null,
-        string? title = null,
-        string? initialDirectory = null)
-    {
-        return WaitOnWorkerThread(() => SelectFileAsync(fileFilter, title, initialDirectory));
-    }
-
-    /// <summary>仅供工作线程使用的兼容入口。</summary>
-    public static string[] SelectFilesBlockingOnWorkerThread(
-        string? fileFilter = null,
-        string? title = null,
-        string? initialDirectory = null,
-        bool allowMultiSelect = true)
-    {
-        return WaitOnWorkerThread(() => SelectFilesAsync(
-            fileFilter,
-            title,
-            initialDirectory,
-            allowMultiSelect));
     }
 
     /// <summary>仅供工作线程使用的兼容入口。</summary>

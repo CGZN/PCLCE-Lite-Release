@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using Microsoft.VisualBasic;
 
 namespace PCL.Text;
@@ -72,25 +72,14 @@ public static class LauncherText
         {
             try
             {
-                var result = regex.Match(str, (int)options).Value;
+                var result = options == RegexOptions.None
+                    ? regex.Match(str).Value
+                    : Regex.Match(str, regex.ToString(), regex.Options | options).Value;
                 return string.IsNullOrEmpty(result) ? null : result;
             }
             catch
             {
                 return null;
-            }
-        }
-
-        /// <summary>检查字符串是否匹配正则。</summary>
-        public bool RegexCheck(Regex regex)
-        {
-            try
-            {
-                return regex.IsMatch(str);
-            }
-            catch
-            {
-                return false;
             }
         }
 
@@ -146,13 +135,6 @@ public static class LauncherText
         public bool IsAscii()
         {
             return str.All(c => c < 128);
-        }
-
-        /// <summary>获取在子字符串最后一次出现之前的部分；未找到时返回原字符串。</summary>
-        public string BeforeLast(string text, bool ignoreCase = false)
-        {
-            var pos = string.IsNullOrEmpty(text) ? -1 : str.LastIndexOfF(text, ignoreCase);
-            return pos >= 0 ? str[..pos] : str;
         }
 
         /// <summary>获取在子字符串第一次出现之后的部分；未找到时返回原字符串。</summary>

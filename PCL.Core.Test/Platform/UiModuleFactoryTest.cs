@@ -1,6 +1,4 @@
-using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using PCL.Core.Platform;
 using PCL.Core.UI;
 
 namespace PCL.Core.Test.Platform;
@@ -9,9 +7,8 @@ namespace PCL.Core.Test.Platform;
 public sealed class UiModuleFactoryTest
 {
     [TestMethod]
-    public void CreateRejectsUnknownPlatform()
+    public void CreateReturnsUiModule()
     {
-        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
-            UiModuleFactory.Create((PlatformKind)int.MaxValue));
+        Assert.IsNotNull(UiModuleFactory.Create());
     }
 }

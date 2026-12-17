@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using Avalonia.Input;
@@ -54,7 +54,7 @@ public class MyHint : Border
             Name = "LabText",
             IsHitTestVisible = false,
             LineHeight = 16d,
-            Padding = new Thickness(12d, 6d, 12d, 12d),
+            Padding = new Thickness(12d, 9d),
             VerticalAlignment = VerticalAlignment.Center,
             TextWrapping = TextWrapping.Wrap
         };
@@ -175,14 +175,6 @@ public class MyHint : Border
         get => GetValue(IsWarnProperty);
         set => SetValue(IsWarnProperty, value);
     }
-
-    #endregion
-
-    #region 文本
-
-    /// <summary>提示条正文的内联集合；XAML 中直接写在 <c>MyHint</c> 内的文本作为内联内容。</summary>
-    [Content]
-    public InlineCollection Inlines => _labText.Inlines!;
 
     public string Text
     {

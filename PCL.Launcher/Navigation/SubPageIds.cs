@@ -1,9 +1,8 @@
-namespace PCL.Navigation;
+﻿namespace PCL.Navigation;
 
 /// <summary>子页面 ID。父页面参与标识，避免不同功能模块复用同名子页。</summary>
 public readonly record struct SubPageId(PageId Parent, string Value)
 {
-    public bool IsEmpty => string.IsNullOrEmpty(Value);
 
     public override string ToString()
     {
@@ -50,7 +49,6 @@ public static class SubPageIds
     public static readonly SubPageId SetupLaunch = new(PageIds.Setup, "SetupLaunch");
     public static readonly SubPageId SetupUi = new(PageIds.Setup, "SetupUi");
     public static readonly SubPageId SetupGameManage = new(PageIds.Setup, "SetupGameManage");
-    public static readonly SubPageId SetupLink = new(PageIds.Setup, "SetupLink");
     public static readonly SubPageId SetupAbout = new(PageIds.Setup, "SetupAbout");
     public static readonly SubPageId SetupLog = new(PageIds.Setup, "SetupLog");
     public static readonly SubPageId SetupJava = new(PageIds.Setup, "SetupJava");

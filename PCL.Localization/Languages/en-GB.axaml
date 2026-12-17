@@ -57,19 +57,13 @@
     <sys:String x:Key="Common.Status.Cancelled">Cancelled!</sys:String>
     <sys:String x:Key="Common.Status.Failure">Failure:</sys:String>
     <sys:String x:Key="Common.Status.Success">Success!</sys:String>
+    <sys:String x:Key="Common.Status.TaskSuccess">{0} completed successfully!</sys:String>
+
 
     <!-- Main.Menu -->
 
-    <sys:String x:Key="Main.Menu.About">About PCL CE</sys:String>
-    <sys:String x:Key="Main.Menu.CloseWindow">Close Window</sys:String>
-    <sys:String x:Key="Main.Menu.Help">Help</sys:String>
-    <sys:String x:Key="Main.Menu.Hide">Hide PCL CE</sys:String>
-    <sys:String x:Key="Main.Menu.HideOthers">Hide Others</sys:String>
     <sys:String x:Key="Main.Menu.Minimize">Minimise</sys:String>
-    <sys:String x:Key="Main.Menu.Quit">Quit PCL CE</sys:String>
-    <sys:String x:Key="Main.Menu.Settings">Settings…</sys:String>
-    <sys:String x:Key="Main.Menu.ShowAll">Show All</sys:String>
-    <sys:String x:Key="Main.Menu.Window">Window</sys:String>
+    <sys:String x:Key="Main.Menu.Help">Help</sys:String>
 
     <!-- Common.Action -->
 
@@ -86,6 +80,7 @@
     <sys:String x:Key="Common.Action.GotIt">Got it</sys:String>
     <sys:String x:Key="Common.Action.Initialize">Initialise</sys:String>
     <sys:String x:Key="Common.Action.Install">Install</sys:String>
+    <sys:String x:Key="Common.Action.Modify">Modify</sys:String>
     <sys:String x:Key="Common.Action.Open">Open</sys:String>
     <sys:String x:Key="Common.Action.OpenFolder">Open folder</sys:String>
     <sys:String x:Key="Common.Action.Overwrite">Override</sys:String>
@@ -640,7 +635,6 @@
     <!-- Download.Install -->
 
     <sys:String x:Key="Download.Install.Error.OperationFailed">An installation version list operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Download.Install.Hint.MinecraftBack">Click the Minecraft tile to return!</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Cancel">Cancel</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Continue">Continue</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Message">Instance isolation is not enabled, causing multiple instances to share the same mods folder.&#xA;As a result, Minecraft may crash when switching instances due to incompatible mods being loaded.&#xA;It is strongly recommended to enable instance isolation under 'Settings → Launch options → Instance isolation' before proceeding with the installation.</sys:String>
@@ -807,7 +801,6 @@
     <!-- Instance -->
 
     <sys:String x:Key="Instance.Error.OperationFailed">An instance operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Instance.Install.Action.ModifyLabel">Modify</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartModify">Modify</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartReset">Reset</sys:String>
     <sys:String x:Key="Instance.Install.Error.OperationFailed">An instance installation operation failed. See the details below.</sys:String>
@@ -1523,6 +1516,8 @@
 
     <!-- Launch.Account.LoginDialog -->
 
+    <sys:String x:Key="Launch.Account.LoginDialog.BrowserCompleted">The authorisation result has been sent to the launcher. You can close this page now.</sys:String>
+    <sys:String x:Key="Launch.Account.LoginDialog.BrowserInstructions">The Microsoft sign-in page has been opened in your browser. Please complete the login there.&#xA;&#xA;The launcher will continue automatically once you are done. If the page did not open or failed to load, click 'Reopen webpage'.</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.CopyCode">Copy code</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.Error.Init">Failed to initialise Microsoft login dialogue</sys:String>
     <sys:String x:Key="Launch.Account.LoginDialog.Error.Load">Failed to load Microsoft login dialogue</sys:String>
@@ -2427,7 +2422,6 @@
     <sys:String x:Key="Setup.About.Projects.PclCe.Info">The community edition maintained by PCL Community based on Plain Craft Launcher 2, and the direct upstream of PCLCE Lite.</sys:String>
     <sys:String x:Key="Setup.About.Projects.Pclce65534.Info">CGZN's early personal branch of Plain Craft Launcher Community Edition and the predecessor of PCLCE Lite, now frozen.</sys:String>
     <sys:String x:Key="Setup.About.Projects.PclceLite.Info">CGZN's personal branch based on Plain Craft Launcher Community Edition that succeeds PCLCE-65534 - this application.</sys:String>
-    <sys:String x:Key="Setup.About.SourceCode">Source code</sys:String>
     <sys:String x:Key="Setup.About.SponsorOriginalAuthor">Sponsor original author</sys:String>
     <sys:String x:Key="Setup.About.Title">About</sys:String>
     <sys:String x:Key="Setup.About.UpstreamLegal.CopyrightText">Copyright © 龙腾猫跃 2016. All Rights Reserved.&#xD;Computer Software Copyright Registration No.: 2020SR0875133&#xD;Report violations to: hexdragon@vip.qq.com&#xD;NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</sys:String>
@@ -2454,9 +2448,11 @@
     <sys:String x:Key="Setup.About.SpecialThanks.Info.IconDesign">Designed and created the PCL CE icon.</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcim">Provided MCIM community resource mirrors and image hosting services for the help centre!</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Info.Mcmod">Provided Chinese translation of mods and more related information!</sys:String>
+    <sys:String x:Key="Setup.About.SpecialThanks.Info.MerlinKitsune">Provided some high-quality code.</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Bangbang93">bangbang93</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Emperormummy">Emperormummy</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Mcmod">MCMod (MC 百科)</sys:String>
+    <sys:String x:Key="Setup.About.SpecialThanks.Name.MerlinKitsune">MerlinKitsune</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Pysio">Pysio @ Akaere Network</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Yunmoan">云默安 @ 至远光辉</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Name.Z0z0r4">z0z0r4</sys:String>
@@ -2646,10 +2642,10 @@
     <sys:String x:Key="Setup.Launch.Options.IpStack.JavaDefault">Java default</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.Label">IP protocol preference</sys:String>
     <sys:String x:Key="Setup.Launch.Options.IpStack.ToolTip">Set the Minecraft IP protocol preference through JVM arguments.&#xA;In general, IPv4 preferred is recommended to ensure that the PCL CE lobby works properly.&#xA;If you need manual IPv6 networking, you can choose another option.&#xA;&#xA;IPv4 preferred: -Djava.net.preferIPv4Stack=true&#xA;Default: no extra arguments&#xA;IPv6 preferred: -Djava.net.preferIPv6Stack=true</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.AuthorizationCode">Authorization Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.DeviceCode">Device Code Flow</sys:String>
     <sys:String x:Key="Setup.Launch.Options.MsAuth.Label">Microsoft login method</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Web Account Manager has a simpler Microsoft login flow, whilst the Device Code Flow allows you to authenticate on any device with a web browser.&#xA;If you encounter issues with the Web Account Manager, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.&#xA;&#xA;Due to issues with some dependencies, this option is temporarily forced to Device Code Flow.</sys:String>
-    <sys:String x:Key="Setup.Launch.Options.MsAuth.WebManager">Web Account Manager (temporarily forced to Device Code Flow)</sys:String>
+    <sys:String x:Key="Setup.Launch.Options.MsAuth.ToolTip">The Authorization Code Flow opens the Microsoft sign-in page in your browser and returns to the launcher automatically after you sign in, which is simpler.&#xA;The Device Code Flow asks you to enter a code on a web page, but lets you authenticate on any device with a web browser.&#xA;If you encounter issues with the Authorization Code Flow, try using the Device Code Flow.&#xA;If you are temporarily logging in on a public computer, Device Code Flow is recommended.</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.AboveNormal">High (prioritises game performance, but may cause other programmes to lag)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.BelowNormal">Low (prioritises other programmes, but may cause the game to lag; suitable for running in the background)</sys:String>
     <sys:String x:Key="Setup.Launch.Options.Priority.High">Very high (use with caution, may severely impact other programmes)</sys:String>
@@ -2745,15 +2741,7 @@
 
     <!-- Setup.Misc.Debug -->
 
-    <sys:String x:Key="Setup.Misc.Debug.AnimationSpeed">Animation speed</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol">Linux display protocol</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.Auto">Auto ({0})</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.ToolTip">Select the display protocol used on Linux. A restart is required.&#xA;This setting will be overrided if PCL_FORCE_X11 and PCL_USE_WAYLAND environment variables are used.</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.Auto.ToolTip">Follow the launcher default ({0}).</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.X11.ToolTip">Use X11/XWayland. This is currently the most stable option for compatibility and frame pacing.</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.Wayland.ToolTip">Use native Wayland. Experimental and animation stutter or window behaviour differences may occur.</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.Restart">Display protocol saved. Restart the launcher to apply it.</sys:String>
-    <sys:String x:Key="Setup.Misc.Debug.LinuxProtocol.OnlyLinux">This option is only available on Linux.</sys:String>
+    <sys:String x:Key="Setup.Misc.Debug.AnimationSpeed">Animation time</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">Add delay</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">Add random delays at various stages, slowing down loading to test whether certain features work correctly.&#xA;This will seriously affect launcher performance. Not recommended unless specifically needed.</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">Debug mode</sys:String>
@@ -2963,10 +2951,6 @@
     <sys:String x:Key="Setup.Ui.Logo.ClearImage">Clear the icon</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.Image">Icon</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.LeftAlign">Align left</sys:String>
-    <sys:String x:Key="Setup.Ui.Logo.MacTitleBarStyle">macOS title bar style</sys:String>
-    <sys:String x:Key="Setup.Ui.Logo.MacTitleBarStyle.OnlyMacOS">This option is only available on macOS.</sys:String>
-    <sys:String x:Key="Setup.Ui.Logo.MacTitleBarStyle.Separate">Separate</sys:String>
-    <sys:String x:Key="Setup.Ui.Logo.MacTitleBarStyle.Unified">Unified</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.None">None</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.Text">Text</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.TextLabel">Text</sys:String>

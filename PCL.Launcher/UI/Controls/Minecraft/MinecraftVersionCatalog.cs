@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using PCL.Views.Pages.Download;
@@ -23,8 +23,6 @@ internal sealed class MinecraftVersionCatalog(
     public bool IsRebuildPending { get; private set; }
 
     public bool HasVersions => _items.Count > 0;
-
-    public IReadOnlyDictionary<string, MyListItem> Items => _items;
 
     public event Action? StateChanged;
 

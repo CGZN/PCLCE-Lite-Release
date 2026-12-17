@@ -1,3 +1,4 @@
+﻿using System.Globalization;
 using PCL.Core.App.Localization;
 
 namespace PCL;
@@ -79,7 +80,6 @@ public class McInstanceInfo
     ///     该实例是否通过 JSON 安装了 OptiFine。
     /// </summary>
     public bool HasOptiFine;
-
 
     // Quilt
 
@@ -246,13 +246,6 @@ public class McInstanceInfo
         }
     }
 
-    // Fabriclike
-
-    /// <summary>
-    ///     该版本是否安装了 Fabriclike 加载器。
-    /// </summary>
-    public bool HasFabriclike => HasFabric || HasQuilt || HasLegacyFabric;
-
     // API
 
     /// <summary>
@@ -308,9 +301,62 @@ public class McInstanceInfo
             return false;
         if (version.RegexCheck(@"^1\.\d"))
             return true;
-        if (LauncherText.Val(version.RegexSeek(@"^[2-9]\d\.\d+")) > 25d)
-            return true;
-        return false;
+        return double.TryParse(
+                version.RegexSeek(@"^[2-9]\d\.\d+"),
+                NumberStyles.Float,
+                CultureInfo.InvariantCulture,
+                out var value)
+            && value >= 26;
+    }
+
+    /// <summary>
+    ///     将版本名转换为可比较的三段式原版版本号。
+    ///     对老版本格式，例如 1.20.3，会被转换为 20.0.3。
+    ///     对愚人节版本，返回其基于的正式版版本号。
+    ///     若没有版本号，例如旧快照，则为 9999.0.0。
+    /// </summary>
+    public static Version NameToVersion(string? name)
+    {
+        if (name is null)
+            return new Version(9999, 0, 0);
+        name = name.ToLowerInvariant().Replace("_unobfuscated", "").Replace(" unobfuscated", "");
+        // 愚人节版本
+        if (name.StartsWith("2.0"))
+            return NameToVersion("1.5.1");
+        if (name == "15w14a")
+            return NameToVersion("1.8.3");
+        if (name.ContainsF(".rv-pre", true))
+            return NameToVersion("1.9.2");
+        if (name.ContainsF("shareware", true))
+            return NameToVersion("1.13.2");
+        if (name.StartsWith("20w14") && name != "20w14a")
+            return NameToVersion("1.15.2");
+        if (name.ContainsF("oneblockatatime", true))
+            return NameToVersion("1.18.2");
+        if (name.ContainsF("23w13a", true))
+            return NameToVersion("1.19.4");
+        if (name == "24w14potato")
+            return NameToVersion("1.20.4");
+        if (name == "25w14craftmine")
+            return NameToVersion("1.21.4");
+        if (name == "26w14a")
+            return NameToVersion("26.1.1");
+        static int ParseSegment(string[] segments, int index)
+        {
+            if (index >= segments.Length)
+                return 0;
+            // 只读取该段开头连续的数字，忽略其后的预览版标记。
+            return int.TryParse(segments[index].RegexSeek(@"^\d+"), out var value) ? value : 0;
+        }
+        var segments = name.Split([' ', '_', '-', '.'], StringSplitOptions.None);
+        if (name.StartsWith("1."))
+            return new Version(ParseSegment(segments, 1), 0, ParseSegment(segments, 2));
+        if (name.RegexCheck(@"^[2-9][0-9]\."))
+            return new Version(
+                ParseSegment(segments, 0),
+                ParseSegment(segments, 1),
+                ParseSegment(segments, 2));
+        return new Version(9999, 0, 0);
     }
 
     /// <summary>
@@ -324,8 +370,17 @@ public class McInstanceInfo
 
         var lower = version.ToLowerInvariant();
 
-        if (lower.StartsWith("1.rv")) return 90; // 1.rv-pre1,约1.9
-        if (lower.StartsWith("3d shareware")) return 140; // 3d shareware v1.34,约1.14
+        // 愚人节版本与正式版的对应关系与 pcl-aurora 保持一致
+        if (lower.StartsWith("2.0")) return 50;
+        if (lower == "15w14a") return 80;
+        if (lower.ContainsF(".rv-pre", true)) return 90;
+        if (lower.ContainsF("shareware", true)) return 130;
+        if (lower.StartsWith("20w14") && lower != "20w14a") return 150;
+        if (lower.ContainsF("oneblockatatime", true)) return 180;
+        if (lower.ContainsF("23w13a", true)) return 190;
+        if (lower == "24w14potato") return 200;
+        if (lower == "25w14craftmine") return 210;
+        if (lower == "26w14a") return 261;
 
         if (!allowSnapshot && lower.Contains('-'))
             return -1;

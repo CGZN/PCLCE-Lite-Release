@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
@@ -52,10 +52,6 @@ public partial class PageInstanceCompResourceViewModel : ViewModelBase
     [ObservableProperty] public partial int FilterIndex { get; set; }
 
     [ObservableProperty] public partial int SortIndex { get; set; } = 1;
-
-    [ObservableProperty] public partial bool IsLoading { get; set; }
-
-    [ObservableProperty] public partial bool HasError { get; set; }
 
     /// <summary>资源筛选按钮文本，随筛选计数与语言变化。</summary>
     public string FilterAllText =>
@@ -551,7 +547,7 @@ public partial class PageInstanceCompResourceViewModel : ViewModelBase
                 _selection.Add(entry.RawPath);
             else
                 _selection.Remove(entry.RawPath);
-        RebuildVisibleEntries();
+        UpdateSelectionState();
     }
 
     public void SetSelectedEnabled(bool enabled)
@@ -1138,31 +1134,12 @@ public partial class PageInstanceCompResourceViewModel : ViewModelBase
         HintService.Show(Hints.Info(Lang.Text("Instance.Resource.Item.OpenChangelogFailed")));
     }
 
-    public Comp.CompProject? GetFavoriteProject()
-    {
-        return LocalCompFileOperations
-            .GetSelectedProjects(
-                Entries,
-                _selection.Keys,
-                entry => entry.RawPath)
-            .FirstOrDefault();
-    }
-
     public List<Comp.CompProject> GetFavoriteProjects()
     {
         return LocalCompFileOperations.GetSelectedProjects(
             Entries,
             _selection.Keys,
             entry => entry.RawPath);
-    }
-
-    public string GetShareCode()
-    {
-        var ids = Entries
-            .Where(entry => _selection.Contains(entry.RawPath) && entry.Comp is not null)
-            .Select(entry => entry.Comp!.Id)
-            .ToHashSet();
-        return Comp.CompFavorites.GetShareCode(ids);
     }
 
     public IReadOnlyList<string> GetShareIds()

@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using PCL.Core.Minecraft.IdentityModel.OAuth;
 using PCL.Core.Platform;
 using PCL.UI;
 using PCL.UI.Bridges;
@@ -32,6 +33,7 @@ public static class UiServiceRegistration
         typeof(IMemorySettings),
         typeof(ILaunchUi),
         typeof(IProfileUi),
+        typeof(IAuthorizationPrompt),
         typeof(ILogFilter),
         typeof(IModpackUi),
         typeof(IEventUi)
@@ -65,6 +67,7 @@ public static class UiServiceRegistration
         services.AddSingleton<IMemorySettings, MemorySettingsBridge>();
         services.AddSingleton<ILaunchUi, LaunchUiBridge>();
         services.AddSingleton<IProfileUi, ProfileUiBridge>();
+        services.AddSingleton<IAuthorizationPrompt, BrowserAuthorizationPromptBridge>();
         services.AddSingleton<ILogFilter, LogFilterBridge>();
         services.AddSingleton<IModpackUi, ModpackUiBridge>();
         services.AddSingleton<IEventUi, EventUiBridge>();

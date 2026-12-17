@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -42,79 +42,6 @@ public class HttpProxyManager : IWebProxy, IDisposable
         _EnsurePlatformProxySubscription();
         _ = Task.Run(RefreshSystemProxy);
     }
-
-    public ProxyMode Mode
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return _mode;
-            }
-        }
-        set
-        {
-            lock (_lock)
-            {
-                _mode = value;
-            }
-        }
-    }
-
-    public Uri? CustomProxyAddress
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return _customWebProxy.Address;
-            }
-        }
-        set
-        {
-            lock (_lock)
-            {
-                _customWebProxy.Address = value;
-            }
-        }
-    }
-
-    public ICredentials? CustomProxyCredentials
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return _customWebProxy.Credentials;
-            }
-        }
-        set
-        {
-            lock (_lock)
-            {
-                _customWebProxy.Credentials = value;
-            }
-        }
-    }
-
-    public bool BypassOnLocal
-    {
-        get
-        {
-            lock (_lock)
-            {
-                return field;
-            }
-        }
-        set
-        {
-            lock (_lock)
-            {
-                field = value;
-                _systemWebProxy.BypassProxyOnLocal = value;
-            }
-        }
-    } = true;
 
     public void Dispose()
     {
@@ -189,41 +116,6 @@ public class HttpProxyManager : IWebProxy, IDisposable
     private void _OnSystemProxyChanged(object? sender, EventArgs e)
     {
         _ = Task.Run(RefreshSystemProxy);
-    }
-
-    private static ProxyItem[] _GetProxyFromString(string? proxyString)
-    {
-        if (proxyString.IsNullOrWhiteSpace()) return [];
-
-        // 含 '=' 的形式：http=192.168.1.100:8080;socks=192.168.1.100:1080;ftp=127.0.0.1:124
-        // 也可以是 http=http://127.0.0.1:10808
-        if (proxyString.Contains('='))
-        {
-            var items = new List<ProxyItem>();
-            foreach (var segment in proxyString.Split(
-                         ';',
-                         StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                if (_ParseKeyValueSegment(segment) is { } item)
-                    items.Add(item);
-
-            return [.. items];
-        }
-
-        // 形式：http://127.0.0.1:1145/ 或者单纯 127.0.0.1:1145
-        var proxy = _ParseAddress(proxyString.Trim());
-        return proxy is null ? [] : [proxy];
-    }
-
-    /// <summary>解析 <c>protocol=address</c> 形式的段；格式非法时返回 null 以便忽略该段</summary>
-    private static ProxyItem? _ParseKeyValueSegment(string segment)
-    {
-        var eqIndex = segment.IndexOf('=');
-        // 缺少 '='、协议名或地址的段视为非法，直接忽略
-        if (eqIndex <= 0 || eqIndex >= segment.Length - 1) return null;
-
-        return _ParseAddress(
-            segment[(eqIndex + 1)..].Trim(),
-            _ParseProtocol(segment[..eqIndex].Trim()));
     }
 
     /// <summary>解析单个代理地址：支持带 scheme 的地址（如 http://127.0.0.1:10808）与纯 host:port 地址（如 127.0.0.1:1145）</summary>

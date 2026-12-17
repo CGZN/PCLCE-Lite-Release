@@ -1,11 +1,8 @@
 using PCL.Core.Logging;
-using PCL.Core.Platform;
 
 namespace PCL.Core.UI;
 
-public sealed class WindowsNotificationService(
-    IExternalCommandRunner commandRunner)
-    : NotificationServiceBase(commandRunner)
+public sealed class WindowsNotificationService : NotificationServiceBase
 {
     protected override bool TrySend(string title, string message)
     {

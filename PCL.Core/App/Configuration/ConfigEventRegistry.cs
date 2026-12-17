@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace PCL.Core.App.Configuration;
 
@@ -9,9 +9,6 @@ public class ConfigEventRegistry(
     bool isPreview = false)
 {
     public IEnumerable<IConfigScope> Scopes => scope;
-    public ConfigEvent Trigger => trigger;
-    public ConfigEventHandler Handler => handler;
-    public bool IsPreview => isPreview;
 
     public ConfigEventRegistry(
         IConfigScope scope,

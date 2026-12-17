@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -322,15 +322,6 @@ public sealed class Logger : IAsyncDisposable
     }
 
     /// <summary>
-    ///     Writes a trace-level message. Prefer the lifecycle context or <c>LogWrapper</c> so the
-    ///     source is recorded.
-    /// </summary>
-    public void Trace(string message)
-    {
-        _Write(LogLevel.Trace, message);
-    }
-
-    /// <summary>
     ///     Writes a debug-level message. Prefer the lifecycle context or <c>LogWrapper</c> so the
     ///     source is recorded.
     /// </summary>
@@ -349,30 +340,12 @@ public sealed class Logger : IAsyncDisposable
     }
 
     /// <summary>
-    ///     Writes a warning-level message. Prefer the lifecycle context or <c>LogWrapper</c> so the
-    ///     source is recorded.
-    /// </summary>
-    public void Warn(string message)
-    {
-        _Write(LogLevel.Warning, message);
-    }
-
-    /// <summary>
     ///     Writes an error-level message. Prefer the lifecycle context or <c>LogWrapper</c> so the
     ///     source is recorded.
     /// </summary>
     public void Error(string message)
     {
         _Write(LogLevel.Error, message);
-    }
-
-    /// <summary>
-    ///     Writes a fatal-level message. Prefer the lifecycle context or <c>LogWrapper</c> so the
-    ///     source is recorded.
-    /// </summary>
-    public void Fatal(string message)
-    {
-        _Write(LogLevel.Fatal, message);
     }
 
     /// <summary>

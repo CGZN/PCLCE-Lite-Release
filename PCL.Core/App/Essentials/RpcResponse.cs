@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 
 namespace PCL.Core.App.Essentials;
@@ -59,15 +59,5 @@ public class RpcResponse
     public static RpcResponse Err(string content, string? name = null)
     {
         return new RpcResponse(RpcResponseStatus.Err, RpcResponseType.Text, content, name);
-    }
-
-    public static RpcResponse Success(RpcResponseType type, string content, string? name = null)
-    {
-        return new RpcResponse(RpcResponseStatus.Success, type, content, name);
-    }
-
-    public static RpcResponse Failure(RpcResponseType type, string content, string? name = null)
-    {
-        return new RpcResponse(RpcResponseStatus.Failure, type, content, name);
     }
 }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,9 +21,6 @@ partial class Lifecycle
     private static readonly Lock _AdditionalServiceTypesLock = new();
 
     private static readonly ConcurrentBag<Task> _StoppingServiceTasks = [];
-
-    /// <summary>所有正在运行的服务项标识符（即 <see cref="ILifecycleService.Identifier" /> 属性）</summary>
-    public static ICollection<string> RunningServices => _RunningServiceInfoMap.Keys;
 
     /// <summary>服务项启动前触发的事件。<br /> 该事件会在与服务项初始化相同的线程中执行。请注意，该事件可能在多个不同线程中被同时调用。</summary>
     public static event Action<string>? ServiceStarting;
@@ -331,43 +328,6 @@ partial class Lifecycle
         var result = _ServiceLastExceptionMap.TryGetValue(identifier, out var ex);
         return result ? ex : null;
     }
-
-    /// <summary>手动请求启动一个周期为 <see cref="LifecycleState.Manual" /> 的服务项。</summary>
-    /// <param name="identifier">服务项标识符（即 <see cref="ILifecycleService.Identifier" /> 属性）</param>
-    /// <param name="async">是否异步启动，默认遵循服务项自身的声明</param>
-    /// <returns>是否成功请求启动，若该服务项正在运行或周期不是 <see cref="LifecycleState.Manual" /> 则无法启动</returns>
-    public static bool StartService(string identifier, bool? async = null)
-    {
-        _ManualServiceMap.TryGetValue(identifier, out var service);
-        if (service is null || IsServiceRunning(identifier)) return false;
-        async ??= service.SupportAsync;
-        if (async == true) Task.Run(() => _StartServiceTask(service, true));
-        else _StartServiceTask(service, true);
-        return true;
-    }
-
-    /// <summary>手动请求停止一个周期为 <see cref="LifecycleState.Manual" /> 的服务项。</summary>
-    /// <param name="identifier">服务项标识符（即 <see cref="ILifecycleService.Identifier" /> 属性）</param>
-    /// <param name="async">是否异步停止，默认为 <c>true</c></param>
-    /// <returns>是否成功请求停止，若该服务项未运行或周期不是 <see cref="LifecycleState.Manual" /> 则无法停止</returns>
-    public static bool StopService(string identifier, bool async = true)
-    {
-        _ManualServiceMap.TryGetValue(identifier, out var service);
-        if (service is null || !IsServiceRunning(identifier)) return false;
-        _StopService(service, async, true);
-        return true;
-    }
-
-    /// <summary>运行自定义服务项。该服务项将使用当前生命周期状态作为启动状态，若无特殊需求请尽可能不要使用，而是直接注册服务项。</summary>
-    /// <param name="service">服务项实例</param>
-    /// <returns>是否成功请求运行，若标识符与正在运行的服务或已注册的手动服务冲突则无法运行。</returns>
-    public static bool StartCustomService(ILifecycleService service)
-    {
-        if (IsServiceRunning(service.Identifier)
-            || _ManualServiceMap.ContainsKey(service.Identifier)) return false;
-        _StartServiceTask(service);
-        return true;
-    }
 }
 
 /// <summary>用于特定生命周期的服务模型。<br /> 实现特殊的子接口 <see cref="ILifecycleLogService" /> 以声明自己是日志服务。</summary>
@@ -408,15 +368,10 @@ public record LifecycleServiceInfo
     }
 
     public string Identifier => _service.Identifier;
-    public string Name => _service.Name;
-    public bool CanStartAsync => _service.SupportAsync;
     public LifecycleState StartState { get; }
 
     /// <summary>服务开始运行的时间。初始值为调用 <c>Start()</c> 方法的时刻，在 <c>Start()</c> 方法结束之后会更新一次。</summary>
     public DateTime StartTime { get; init; } = DateTime.Now;
-
-    /// <summary>附带启动状态的完整标识符。</summary>
-    public string FullIdentifier => $"{StartState}/{Identifier}";
 
     /// <summary>服务是否正常运行，若已停止则该值为 <c>false</c>，否则为 <c>true</c>。</summary>
     public bool IsStopped { get; private set; }

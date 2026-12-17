@@ -55,26 +55,6 @@ public static partial class LocalComp
         };
     }
 
-    /// <summary>
-    ///     通过文件名关键字和 Mod ID 比如 <c>fabric</c> <c>api</c> 和 <c>fabric-api</c> 来获取给定实例 mods 目录中某个 Mod 的
-    ///     <see cref="LocalCompFile" /> 对象
-    ///     <br />
-    ///     <b>为了不浪费性能，关键字统一用小写</b>
-    /// </summary>
-    /// <returns>
-    ///     如果文件名包含主关键字，以及其他关键字中的任意一个，同时 Mod ID 一致，即认为匹配，返回对应的对象，若没有匹配的文件则返回空值。
-    /// </returns>
-    public static LocalCompFile? GetModLocalCompByKeywords(
-        McInstance instance,
-        string? modId,
-        string mainKeyword,
-        params string[] keywords)
-    {
-        return modId is null
-            ? null
-            : GetModLocalCompByKeywords(instance, [modId], mainKeyword, keywords);
-    }
-
     public static LocalCompFile? GetModLocalCompByKeywords(
         McInstance instance,
         string[] modIds,

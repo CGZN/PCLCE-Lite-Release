@@ -19,7 +19,7 @@ internal interface IMusicBackend : IDisposable
 }
 
 /// <summary>
-///     MiniAudioEx 音乐后端：Windows/Linux/macOS 共用，支持 WAV/MP3/FLAC/OGG。
+///     MiniAudioEx 音乐后端：支持 WAV/MP3/FLAC/OGG。
 ///     MiniAudio 的解码/混音在 native 层完成，AudioContext.Update 负责把结束回调送回主线程。
 /// </summary>
 internal sealed class MiniAudioMusicBackend : IMusicBackend

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace PCL.Core.UI.Dialogs;
 
@@ -6,8 +6,6 @@ namespace PCL.Core.UI.Dialogs;
 public readonly record struct DialogButton(string? Text, Action? OnClick = null)
 {
     public bool IsEmpty => string.IsNullOrEmpty(Text);
-
-    public static DialogButton None => default;
 
     public static DialogButton Create(string? text, Action? onClick = null) => new(text, onClick);
 }

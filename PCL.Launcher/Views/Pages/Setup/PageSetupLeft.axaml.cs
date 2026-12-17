@@ -1,4 +1,4 @@
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Threading;
 using PCL.Core.App.Localization;
 using PCL.Core.UI.Hints;
@@ -24,7 +24,6 @@ public partial class PageSetupLeft : MyPageLeft
         InitializeComponent();
         AnimatedControl = PanItem;
 
-        BuildItems();
         HiddenSettingChanged += OnHiddenStateChanged;
         HiddenFeatureState.Changed += OnHiddenStateChanged;
         Loaded += (_, _) => ApplyHiddenState();
@@ -84,19 +83,6 @@ public partial class PageSetupLeft : MyPageLeft
         }
     }
 
-    public static SubPageId FirstVisible()
-    {
-        return Page.FirstVisibleSubPage();
-    }
-
-    public static bool IsSubPageHidden(SubPageId subPage)
-    {
-        if (HiddenFeatureState.ForceShow)
-            return false;
-        var descriptor = Page.FindSubPage(subPage);
-        return descriptor is not null && !PageDescriptor.IsVisible(descriptor);
-    }
-
     public static void NotifyHiddenSettingChanged()
     {
         HiddenSettingChanged?.Invoke();
@@ -120,41 +106,6 @@ public partial class PageSetupLeft : MyPageLeft
         _items.AddRange(result.Items);
         _groups.Clear();
         _groups.AddRange(result.Groups);
-        ApplyLocalizedText();
-    }
-
-    /// <summary>导航列表由公共构建器一次性生成文本；这里补充本地化绑定，使语言切换时无需重建列表。</summary>
-    private void ApplyLocalizedText()
-    {
-        foreach (var (title, groupKey) in _groups)
-        {
-            var group = Page.Groups.FirstOrDefault(item =>
-                string.Equals(item.Key, groupKey, StringComparison.Ordinal));
-            if (!string.IsNullOrEmpty(group?.TitleKey))
-                title.SetLocalizedValue(TextBlock.TextProperty, group.TitleKey);
-        }
-
-        foreach (var (subPage, item) in _items)
-        {
-            var descriptor = Page.FindSubPage(subPage);
-            if (descriptor is null) continue;
-            item.SetLocalizedValue(MyListItem.TitleProperty, descriptor.TitleKey);
-            if (item.Buttons is null) continue;
-            foreach (var button in item.Buttons)
-                switch (button.SvgIcon)
-                {
-                    case "lucide/rotate-ccw":
-                        button.SetLocalizedValue(
-                            ToolTip.TipProperty,
-                            "Common.Action.Initialize");
-                        break;
-                    case "lucide/refresh-cw":
-                        button.SetLocalizedValue(
-                            ToolTip.TipProperty,
-                            "Common.Action.Refresh");
-                        break;
-                }
-        }
     }
 
     private void OnHiddenStateChanged()

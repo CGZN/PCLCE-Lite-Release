@@ -1,4 +1,4 @@
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -103,8 +103,6 @@ public partial class MyCheckBox : UserControl
         set => SetValue(IsThreeStateProperty, value);
     }
 
-    public InlineCollection Inlines => LabText.Inlines!;
-
     public string Text
     {
         get => GetValue(TextProperty);
@@ -114,7 +112,6 @@ public partial class MyCheckBox : UserControl
     /// <summary>
     ///     文本宿主，供内联文本与排版微调使用。
     /// </summary>
-    public TextBlock LabText => LabTextElement;
 
     // 外观
 

@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
@@ -21,7 +21,6 @@ namespace PCL.UI.Controls;
 /// </summary>
 public partial class MyRadioButton : UserControl
 {
-    public delegate void ChangeEventHandler(MyRadioButton sender, bool raiseByMouse);
 
     public delegate void CheckEventHandler(MyRadioButton sender, bool raiseByMouse);
 
@@ -72,12 +71,10 @@ public partial class MyRadioButton : UserControl
 
     public int Uuid = InputTheme.NewUuid();
 
-    private bool _hasLegacyLogo;
     private bool _isExecutingCheckCommand;
     private bool _isMouseDown;
     private bool _isSettingChecked;
     private bool _isUserInteraction;
-    private string _logo = string.Empty;
     private string _svgIcon = string.Empty;
 
     public MyRadioButton()
@@ -107,24 +104,6 @@ public partial class MyRadioButton : UserControl
         KeyboardActivation.Attach(this, PerformClick);
     }
 
-    // 自定义属性
-
-    public string Logo
-    {
-        get => _logo;
-        set
-        {
-            _logo = value ?? string.Empty;
-            _hasLegacyLogo = !string.IsNullOrWhiteSpace(_logo);
-            if (ShapeLogoElement is null)
-                return;
-            ShapeLogoElement.Data = _hasLegacyLogo ? Geometry.Parse(_logo) : null;
-            UpdateIconVisibility();
-            RefreshLogoHostVisibility();
-            RefreshColor();
-        }
-    }
-
     public string SvgIcon
     {
         get => _svgIcon;
@@ -148,7 +127,7 @@ public partial class MyRadioButton : UserControl
 
     private double EffectiveLogoScale => IsUsingSvgIcon ? 1d : LogoScale;
 
-    private bool HasAnyIcon => IsUsingSvgIcon || _hasLegacyLogo;
+    private bool HasAnyIcon => IsUsingSvgIcon;
 
     public double LogoScale
     {
@@ -183,8 +162,6 @@ public partial class MyRadioButton : UserControl
         get => GetValue(CheckCommandParameterProperty);
         set => SetValue(CheckCommandParameterProperty, value);
     }
-
-    public InlineCollection Inlines => LabText.Inlines!;
 
     public string Text
     {
@@ -222,7 +199,6 @@ public partial class MyRadioButton : UserControl
     /// <summary>
     ///     文本宿主，供内联文本与排版微调使用。
     /// </summary>
-    public TextBlock LabText => LabTextElement;
 
     private void StopAnimations()
     {
@@ -482,7 +458,7 @@ public partial class MyRadioButton : UserControl
             return;
 
         ShapeSvgIconElement.IsVisible = IsUsingSvgIcon;
-        ShapeLogoElement.IsVisible = !IsUsingSvgIcon && _hasLegacyLogo;
+        ShapeLogoElement.IsVisible = false;
     }
 
     private void RefreshLogoHostVisibility()
@@ -502,14 +478,6 @@ public partial class MyRadioButton : UserControl
                 textMargin.Top,
                 Math.Max(textMargin.Left, textMargin.Right),
                 textMargin.Bottom);
-    }
-
-    /// <summary>
-    ///     供主题切换或外部主题服务调用，重新计算当前状态的配色。
-    /// </summary>
-    public void RefreshMyRadioButtonColor()
-    {
-        RefreshColor();
     }
 
     /// <summary>

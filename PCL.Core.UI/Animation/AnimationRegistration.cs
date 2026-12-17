@@ -1,4 +1,4 @@
-using PCL.Core.App.IoC;
+﻿using PCL.Core.App.IoC;
 using PCL.Core.UI.Animation.Core;
 
 namespace PCL.Core.UI.Animation;
@@ -16,21 +16,5 @@ public static class AnimationRegistration
     public static void Register()
     {
         Lifecycle.RegisterServiceTypes(LifecycleState.WindowCreating, typeof(AnimationService));
-    }
-
-    /// <summary>
-    ///     惰性启动动画服务（不依赖生命周期注册）。
-    /// </summary>
-    public static void EnsureStarted()
-    {
-        AnimationService.EnsureStarted();
-    }
-
-    /// <summary>
-    ///     停止动画服务并释放资源。
-    /// </summary>
-    public static void Stop()
-    {
-        AnimationService.StopService();
     }
 }

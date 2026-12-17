@@ -36,9 +36,6 @@ public partial class PageInstanceSetup : MyPageRight
     private MyHint _hintRamHigh = null!;
     private MyHint _hintSsl = null!;
     private int _javaRefreshVersion;
-    private TextBlock _labAuthName = null!;
-    private TextBlock _labAuthRegister = null!;
-    private TextBlock _labAuthServer = null!;
     private MyRadioBox _radioRamAuto = null!;
     private MyRadioBox _radioRamCustom = null!;
     private MyRadioBox _radioRamGlobal = null!;
@@ -70,7 +67,6 @@ public partial class PageInstanceSetup : MyPageRight
         _ramTimer.Tick += (_, _) => RefreshRam();
         AttachedToVisualTree += (_, _) => _ramTimer.Start();
         DetachedFromVisualTree += (_, _) => _ramTimer.Stop();
-        ViewModel.ReloadRequested += Reload;
     }
 
     public PageInstanceSetupViewModel ViewModel { get; } = new();
@@ -124,9 +120,6 @@ public partial class PageInstanceSetup : MyPageRight
         _hintRam32 = LabRamWarn;
         _hintRamHigh = HintRamTooHigh;
         _hintSsl = LabServerAuthServerSecurityVerify;
-        _labAuthName = LabServerAuthName;
-        _labAuthRegister = LabServerAuthRegister;
-        _labAuthServer = LabServerAuthServer;
         _radioRamAuto = RadioRamType0;
         _radioRamCustom = RadioRamType1;
         _radioRamGlobal = RadioRamType2;

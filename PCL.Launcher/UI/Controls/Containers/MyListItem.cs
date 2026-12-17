@@ -1,4 +1,4 @@
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -364,21 +364,7 @@ public partial class MyListItem : Grid, IMyRadio
         }
     }
 
-    #endregion
-
-    #region 视觉部件
-
-    public Grid PanBack => PanBackElement;
-
-    public Border RectBack => RectBackElement;
-
-    public Border RectCheck => RectCheckElement;
-
     public TextBlock LabTitle => LabTitleElement;
-
-    public StackPanel PanTags => PanTagsElement;
-
-    public TextBlock LabInfo => LabInfoElement;
 
     /// <summary>标题内联集合；仅供初始化完成后的代码调用。</summary>
     public InlineCollection Inlines => LabTitleElement.Inlines!;

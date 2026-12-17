@@ -1,9 +1,11 @@
 using Avalonia;
 using Microsoft.Extensions.DependencyInjection;
+using PCL.Core.App;
 using PCL.Core.App.Essentials;
 using PCL.Core.App.IoC;
 using PCL.Core.Platform;
 using PCL.Core.UI;
+using PCL.Core.Utils.OS;
 using PCL.Navigation;
 using PCL.UI;
 using PCL.Views;
@@ -16,17 +18,17 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        var platform = PlatformDetector.Detect();
+        PlatformDetector.EnsureSupported();
+        if (Basics.CommandLineArguments.Contains("--console"))
+            KernelInterop.AllocateConsole();
 
-        PlatformStartup.Initialize(platform, args);
-
-        var applicationServices = PlatformRegistration.Register(platform);
+        var applicationServices = PlatformRegistration.Register();
         var serviceProvider = LauncherServiceRegistration.Build(applicationServices);
 
         if (StartupCommandHandler.TryHandle(args, serviceProvider))
             return;
 
-        var builder = PlatformStartup.Configure(platform);
+        var builder = BuildAppBuilder();
         PageRegistry.Initialize(serviceProvider.GetRequiredService<PageHostFactory>());
 
         AnimationRegistration.Register();
@@ -48,6 +50,15 @@ internal static class Program
     /// <summary>界面配置入口，同时供可视化设计器使用。</summary>
     public static AppBuilder BuildAvaloniaApp()
     {
-        return PlatformStartup.Configure(PlatformDetector.Detect());
+        return BuildAppBuilder();
+    }
+
+    private static AppBuilder BuildAppBuilder()
+    {
+        return AppBuilder
+            .Configure<App>()
+            .UsePlatformDetect()
+            .WithInterFont()
+            .LogToTrace();
     }
 }

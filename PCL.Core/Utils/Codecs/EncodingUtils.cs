@@ -1,12 +1,9 @@
-namespace PCL.Core.Utils.Codecs;
+﻿namespace PCL.Core.Utils.Codecs;
 
 using System;
 using System.Text;
 
 public static class EncodingUtils {
-    public static bool IsDefaultEncodingUtf8() => Encoding.Default.CodePage == 65001;
-    
-    public static bool IsDefaultEncodingGbk() => Encoding.Default.CodePage == 936;
 
     /// <summary>
     /// 解码字节数组为字符串，自动检测 BOM（UTF-8、UTF-16 LE/BE、UTF-32 LE/BE）或回退到 GB18030。

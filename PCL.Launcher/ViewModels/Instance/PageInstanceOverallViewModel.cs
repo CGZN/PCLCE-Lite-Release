@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
@@ -31,8 +31,6 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
     [ObservableProperty] public partial string LogoTag { get; set; } = string.Empty;
 
     [ObservableProperty] public partial bool PatchButtonEnabled { get; set; } = true;
-
-    [ObservableProperty] public partial string InfoLoadingText { get; set; } = string.Empty;
 
     [ObservableProperty] public partial bool InfoLoadingVisible { get; set; }
 

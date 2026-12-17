@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -6,14 +6,9 @@ using PCL.Core.Platform;
 
 namespace PCL.Core.UI;
 
-/// <summary>平台通知共享的后台发送与应用内 fallback。</summary>
-public abstract class NotificationServiceBase(
-    IExternalCommandRunner commandRunner)
-    : ISystemNotificationService
+/// <summary>通知共享的后台发送与应用内 fallback。</summary>
+public abstract class NotificationServiceBase : ISystemNotificationService
 {
-    private readonly IExternalCommandRunner _commandRunner =
-        commandRunner ?? throw new ArgumentNullException(nameof(commandRunner));
-
     public virtual bool IsAvailable => Application.Current is not null;
 
     public void Show(string title, string message)
@@ -27,22 +22,6 @@ public abstract class NotificationServiceBase(
     }
 
     protected abstract bool TrySend(string title, string message);
-
-    protected bool Run(string fileName, IReadOnlyList<string> arguments)
-    {
-        try
-        {
-            return _commandRunner
-                .RunAsync(fileName, arguments, TimeSpan.FromSeconds(3))
-                .GetAwaiter()
-                .GetResult()
-                .Succeeded;
-        }
-        catch
-        {
-            return false;
-        }
-    }
 
     private static void ShowFallback(string title, string message)
     {

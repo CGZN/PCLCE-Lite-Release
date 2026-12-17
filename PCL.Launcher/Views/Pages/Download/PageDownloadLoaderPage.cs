@@ -710,8 +710,7 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                 var infoParts = new List<string>();
                 if (typeKey is not null)
                 {
-                    infoParts.Add(
-                        $"{Lang.Text(typeKey)}  |  {Lang.Text("Download.Version.Type.Stable")}");
+                    infoParts.Add(Lang.Text(typeKey));
                 }
                 else
                 {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -16,85 +16,6 @@ namespace PCL.Core.IO;
 
 public static partial class Files
 {
-    public static async Task<bool> ExportAsZipArchiveAsync(
-        IEnumerable<string> sourceFiles,
-        string dialogTitle,
-        string defaultFileName,
-        string fileFilter,
-        string defaultDirectory,
-        string tempDirPrefix,
-        CancellationToken cancellationToken = default)
-    {
-        var tempDirName = $"{tempDirPrefix}.tmp";
-        var selectedPath = await SystemDialogs.SelectSaveFileAsync(
-            dialogTitle,
-            defaultFileName,
-            fileFilter,
-            defaultDirectory,
-            cancellationToken);
-
-        if (string.IsNullOrEmpty(selectedPath)) return false;
-
-        try
-        {
-            Directory.CreateDirectory(tempDirName);
-
-            if (File.Exists(selectedPath))
-            {
-                File.Delete(selectedPath);
-                LogWrapper.Info("Files", $"删除已有文件：{selectedPath}");
-            }
-
-            await using var fileStream = new FileStream(
-                selectedPath,
-                FileMode.Create,
-                FileAccess.Write,
-                FileShare.None,
-                4096,
-                true);
-            await using var zipStream = new ZipOutputStream(fileStream);
-            foreach (var item in sourceFiles)
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var itemFileName = Path.GetFileName(item);
-                var tempPath = Path.Combine(tempDirName, itemFileName);
-
-                await CopyFileAsync(item, tempPath, cancellationToken);
-                await using (var sourceStream = new FileStream(
-                                 tempPath,
-                                 FileMode.Open,
-                                 FileAccess.Read,
-                                 FileShare.Read,
-                                 4096,
-                                 true))
-                {
-                    var entry = new ZipEntry(itemFileName);
-                    await zipStream.PutNextEntryAsync(entry, cancellationToken);
-                    await sourceStream.CopyToAsync(zipStream, cancellationToken);
-                }
-
-                File.Delete(tempPath);
-            }
-
-            await zipStream.FinishAsync(cancellationToken);
-            LogWrapper.Info("Files", $"导出 Zip 成功：{selectedPath}");
-
-            return true;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Warn(ex, "Log", "导出 Zip 失败");
-            return false;
-        }
-        finally
-        {
-            if (Directory.Exists(tempDirName))
-            {
-                Directory.Delete(tempDirName, true);
-                LogWrapper.Debug("Log", $"清理临时文件夹：{tempDirName}");
-            }
-        }
-    }
 
     /// <summary>
     /// 尝试根据文件后缀名判断文件种类并解压，支持 zip、gz、tar、tar.gz 和 bzip2。 会尝试将 jar 文件以 zip

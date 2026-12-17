@@ -14,8 +14,6 @@ public static partial class ExceptionDetails
     private const int MaxCombinedMessageLength = 8192;
     private const int MaxDialogSummaryLength = 4096;
     private const int MaxDialogDetailsLength = 8192;
-    private const int MaxDialogStackFrames = 20;
-    private const int MaxDialogStackContextFrames = 8;
 
     /// <summary>返回异常链中去重后的消息，从最外层异常依次到内部异常。</summary>
     public static string GetUserReason(Exception exception)
@@ -75,16 +73,6 @@ public static partial class ExceptionDetails
         return text;
     }
 
-    public static string GetDebugDetails(Exception exception)
-    {
-        ArgumentNullException.ThrowIfNull(exception);
-        return exception.ToString();
-    }
-
-    public static string Compose(string summary, Exception? exception = null)
-    {
-        return Compose(summary, exception is null ? null : GetDebugDetails(exception));
-    }
 
     public static string ComposeForDialog(string summary, Exception? exception = null)
     {

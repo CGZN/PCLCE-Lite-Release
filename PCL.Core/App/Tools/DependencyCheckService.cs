@@ -6,7 +6,6 @@ using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using PCL.Core.App.IoC;
 using PCL.Core.App.Localization;
-using PCL.Core.Platform;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.Utils;
 
@@ -20,12 +19,6 @@ public sealed partial class DependencyCheckService
     private static async Task _StartAsync()
     {
         Context.Info(Lang.Text("Tools.Test.Dependency.Checking"));
-
-        if (!ApplicationRuntime.Current.Platform.Capabilities.SupportsWindowsStoreDependencies)
-        {
-            Context.Debug("当前平台不支持应用商店依赖检查，已跳过");
-            return;
-        }
 
         if (!RuntimeInformation.OSArchitecture.Equals(Architecture.Arm64))
             return;

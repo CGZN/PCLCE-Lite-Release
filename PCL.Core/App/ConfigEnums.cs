@@ -32,16 +32,6 @@ public enum ColorTheme
 }
 
 /// <summary>
-/// 更新通道
-/// </summary>
-public enum UpdateChannel
-{
-    Release = 0,
-    Beta = 1,
-    Dev = 2
-}
-
-/// <summary>
 /// 游戏窗口大小模式
 /// </summary>
 public enum GameWindowSizeMode
@@ -88,21 +78,19 @@ public enum JvmPreferredIpStack
     PreferV6 = 2
 }
 
-/// <summary>
-/// 启动器更新行为
-/// </summary>
-public enum LauncherAutoUpdateBehavior
-{
-    DownloadAndInstall = 0,
-    DownloadAndAnnounce = 1,
-    AnnounceOnly = 2,
-    Disable = 3
-}
-
 public enum LauncherTitleType
 {
     None = 0,
     Default = 1,
     Text = 2,
     Image = 3
+}
+
+/// <summary>
+/// 正版（Microsoft）登录方式
+/// </summary>
+public enum MicrosoftLoginMethod
+{
+    AuthorizationCode = 0,
+    DeviceCode = 1
 }

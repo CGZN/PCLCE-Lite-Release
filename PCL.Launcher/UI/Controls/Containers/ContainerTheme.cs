@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Markup.Xaml.Styling;
@@ -69,41 +69,6 @@ internal static class ContainerTheme
     public static IBrush AccentHover(StyledElement element)
     {
         return Brush(element, "ColorBrush4", Brushes.DeepSkyBlue);
-    }
-
-    public static IBrush AccentLight(StyledElement element)
-    {
-        return Brush(element, "ColorBrush7", Brushes.AliceBlue);
-    }
-
-    public static IBrush ItemHover(StyledElement element)
-    {
-        return Brush(element, "ColorBrushBg1", Brushes.Transparent);
-    }
-
-    public static IBrush ItemPressed(StyledElement element)
-    {
-        return Brush(element, "ColorBrush6", Brushes.LightBlue);
-    }
-
-    public static IBrush ItemChecked(StyledElement element)
-    {
-        return Brush(element, "ColorBrush7", Brushes.AliceBlue);
-    }
-
-    public static IBrush CheckedTextStrong(StyledElement element)
-    {
-        return Brush(element, "ColorBrush2", Brushes.DodgerBlue);
-    }
-
-    public static IBrush CheckedTextWeak(StyledElement element)
-    {
-        return Brush(element, "ColorBrush3", Brushes.DeepSkyBlue);
-    }
-
-    public static IBrush Divider(StyledElement element)
-    {
-        return Brush(element, "ColorBrushGray5", Brushes.LightGray);
     }
 
     public static void BindDynamic(AvaloniaObject target, AvaloniaProperty property, string key)

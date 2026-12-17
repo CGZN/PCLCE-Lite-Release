@@ -3,9 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text;
-using Microsoft.Win32.SafeHandles;
 using PCL.Core.App;
 using PCL.Core.Logging;
 using PCL.Core.Utils.OS;
@@ -26,57 +24,6 @@ public static partial class PipeComm
     /// 用于命名管道通信的统一终止符
     /// </summary>
     public const char PipeEndingChar = (char)27; // '\e' (ESC)
-
-    private const int SolSocket = 1;
-    private const int SoPeerCred = 17;
-    private static readonly uint _CurrentUserId = OperatingSystem.IsLinux() ? _GetEuid() : 0;
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct PeerCredentials
-    {
-        public int ProcessId;
-        public uint UserId;
-        public uint GroupId;
-    }
-
-    [LibraryImport("libc", EntryPoint = "getsockopt", SetLastError = true)]
-    private static partial int _GetSockOpt(
-        int socket,
-        int level,
-        int optionName,
-        ref PeerCredentials optionValue,
-        ref uint optionLength);
-
-    [LibraryImport("libc", EntryPoint = "geteuid")]
-    private static partial uint _GetEuid();
-
-    /// <summary>
-    ///     Linux 的命名管道由 Unix domain socket 实现，<c>SO_PEERCRED</c> 可取得对端 PID 与用户 ID，
-    ///     效果等价于 Windows 的 <c>GetNamedPipeClientProcessId</c>；同时可用用户 ID 做同用户校验。
-    /// </summary>
-    private static bool _TryGetLinuxPeerCredentials(
-        SafePipeHandle pipeHandle,
-        out int processId,
-        out uint userId)
-    {
-        processId = 0;
-        userId = 0;
-        try
-        {
-            var credentials = new PeerCredentials();
-            var length = (uint)Marshal.SizeOf<PeerCredentials>();
-            var fd = (int)pipeHandle.DangerousGetHandle().ToInt64();
-            if (_GetSockOpt(fd, SolSocket, SoPeerCred, ref credentials, ref length) != 0
-                || length < Marshal.SizeOf<PeerCredentials>()) return false;
-            processId = credentials.ProcessId;
-            userId = credentials.UserId;
-            return processId > 0;
-        }
-        catch
-        {
-            return false;
-        }
-    }
 
     /// <summary>
     /// 在新的工作线程启动命名管道服务端
@@ -123,31 +70,8 @@ public static partial class PipeComm
                         var clientProcessId = 0;
                         try
                         {
-                            if (OperatingSystem.IsWindows())
-                            {
-                                clientProcessId = (int)KernelInterop.GetNamedPipeClientProcessId(
-                                    pipe.SafePipeHandle.DangerousGetHandle());
-                            }
-                            else if (OperatingSystem.IsLinux())
-                            {
-                                // 对端必须能取到 PID 且与本进程同用户（提权进程 root 也允许），否则视为不可信来源
-                                if (!_TryGetLinuxPeerCredentials(
-                                        pipe.SafePipeHandle,
-                                        out clientProcessId,
-                                        out var peerUserId)
-                                    || (peerUserId != _CurrentUserId && peerUserId != 0))
-                                {
-                                    hasNextLoop = true;
-                                    pipe.Disconnect();
-                                    _PipeLog($"[Pipe] {identifier}: 已拒绝无法验证来源的连接");
-                                    continue;
-                                }
-                            }
-                            else
-                            {
-                                // 其他平台无法取得管道对端信息，退化为不做来源校验
-                                clientProcessId = 0;
-                            }
+                            clientProcessId = (int)KernelInterop.GetNamedPipeClientProcessId(
+                                pipe.SafePipeHandle.DangerousGetHandle());
 
                             if (allowedProcessId is not null)
                             {

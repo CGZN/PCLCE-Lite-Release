@@ -1,4 +1,4 @@
-using PCL.Navigation;
+﻿using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Navigation;
 using PCL.Views.Shell;
@@ -70,16 +70,6 @@ public partial class PageToolsLeft : MyPageLeft
             .ToHashSet();
         foreach (var (sub, item) in _items)
             item.IsVisible = visible.Contains(sub);
-    }
-
-    public static SubPageId FirstVisible()
-    {
-        return Page.FirstVisibleSubPage();
-    }
-
-    public static bool IsSubPageHidden(SubPageId subPage)
-    {
-        return Page.VisibleSubPages().All(item => item.Id != subPage);
     }
 
     private void BuildItems()

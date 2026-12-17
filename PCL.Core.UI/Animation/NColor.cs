@@ -1,4 +1,4 @@
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Numerics;
 using Avalonia;
@@ -213,20 +213,8 @@ public struct NColor
         return a._scRgb != b._scRgb;
     }
 
-    #endregion
-
-    #region 颜色空间转换
-
     /// <summary>
-    ///     按 alpha-first 顺序构造颜色，和旧 <c>MyColor(a, r, g, b)</c> 的参数顺序一致。
-    /// </summary>
-    public static NColor FromArgb(float a, float r, float g, float b)
-    {
-        return new NColor(r, g, b, a);
-    }
-
-    /// <summary>
-    ///     按 alpha-first 顺序构造颜色，和旧 <c>MyColor(a, r, g, b)</c> 的参数顺序一致。
+    ///     按 alpha-first 顺序构造颜色（参数与 Avalonia <c>Color.FromArgb</c> 一致，均为 0-255 的 sRGB 通道）。
     /// </summary>
     public static NColor FromArgb(double a, double r, double g, double b)
     {

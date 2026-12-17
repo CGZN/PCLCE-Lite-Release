@@ -1,4 +1,4 @@
-using System.Collections.Concurrent;
+﻿using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 
 namespace PCL.Core.App.Configuration;
@@ -9,15 +9,6 @@ public struct ConfigValueCache<TValue>()
     private bool _hasCachedValue = false;
 
     private readonly ConcurrentDictionary<object, TValue> _cacheWithContext = [];
-
-    /// <summary>
-    /// 检查指定上下文参数的缓存是否存在。
-    /// </summary>
-    /// <param name="argument">上下文参数</param>
-    public bool Exists(object? argument = null)
-    {
-        return (argument is null) ? _hasCachedValue : _cacheWithContext.ContainsKey(argument);
-    }
 
     /// <summary>
     /// 尝试读取缓存值。

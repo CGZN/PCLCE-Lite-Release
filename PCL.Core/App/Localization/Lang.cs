@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Humanizer;
@@ -79,17 +79,6 @@ public static class Lang
     /// <param name="format">标准或自定义日期时间格式字符串，默认使用 <c>G</c>。</param>
     /// <returns>使用当前展示区域性格式化后的日期时间文本。</returns>
     public static string Date(DateTime value, string format = "G")
-    {
-        return value.ToString(format, Culture);
-    }
-
-    /// <summary>
-    ///     <p>使用当前展示区域性格式化日期时间。</p>
-    /// </summary>
-    /// <param name="value">要格式化的日期时间。</param>
-    /// <param name="format">标准或自定义日期时间格式字符串，默认使用 <c>G</c>。</param>
-    /// <returns>使用当前展示区域性格式化后的日期时间文本。</returns>
-    public static string Date(DateTimeOffset value, string format = "G")
     {
         return value.ToString(format, Culture);
     }
@@ -176,15 +165,6 @@ public static class Lang
                 Number(sign * Math.Round(absValue / 1_000d), "N0")),
             _ => Number(value, "N0")
         };
-    }
-
-    /// <summary>使用当前展示区域性格式化文件大小，例如 <c>1.28 MB</c>。</summary>
-    /// <param name="length">字节数</param>
-    /// <param name="startUnit">起始单位索引，0 为 B</param>
-    /// <returns>格式化后的文件大小文本。</returns>
-    public static string FileSize(long length, int startUnit = 0)
-    {
-        return ByteStream.GetReadableLength(length, startUnit, Culture);
     }
 
     private static bool _IsEastAsianCulture(string cultureName)

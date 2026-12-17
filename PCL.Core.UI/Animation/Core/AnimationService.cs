@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 using Avalonia;
@@ -33,12 +33,6 @@ public sealed class AnimationService : GeneralService
 
     /// <summary>手动逐帧驱动使用的采样率。运行中的 UI 动画按显示器刷新率采样，不受此值限速。</summary>
     public static int Fps { get; set; } = 60;
-
-    /// <summary>
-    /// 是否优先使用固定定时器而不是 RequestAnimationFrame 驱动动画。 原生 Wayland 后端在持续动画期间会让 RAF
-    /// 以远高于刷新率的频率回调， 由平台层在确定使用原生 Wayland 时置为 true，避免 UI 线程从第一帧开始自旋。
-    /// </summary>
-    public static bool PreferTimerClock { get; set; }
 
     public static double Speed
     {
@@ -526,7 +520,6 @@ public sealed class AnimationService : GeneralService
     #region Lifecycle
 
     private static LifecycleContext? _context;
-    private static LifecycleContext Context => _context!;
 
     private AnimationService() : base("animation", "动画")
     {

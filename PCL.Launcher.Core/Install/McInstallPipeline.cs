@@ -1,4 +1,4 @@
-using PCL.Core.App.Localization;
+﻿using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.UI.Hints;
 using PCL.Network;
@@ -57,11 +57,6 @@ public static class McInstallPipeline
 
         // 多个加载器（含 OptiFine）共存时的兼容性问题只在选择界面提示，这里不再阻止安装。
         return null;
-    }
-
-    public static bool IsSupported(McInstallRequest request)
-    {
-        return GetCombinationError(request) is null;
     }
 
     /// <summary>

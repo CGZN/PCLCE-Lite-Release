@@ -6,11 +6,13 @@ using System.Reflection;
 using System.Text.Json.Nodes;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.Platform;
+using PCL.Platform;
 
 namespace PCL.Core.Test.Minecraft;
 
 /// <summary>
-/// 覆盖表对 lwjgl-freetype 的映射约束：3.4.3 / 3.4.1 整组替换，3.3.3 只替换原生库 classifier。
+/// 覆盖表对 lwjgl-freetype 的映射约束：3.4.3 / 3.4.1 整组替换，3.3.3 只替换原生库 classifier；
+/// 未列入精确表的任意 3.3.x / 3.4.x 与旧 3.4.3-mojang 由动态判定收敛到 2.15.0 构建。
 /// </summary>
 [TestClass]
 [DoNotParallelize]
@@ -128,11 +130,7 @@ public class FreeTypeNativeOverrideTest
             var provider = new TestServiceProvider().Add<IResourceStore>(new LauncherResourceStore());
             ApplicationRuntime.Initialize(new ApplicationServices
             {
-                Platform = new PlatformModule
-                {
-                    Kind = PlatformKind.Windows,
-                    Capabilities = PlatformCapabilities.Windows
-                },
+                Platform = new PlatformModule(),
                 Ui = new UiModule(),
                 Services = provider
             });
@@ -287,6 +285,179 @@ public class FreeTypeNativeOverrideTest
         var unrelated = new[] { Token("org.apache.logging.log4j:log4j-core:2.8.1") };
         Assert.IsNull(SecurityDetection.GetLibraryVersion(unrelated, "org.lwjgl", "lwjgl-freetype"));
         Assert.IsNull(SecurityDetection.GetPatchedLibraryVersion(unrelated, "org.lwjgl", "lwjgl-freetype"));
+    }
+
+    [TestMethod]
+    public void DynamicVersionDetectionShouldCoverArbitraryVersionsAndOldMojangBuilds()
+    {
+        var replacements = LoadReplacements();
+        var tempRoot = Path.Combine(Path.GetTempPath(), "pcl-override-dynamic-test-" + Guid.NewGuid().ToString("N"));
+        ApplicationRuntime.ResetForTests();
+        try
+        {
+            var provider = new TestServiceProvider()
+                .Add<IResourceStore>(new LauncherResourceStore())
+                .Add<IMinecraftPlatformRules>(new WindowsMinecraftPlatformRules());
+            ApplicationRuntime.Initialize(new ApplicationServices
+            {
+                Platform = new PlatformModule(),
+                Ui = new UiModule(),
+                Services = provider
+            });
+
+            // 任意 3.4.x：核心 Java 绑定保持原版本，原生库收敛到 3.4.3-mojang-2.15.0，x86 回退 3.4.1
+            var tokens342 = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.2" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.2:natives-windows" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.2:natives-windows-x86" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.2:natives-macos-patch" }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(4, tokens342);
+            Assert.IsTrue(tokens342.Any(t => t.OriginalName == "org.lwjgl:lwjgl-freetype:3.4.2"),
+                "3.4.2 核心 Java 库不得被替换");
+            AssertOverrideApplied(
+                tokens342,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3:natives-windows"]!.AsObject());
+            AssertOverrideApplied(
+                tokens342,
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86"]!.AsObject());
+            AssertOverrideApplied(
+                tokens342,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3:natives-macos"]!.AsObject());
+
+            // 任意 3.3.x：核心保持 3.3.2，原生库同样收敛到 3.4.3-mojang-2.15.0（x86 回退 3.4.1）
+            var tokens332 = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                { "name": "org.lwjgl:lwjgl-freetype:3.3.2" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.3.2:natives-windows" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.3.2:natives-windows-x86" }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(3, tokens332);
+            Assert.IsTrue(tokens332.Any(t => t.OriginalName == "org.lwjgl:lwjgl-freetype:3.3.2"),
+                "3.3.2 核心 Java 库不得被替换");
+            AssertOverrideApplied(
+                tokens332,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3:natives-windows"]!.AsObject());
+            AssertOverrideApplied(
+                tokens332,
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows-x86",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.1:natives-windows-x86"]!.AsObject());
+
+            // 旧 3.4.3-mojang（不含 2.15.0）：核心与原生库都升级到 3.4.3-mojang-2.15.0
+            var tokensOldMojang = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang:natives-windows" }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(2, tokensOldMojang);
+            AssertOverrideApplied(
+                tokensOldMojang,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3"]!.AsObject());
+            AssertOverrideApplied(
+                tokensOldMojang,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3:natives-windows"]!.AsObject());
+
+            // 旧 3.4.1-mojang：同版本升级到 3.4.1-mojang-2.15.0.3
+            var tokensOldMojang341 = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.1-mojang" },
+                { "name": "org.lwjgl:lwjgl-freetype:3.4.1-mojang:natives-windows" }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(2, tokensOldMojang341);
+            AssertOverrideApplied(
+                tokensOldMojang341,
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.1"]!.AsObject());
+            AssertOverrideApplied(
+                tokensOldMojang341,
+                "org.lwjgl:lwjgl-freetype:3.4.1-mojang-2.15.0.3:natives-windows",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.1:natives-windows"]!.AsObject());
+
+            // 已含 2.15.0 的构建保持原条目，不重复替换
+            var tokensPatched = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                {
+                  "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0",
+                  "downloads": { "artifact": { "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar", "sha1": "already-core", "size": 7 } }
+                },
+                {
+                  "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                  "downloads": { "artifact": { "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar", "sha1": "already-native", "size": 8 } }
+                }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(2, tokensPatched);
+            var patchedCore = tokensPatched.Single(
+                t => t.OriginalName == "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0");
+            Assert.AreEqual("already-core", patchedCore.Sha1);
+            Assert.AreEqual(7L, patchedCore.size);
+            var patchedNative = tokensPatched.Single(
+                t => t.OriginalName == "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows");
+            Assert.AreEqual("already-native", patchedNative.Sha1);
+            Assert.AreEqual(8L, patchedNative.size);
+
+            // 旧格式 natives 条目（Name 不含 classifier）：从本地文件名反推并替换
+            var tokensLegacy = Libraries.McLibListGetWithJson(JsonNode.Parse("""
+            {
+              "libraries": [
+                {
+                  "name": "org.lwjgl:lwjgl-freetype:3.4.2",
+                  "natives": { "windows": "natives-windows" },
+                  "downloads": {
+                    "classifiers": {
+                      "natives-windows": {
+                        "path": "org/lwjgl/lwjgl-freetype/3.4.2/lwjgl-freetype-3.4.2-natives-windows.jar",
+                        "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.2/lwjgl-freetype-3.4.2-natives-windows.jar",
+                        "sha1": "old-native",
+                        "size": 1
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+            """)!.AsObject(), customMcFolder: tempRoot);
+            Assert.HasCount(1, tokensLegacy);
+            AssertOverrideApplied(
+                tokensLegacy,
+                "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+                replacements["org.lwjgl:lwjgl-freetype:3.4.3:natives-windows"]!.AsObject());
+        }
+        finally
+        {
+            ApplicationRuntime.Shutdown();
+            ApplicationRuntime.ResetForTests();
+            try
+            {
+                if (Directory.Exists(tempRoot))
+                    Directory.Delete(tempRoot, true);
+            }
+            catch
+            {
+                // 临时目录清理失败不影响测试结论
+            }
+        }
     }
 
     private static void AssertValidArtifact(string key, JsonObject entry)

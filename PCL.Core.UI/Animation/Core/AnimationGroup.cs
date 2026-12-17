@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Avalonia;
 using Avalonia.Metadata;
 using PCL.Core.UI.Animation.Animatable;
@@ -53,13 +53,6 @@ public abstract class AnimationGroup : AnimationBase
             // 清理运行实例，断开引用
             ChildrenCore.Clear();
         }
-    }
-
-    public void CancelAndClear()
-    {
-        Cancel();
-        // 如果需要清空定义的 Children 集合，应在 UI 线程操作
-        AnimationService.UiAccessProvider.Invoke(() => Children.Clear());
     }
 
     public override IAnimationFrame? ComputeNextFrame(IAnimatable target)

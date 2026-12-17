@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO.Compression;
 using System.Text;
 using PCL.Core.App;
@@ -32,8 +32,6 @@ internal sealed class ForgelikeInstallPlan
 
     /// <summary>是否使用现代安装器流程；旧版 Forge 即使下载的是 installer 文件也需走 Legacy 解包。</summary>
     public bool UseModernInstaller;
-
-    public string ArtifactExtension => Artifact == ForgelikeArtifact.Installer ? "jar" : "zip";
 
     public bool IsInstaller => UseModernInstaller;
 }
@@ -479,7 +477,7 @@ internal static class LoaderInstallerInstall
             true);
         task.Progress = 0.1d;
 
-        var classPath = $"{wrapperPath}{Path.PathSeparator}{plan.InstallerPath}";
+        var classPath = $"{wrapperPath};{plan.InstallerPath}";
         var args = java.Installation.MajorVersion >= 9
             ? $"--add-exports cpw.mods.bootstraplauncher/cpw.mods.bootstraplauncher=ALL-UNNAMED -cp \"{classPath}\" {WrapperClassName} \"{plan.RunFolder}\""
             : $"-cp \"{classPath}\" {WrapperClassName} \"{plan.RunFolder}\"";

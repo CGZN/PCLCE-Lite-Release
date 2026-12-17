@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using PCL.Core.Utils;
 
@@ -32,7 +32,4 @@ public sealed record JavaInstallation(
 
     public override string ToString() =>
         $"{(IsJre ? "JRE" : "JDK")} {MajorVersion} {Brand} {(Architecture == MachineType.ARM64 ? "ARM64" : (Is64Bit ? "64 Bit" : "32 Bit"))} | {JavaFolder}";
-
-    public string ToDetailedString() =>
-        $"{(IsJre ? "JRE" : "JDK")} {Version} {Brand} {(Architecture == MachineType.ARM64 ? "ARM64" : (Is64Bit ? "64 Bit" : "32 Bit"))} | {JavaFolder}";
 }

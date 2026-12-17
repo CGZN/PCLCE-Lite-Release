@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -32,10 +32,6 @@ public partial class PageInstanceScreenshotViewModel : ViewModelBase
     public string ScreenshotPath { get; private set; } = string.Empty;
 
     public bool HasScreenshots => _files.Count > 0;
-
-    public IReadOnlyList<ScreenshotItemViewModel> AllScreenshots => _files;
-
-    public bool CanAppend => !_appendLock && _appendOffset * 20 < _files.Count;
 
     /// <summary>绑定当前实例并确保截图目录存在。</summary>
     public void SetInstance(McInstance? instance)
@@ -275,11 +271,5 @@ public partial class PageInstanceScreenshotViewModel : ViewModelBase
             InstancePageHelper.ReportError("Instance.Screenshot.DeleteFailed", ex);
             return Task.FromResult(false);
         }
-    }
-
-    public void Refresh()
-    {
-        HintService.Show(Hints.Info(Lang.Text("Instance.Saves.Status.Refreshing"), false));
-        Reload();
     }
 }

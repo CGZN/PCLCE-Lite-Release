@@ -10,8 +10,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace PCL.Core.Test.App;
 
 /// <summary>
-/// 版本号与元数据一致性门禁（M-04）：metadata.json 必须可解析且与 PCL.Launcher.csproj 的版本字段一致，
-/// 四个完整语言包不得缺少基准语言（zh-CN）的键。CI 的 dotnet test 失败即拦截。
+/// 版本号与元数据一致性门禁：metadata.json 必须可解析、与 PCL.Launcher.csproj 的版本字段一致且不得包含
+/// version.code，四个完整语言包不得缺少基准语言（zh-CN）的键。CI 的 dotnet test 失败即拦截。
 /// </summary>
 [TestClass]
 public class MetadataConsistencyTest

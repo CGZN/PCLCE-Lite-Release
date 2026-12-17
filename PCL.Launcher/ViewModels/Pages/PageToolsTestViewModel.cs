@@ -171,32 +171,6 @@ public partial class PageToolsTestViewModel : ViewModelBase
         }
     }
 
-    private static string? EnsureShortcutIcon()
-    {
-        try
-        {
-            var iconPath = Path.Combine(
-                Paths.SharedLocalData,
-                "icons",
-                "pcl-community-edition.png");
-            Directory.CreateDirectory(Path.GetDirectoryName(iconPath)!);
-            if (!File.Exists(iconPath))
-            {
-                using var source = AssetLoader.Open(
-                    new Uri("avares://PCL.Launcher/Assets/Images/icon.png"));
-                using var target = File.Create(iconPath);
-                source.CopyTo(target);
-            }
-
-            return iconPath;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Warn(ex, "Tools", "导出快捷方式图标失败");
-            return null;
-        }
-    }
-
     [RelayCommand]
     public async Task CreateShortcutAsync()
     {
@@ -243,9 +217,7 @@ public partial class PageToolsTestViewModel : ViewModelBase
                 target,
                 workingDirectory: AppContext.BaseDirectory,
                 description: "PCL CE",
-                icon: ApplicationRuntime.Current.Platform.Capabilities.SupportsShortcutIcon
-                    ? EnsureShortcutIcon()
-                    : null);
+                icon: null);
             HintService.Show(Hints.Success(Lang.Text("Tools.Test.Shortcut.Created", locationName)));
         }
         catch (Exception ex)

@@ -1,4 +1,4 @@
-using System.Windows.Input;
+﻿using System.Windows.Input;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
@@ -84,8 +84,6 @@ public partial class MyButton : Border
         ActualThemeVariantChanged += (_, _) => RefreshColor(false);
         Unloaded += (_, _) => _StopAnimations();
     }
-
-    public InlineCollection Inlines => LabText.Inlines!;
 
     public string Text
     {

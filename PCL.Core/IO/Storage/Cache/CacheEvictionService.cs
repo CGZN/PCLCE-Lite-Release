@@ -106,5 +106,3 @@ internal class CacheEvictionService(SqliteCacheStorage db, FileCacheStorage file
         }
     }
 }
-
-public record CacheEntryEvictedEventArgs(string Key, long DataSize, int Priority, long HitCount);

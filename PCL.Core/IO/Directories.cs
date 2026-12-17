@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace PCL.Core.IO;
 
-/// <summary>目录级文件系统操作，权限检查与删除均保持跨平台语义。</summary>
+/// <summary>目录级文件系统操作，包含权限检查与递归删除。</summary>
 public static class Directories
 {
     /// <summary>同步删除目录及其内容，目录不存在时不做任何操作。</summary>

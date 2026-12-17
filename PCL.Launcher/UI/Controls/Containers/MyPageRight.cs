@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
@@ -12,7 +12,7 @@ namespace PCL.UI.Controls;
 /// 页面状态机（Empty/LoaderWait/LoaderEnter/.../PageExit）决定何时播放入场、退场与加载环等待； 所有转场挂在“PageRight
 /// PageChange”动画键下，快速切换时旧回调随动画组一起丢弃。
 /// </summary>
-public class MyPageRight : Decorator, IPageView, IPageRightContainer
+public class MyPageRight : Decorator, IPageView, IPageRightContainer, IDisposable
 {
     // 当前状态
     public enum PageStates
@@ -35,8 +35,6 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
     private bool _panScrollNullWarned;
 
     public int pageUuid = LauncherCommon.GetUuid();
-    protected INavigationService Navigation => PageRouter.Navigation;
-
     // “返回顶部” 按钮检测的滚动区域
     public MyScrollViewer? PanScroll
     {
@@ -86,6 +84,8 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
     #region 加载器
 
     private Loading.LoaderBase? _pageLoader;
+    private Loading.LoaderBase.PreviewFinishEventHandler? _loaderPreviewFinish;
+    private Loading.LoaderBase.OnStateChangedUiEventHandler? _loaderStateChanged;
     private Func<object>? _pageLoaderInputInvoke;
     private MyLoading? _pageLoaderUi;
     private Control? _panLoader;
@@ -121,7 +121,8 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
         _pageLoaderAutoRun = autoRun;
         // 添加结束 Invoke
         if (finishedInvoke is not null)
-            realLoader.PreviewFinish += _ =>
+        {
+            _loaderPreviewFinish = _ =>
             {
                 while (PageState is PageStates.PageExit or PageStates.ContentExit)
                     Thread.Sleep(10); // 不在退出动画时执行 UI 线程操作，避免退出动画被重置
@@ -132,8 +133,12 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
                 LauncherCommon.RunInUi(() => finishedInvoke(realLoader));
                 Thread.Sleep(20); // 由于大量初始化控件会导致掉帧，延迟触发 State 改变事件
             };
-        realLoader.OnStateChangedUi += (loader, newState, oldState) =>
+            realLoader.PreviewFinish += _loaderPreviewFinish;
+        }
+
+        _loaderStateChanged = (loader, newState, oldState) =>
             LauncherCommon.RunInUi(() => PageLoaderState(loader, newState, oldState));
+        realLoader.OnStateChangedUi += _loaderStateChanged;
         // 隐藏 UI
         panLoader.IsVisible = false;
         _panContent.IsVisible = false;
@@ -156,6 +161,27 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
             if (realLoader.State == LoadState.Failed) PageLoaderRestart();
         }; // 点击重试事件
     }
+
+    /// <summary>解除对加载器事件的订阅，加载器通常是静态单例。</summary>
+    public void ReleaseLoader()
+    {
+        if (_pageLoader is { } loader)
+        {
+            loader.PreviewFinish -= _loaderPreviewFinish;
+            loader.OnStateChangedUi -= _loaderStateChanged;
+        }
+
+        _loaderPreviewFinish = null;
+        _loaderStateChanged = null;
+        _pageLoader = null;
+        _pageLoaderUi = null;
+        _pageLoaderInputInvoke = null;
+        _panLoader = null;
+        _panContent = null;
+        _panAlways = null;
+    }
+
+    public void Dispose() => ReleaseLoader();
 
     // 重试
     public void PageLoaderRestart(object? input = null, bool isForceRestart = true) // 由外部调用的重试
@@ -348,55 +374,6 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
             _panContent?.IsVisible = false;
             _panLoader?.IsVisible = false;
             _panAlways?.IsVisible = false;
-        }
-    }
-
-    /// <summary>PanContent 中的子页面改变，需要让当前内容退出，再显示新的内容。 需要在 PageEnter 事件确认要显示的子页面有哪些。</summary>
-    public void PageOnContentExit()
-    {
-        if (LauncherCommon.ModeDebug)
-            LauncherCommon.Log("[UI] 已触发 PageOnContentExit");
-        if (_pageLoader is not null && _pageLoader.State == LoadState.Loading)
-            throw new Exception("在调用 PageOnContentExit 时，加载器不能为 Loading 状态");
-        // Loading 的加载器可能触发进一步变化，难以预测会触发子页面的动画还是加载器完成的动画
-        switch (PageState)
-        {
-            case PageStates.ContentEnter:
-            case PageStates.ContentStay:
-            {
-                PageState = PageStates.ContentExit;
-                TriggerExitAnimation(_panContent);
-                break;
-            }
-
-            case PageStates.LoaderExit:
-            {
-                PageState = PageStates.ContentExit;
-                break;
-            }
-
-            case PageStates.LoaderEnter:
-            case PageStates.LoaderStayForce:
-            case PageStates.LoaderStay:
-            {
-                PageState = PageStates.ContentExit;
-                TriggerExitAnimation(_panLoader);
-                break;
-            }
-
-            case PageStates.LoaderWait:
-            case PageStates.Empty:
-            {
-                PageOnEnter();
-                break;
-            }
-
-            case PageStates.ContentExit:
-            case PageStates.PageExit:
-                break;
-
-            default:
-                throw new ArgumentOutOfRangeException();
         }
     }
 
@@ -757,6 +734,8 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
             {
                 foreach (var control in GetAllAnimControls(element, true))
                 {
+                    if (control is not MyExtraTextButton)
+                        control.Opacity = 1d;
                     if (control is not MyListItem)
                         control.IsHitTestVisible = true;
                     if (control.RenderTransform is TranslateTransform)
@@ -787,6 +766,8 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer
         {
             foreach (var control in GetAllAnimControls(element, true))
             {
+                if (control is not MyExtraTextButton)
+                    control.Opacity = 1d;
                 if (control is not MyListItem)
                     control.IsHitTestVisible = true;
                 if (control.RenderTransform is TranslateTransform)

@@ -1,4 +1,4 @@
-using PCL.Core.App.Localization;
+﻿using PCL.Core.App.Localization;
 using System;
 using System.Collections.Generic;
 
@@ -28,10 +28,6 @@ public readonly struct DialogButtons(DialogButton first, DialogButton second = d
         }
     }
 
-    public bool IsEmpty => first.IsEmpty;
-
-    public DialogButton[] ToArray() => [first, second, third];
-
     public static DialogButtons From(params DialogButton[] buttons)
     {
         if (buttons.Length > Capacity)
@@ -59,27 +55,7 @@ public readonly struct DialogButtons(DialogButton first, DialogButton second = d
 
     public static DialogButtons OkCancel => Create("Common.Action.Confirm", "Common.Action.Cancel");
 
-    public static DialogButtons ConfirmCancel => Create("Common.Action.Confirm", "Common.Action.Cancel");
-
     public static DialogButtons ContinueCancel => Create("Common.Action.Continue", "Common.Action.Cancel");
 
-    public static DialogButtons AgreeDecline => Create("Common.Action.Agree", "Common.Action.Decline");
-
     public static DialogButtons GotIt => Create("Common.Action.GotIt");
-
-    public static DialogButtons Close => Create("Common.Action.Close");
-
-    public static DialogButtons OkCancelWithAction(Action? onOk, Action? onCancel = null)
-        => new(
-            DialogButton.Create(Lang.Text("Common.Action.Confirm"), onOk),
-            DialogButton.Create(Lang.Text("Common.Action.Cancel"), onCancel));
-
-    public static DialogButtons FromKeysWithActions(IReadOnlyList<(string Key, Action? OnClick)> buttons)
-    {
-        var list = new DialogButton[buttons.Count];
-        for (var i = 0; i < buttons.Count; i++)
-            list[i] = DialogButton.Create(Lang.Text(buttons[i].Key), buttons[i].OnClick);
-
-        return From(list);
-    }
 }

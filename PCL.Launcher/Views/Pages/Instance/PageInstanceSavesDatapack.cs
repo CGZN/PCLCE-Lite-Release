@@ -1,4 +1,4 @@
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -92,11 +92,7 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         BtnManageDownload.Click += (_, _) => ViewModel.DownloadNewCommand.Execute(null);
         BtnManageDownload.IsVisible =
             HiddenFeatureState.ForceShow || !Config.Preference.Hide.PageDownload;
-        BtnManageSelectAll.Click += (_, _) =>
-        {
-            ViewModel.ToggleSelectAll();
-            BuildList();
-        };
+        BtnManageSelectAll.Click += (_, _) => UpdateSelection(ViewModel.ToggleSelectAll);
         BtnManageInfoExport.Click += (_, _) => _ = ViewModel.ExportInfoAsync();
 
         foreach (var button in new[]
@@ -131,11 +127,7 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
                 PanSelect.DeleteButton.LastClickKeyModifiers.HasFlag(KeyModifiers.Shift);
             _ = ViewModel.DeleteAsync(targets, permanent);
         };
-        PanSelect.CancelButton.Click += (_, _) =>
-        {
-            ViewModel.ClearSelection();
-            BuildList();
-        };
+        PanSelect.CancelButton.Click += (_, _) => UpdateSelection(ViewModel.ClearSelection);
 
         BtnHintInstall.Click += (_, _) => _ = InstallFromFilesAsync();
         BtnHintDownload.Click += (_, _) => ViewModel.DownloadNewCommand.Execute(null);
@@ -154,8 +146,7 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
                     return;
                 if (SearchBox.IsKeyboardFocusWithin && !string.IsNullOrEmpty(SearchBox.Text))
                     return;
-                ViewModel.ToggleSelectAll();
-                BuildList();
+                UpdateSelection(ViewModel.ToggleSelectAll);
                 e.Handled = true;
             },
             RoutingStrategies.Tunnel);
@@ -293,6 +284,14 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
             PanList.Children);
     }
 
+    private void UpdateSelection(Action update)
+    {
+        _swipeSelector.Cancel();
+        update();
+        LocalCompPageSupport.RefreshSelection(PanList, ViewModel.IsSelected);
+        RefreshSelectBar();
+    }
+
     private void RefreshSelectBar()
     {
         PanListBack.Margin = new Thickness(
@@ -315,8 +314,7 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         PanSelect.UpdateSelection(
             true,
             ViewModel.SelectedKeys.Count,
-            ViewModel.SelectedText,
-            !PanSelect.IsSwipeActive);
+            ViewModel.SelectedText);
     }
 
     private void ShowSortMenu()
@@ -368,6 +366,8 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         };
         item.CheckedChanged += (_, value) =>
         {
+            if (ViewModel.IsSelected(entry) == value)
+                return;
             ViewModel.SetSelected(entry, value);
             RefreshSelectBar();
         };
@@ -431,33 +431,6 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         item.Buttons = buttons;
         item.SetChecked(ViewModel.IsSelected(entry), false);
         return item;
-    }
-
-    private async Task ShowUpdateConfirmAsync(LocalComp.LocalCompFile entry)
-    {
-        var result = await DialogService.Instance.ShowAsync(
-            new TextDialogRequest
-            {
-                Title = Lang.Text("Instance.Resource.Item.UpdateConfirm.Title"),
-                Content = Lang.Text(
-                        "Instance.Resource.Item.UpdateConfirm.Message",
-                        entry.Name)
-                    + "\r\n\r\n"
-                    + $"{entry.Version} -> {entry.UpdateFile?.Version}",
-                Buttons = DialogButtons.Create(
-                    "Instance.Resource.Item.Update",
-                    "Instance.Resource.Item.ViewChangelog",
-                    "Common.Action.Cancel")
-            });
-        switch (result.Button)
-        {
-            case 1:
-                await ViewModel.UpdateEntriesAsync([entry]);
-                break;
-            case 2:
-                PageInstanceCompResourceViewModel.ShowUpdateLog(entry);
-                break;
-        }
     }
 
     private static async Task ShowInfoAsync(LocalComp.LocalCompFile entry)
@@ -544,11 +517,6 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         BuildList();
     }
 
-    private Task UpdateEntryAsync(LocalComp.LocalCompFile entry)
-    {
-        return ViewModel.UpdateEntryAsync(entry);
-    }
-
     private bool OnFileDropped(IReadOnlyList<string> paths)
     {
         if (!ReferenceEquals(PageRouter.CurrentPage, this))
@@ -586,11 +554,6 @@ public partial class PageInstanceSavesDatapack : MyPageRight, IRefreshable, ICom
         {
             InstancePageHelper.ReportError("Instance.Resource.Error.OperationFailed", ex);
         }
-    }
-
-    private Task ExportInfoAsync()
-    {
-        return ViewModel.ExportInfoAsync();
     }
 
     #endregion

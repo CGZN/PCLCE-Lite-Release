@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.InteropServices;
 using System.Security;
 using PCL.Core.Utils.OS;
@@ -138,14 +138,5 @@ public static class WindowsToastNotification
             HStringHelper.DeleteHString(toastXml);
             HStringHelper.DeleteHString(aumid);
         }
-    }
-
-    /// <summary>
-    /// Remove Toast notifications and related cache from the system.
-    /// </summary>
-    public static void UninstallToasts()
-    {
-        // TODO: 更改这里的逻辑
-        WindowsAumidHelper.UnregisterAumid();
     }
 }

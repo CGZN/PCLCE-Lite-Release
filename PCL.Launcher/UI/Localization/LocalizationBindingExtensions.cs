@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using Avalonia;
 using Avalonia.Data;
 using PCL.Core.UI;
@@ -19,16 +19,6 @@ public static class LocalizationBindingExtensions
             ArgumentNullException.ThrowIfNull(target);
             ArgumentNullException.ThrowIfNull(property);
             target.Bind(property, CreateLocalizationBinding(key));
-        }
-
-        public bool TrySetLocalizedValue(
-            string propertyName,
-            string key)
-        {
-            var property = FindAvaloniaProperty(target.GetType(), propertyName);
-            if (property is null) return false;
-            target.SetLocalizedValue(property, key);
-            return true;
         }
     }
 

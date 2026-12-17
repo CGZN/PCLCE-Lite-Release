@@ -1,9 +1,7 @@
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using PCL.Core.Logging;
 
 namespace PCL.UI.Controls.SvgIcon;
 
@@ -36,12 +34,6 @@ public class SvgIcon : Control
 
     public static readonly StyledProperty<Stretch> StretchProperty =
         AvaloniaProperty.Register<SvgIcon, Stretch>(nameof(Stretch), Stretch.Uniform);
-
-    private string? _colorAnimationName;
-
-    private long _colorAnimationStartStamp;
-
-    private double _colorAnimationTargetMilliseconds;
 
     private SvgIconModel? _model;
     private bool _modelLoaded;
@@ -80,61 +72,6 @@ public class SvgIcon : Control
     {
         get => GetValue(StretchProperty);
         set => SetValue(StretchProperty, value);
-    }
-
-    public void AnimateIconBrushTo(
-        NColor color,
-        TimeSpan? duration = null,
-        object? easing = null,
-        string? animationKey = null)
-    {
-        var name = animationKey ?? $"SvgIconColor {RuntimeHelpers.GetHashCode(this)}";
-        var targetDuration = duration ?? TimeSpan.FromMilliseconds(120);
-
-        AnimationService.CancelAnimationByName(name);
-
-        _colorAnimationName = name;
-        _colorAnimationStartStamp = Stopwatch.GetTimestamp();
-        _colorAnimationTargetMilliseconds = targetDuration.TotalMilliseconds;
-
-        IAnimation? running = null;
-        var startBrush = IconBrush ?? _GetFallbackIconBrush();
-        var startColor = startBrush is ISolidColorBrush solid
-            ? new NColor(solid.Color)
-            : new NColor(0f, 0f, 0f, 0f);
-        var animation = new NColorFromToAnimation
-        {
-            Name = name,
-            From = startColor,
-            HasFrom = true,
-            To = (Color)color,
-            Duration = targetDuration,
-            Easing = easing as IEasing ?? new CubicEaseOut()
-        };
-        animation.Completed += (_, _) => _OnColorAnimationCompleted(name, running);
-        running = animation.RunFireAndForget(new AvaloniaAnimatable(this, IconBrushProperty));
-    }
-
-    public void StopColorAnimation()
-    {
-        var name = _colorAnimationName;
-        if (name is null) return;
-
-        _colorAnimationName = null;
-        AnimationService.CancelAnimationByName(name);
-    }
-
-    private void _OnColorAnimationCompleted(string name, IAnimation? animation)
-    {
-        if (!string.Equals(_colorAnimationName, name, StringComparison.Ordinal)) return;
-
-        var elapsed = Stopwatch.GetElapsedTime(_colorAnimationStartStamp).TotalMilliseconds;
-        var status = animation?.Status;
-        _colorAnimationName = null;
-        LogWrapper.Debug(
-            "Animation",
-            $"[SvgIcon] 颜色过渡结束 目标={_colorAnimationTargetMilliseconds:F0}ms "
-            + $"实测={elapsed:F1}ms 状态={status}");
     }
 
     protected override Size MeasureOverride(Size availableSize)
@@ -227,7 +164,6 @@ public class SvgIcon : Control
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
         ActualThemeVariantChanged -= _OnActualThemeVariantChanged;
-        StopColorAnimation();
         base.OnDetachedFromVisualTree(e);
     }
 

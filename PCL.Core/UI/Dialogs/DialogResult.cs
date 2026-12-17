@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace PCL.Core.UI.Dialogs;
 
@@ -14,6 +14,4 @@ public sealed record DialogResult(
     public static DialogResult Cancel { get; } = new(2);
 
     public bool IsConfirmed => Button == 1;
-
-    public bool IsCanceled => Button != 1;
 }

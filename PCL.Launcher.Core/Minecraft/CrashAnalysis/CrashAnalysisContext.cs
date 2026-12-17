@@ -1,10 +1,9 @@
-namespace PCL;
+﻿namespace PCL;
 
 internal sealed class CrashAnalysisContext(
     int processId,
     string tempFolder)
 {
-    public int ProcessId { get; } = processId;
 
     public string TempFolder { get; } = tempFolder;
 

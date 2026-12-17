@@ -468,8 +468,6 @@ public static partial class GameLaunch
             ?? installation.JavaExePath);
 
         _PrependJavaFolderToPathVariable(startInfo, installation.JavaFolder);
-        _ApplyGpuPreferenceEnvironment(startInfo, Config.Launch.SetGpuPreference);
-        _ApplyRendererEnvironment(startInfo);
         startInfo.EnvironmentVariables["appdata"] = LauncherCommon.ShortenPath(
             GameFolders.mcFolderSelected!);
 
@@ -483,10 +481,7 @@ public static partial class GameLaunch
         return startInfo;
     }
 
-    /// <summary>
-    /// 将 Java 目录添加到游戏进程的 PATH 环境变量开头。 Windows 使用 "Path" 与 ";"，其余平台使用 "PATH" 与
-    /// Path.PathSeparator。
-    /// </summary>
+    /// <summary>将 Java 目录添加到游戏进程的 PATH 环境变量开头。</summary>
     private static void _PrependJavaFolderToPathVariable(
         ProcessStartInfo startInfo,
         string javaFolder)
@@ -494,26 +489,6 @@ public static partial class GameLaunch
         var service = ApplicationRuntime.GetService<IProcessEnvironmentService>()
             ?? throw new InvalidOperationException("进程环境服务尚未初始化");
         service.PrependPathVariable(startInfo, LauncherCommon.ShortenPath(javaFolder));
-    }
-
-    /// <summary>通过平台服务准备独立显卡相关的启动环境。</summary>
-    private static void _ApplyGpuPreferenceEnvironment(ProcessStartInfo startInfo, bool enabled)
-    {
-        var environment = ApplicationRuntime.Current.Platform.LaunchEnvironment;
-        if (!environment.IsSupported) return;
-        environment.ApplyGpuPreference(startInfo, enabled, McLaunchLog);
-    }
-
-    /// <summary>通过平台服务应用渲染器选择。</summary>
-    private static void _ApplyRendererEnvironment(ProcessStartInfo startInfo)
-    {
-        var environment = ApplicationRuntime.Current.Platform.LaunchEnvironment;
-        if (!environment.IsSupported) return;
-
-        var instanceRenderer = Config.Instance.Renderer[
-            InstanceList.McMcInstanceSelected!.PathInstance];
-        var renderer = instanceRenderer != 0 ? instanceRenderer - 1 : Config.Launch.Renderer;
-        environment.ApplyRenderer(startInfo, renderer, McLaunchLog);
     }
 
     private static void _ApplyProcessPriority(Process gameProcess)

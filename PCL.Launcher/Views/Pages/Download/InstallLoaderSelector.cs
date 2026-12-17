@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -123,41 +123,6 @@ internal sealed class InstallLoaderSelection
         return name;
     }
 
-    public string GetLoaderInfo()
-    {
-        var parts = new List<string>();
-        if (Forge is not null)
-            parts.Add($"Forge {Forge.VersionName}");
-        if (NeoForge is not null)
-            parts.Add($"NeoForge {NeoForge.VersionName}");
-        if (Cleanroom is not null)
-            parts.Add($"Cleanroom {Cleanroom.VersionName}");
-        if (FabricVersion is not null)
-            parts.Add($"Fabric {FabricVersion.Replace("+build", "")}");
-        if (LegacyFabricVersion is not null)
-            parts.Add($"Legacy Fabric {LegacyFabricVersion}");
-        if (LiteLoader is not null)
-            parts.Add("LiteLoader");
-        if (OptiFine is not null)
-            parts.Add($"OptiFine {DisplayOptiFineVersion(OptiFine)}");
-        if (LabyModVersion is not null)
-            parts.Add($"LabyMod {LabyModVersion.BeforeFirst(" ")}");
-        return parts.Count == 0
-            ? Lang.Text("Instance.Install.NoExtraInstall")
-            : string.Join(", ", parts);
-    }
-
-    public string GetInfo(string minecraftName)
-    {
-        var loaderInfo = GetLoaderInfo();
-        return string.Equals(
-            loaderInfo,
-            Lang.Text("Instance.Install.NoExtraInstall"),
-            StringComparison.Ordinal)
-            ? minecraftName
-            : $"{minecraftName}  |  {loaderInfo}";
-    }
-
     public static string DisplayOptiFineVersion(GameDownload.DlOptiFineListEntry entry)
     {
         return (entry.DisplayName ?? entry.NameVersion ?? "")
@@ -200,7 +165,6 @@ internal sealed class InstallLoaderSelector : IDisposable
     private bool _autoLegacyFabricApi;
     private bool _autoOptiFabric;
     private bool _built;
-    private string? _existingLabyModVersion;
     private Loading.LoaderBase? _forgeLoader;
     private Loading.LoaderBase.OnStateChangedUiEventHandler? _forgeLoaderHandler;
     private string? _forgeLoaderVersion;
@@ -224,8 +188,6 @@ internal sealed class InstallLoaderSelector : IDisposable
     public string? MinecraftJsonUrl { get; private set; }
 
     public InstallLoaderSelection Selection { get; }
-
-    internal IReadOnlyList<CardState> Cards => _cards;
 
     public void Dispose()
     {
@@ -271,7 +233,6 @@ internal sealed class InstallLoaderSelector : IDisposable
             _autoFabricApi = false;
             _autoLegacyFabricApi = false;
             _autoOptiFabric = false;
-            _existingLabyModVersion = null;
         }
 
         EnsureBuilt();
@@ -308,7 +269,6 @@ internal sealed class InstallLoaderSelector : IDisposable
     public void ClearAll()
     {
         Selection.Clear();
-        _existingLabyModVersion = null;
         _autoFabricApi = true;
         _autoLegacyFabricApi = true;
         _autoOptiFabric = true;
@@ -350,7 +310,6 @@ internal sealed class InstallLoaderSelector : IDisposable
         {
             Selection.LabyModChannel = "production";
             Selection.LabyModVersion = info.LabyMod;
-            _existingLabyModVersion = info.LabyMod;
         }
         else if (info.HasNeoForge)
         {
@@ -360,9 +319,6 @@ internal sealed class InstallLoaderSelector : IDisposable
                     ? $"1.20.1-{version}"
                     : version);
         }
-
-        if (!info.HasLabyMod)
-            _existingLabyModVersion = null;
 
         if (info.HasOptiFine)
         {
@@ -392,25 +348,6 @@ internal sealed class InstallLoaderSelector : IDisposable
         _autoLegacyFabricApi = true;
         _autoOptiFabric = true;
         RefreshAll();
-    }
-
-    public IReadOnlyList<string> GetWarnings()
-    {
-        var warnings = new List<string>();
-        var flags = GetWarningFlags();
-        if (flags.FabricApi)
-            warnings.Add(Lang.Text("Download.Install.Warning.FabricApi"));
-        if (flags.LegacyFabricApi)
-            warnings.Add(Lang.Text("Download.Install.Warning.LegacyFabricApi"));
-        if (flags.OptiFabric)
-            warnings.Add(Lang.Text("Download.Install.Warning.OptiFabric"));
-        if (flags.OptiFabricOld)
-            warnings.Add(Lang.Text("Download.Install.Warning.OptiFabricOld"));
-        if (flags.LegacyOptiFabric)
-            warnings.Add(Lang.Text("Download.Install.Warning.LegacyOptiFabric"));
-        if (flags.ModOptiFine)
-            warnings.Add(Lang.Text("Download.Install.Warning.ModOptiFine"));
-        return warnings;
     }
 
     internal InstallLoaderWarningState GetWarningFlags()
@@ -1134,14 +1071,12 @@ internal sealed class InstallLoaderSelector : IDisposable
                         body.Children.Add(
                             CreateForgeItem(
                                 recommended,
-                                () =>
-                                    $"{Lang.Text("Download.Version.Type.Recommended")}  |  {Lang.Text("Download.Version.Type.Stable")}"));
+                                () => Lang.Text("Download.Version.Type.Recommended")));
                     if (fresh is not null)
                         body.Children.Add(
                             CreateForgeItem(
                                 fresh,
-                                () =>
-                                    $"{Lang.Text("Download.Version.Latest.Title")}  |  {Lang.Text("Download.Version.Type.Stable")}"));
+                                () => Lang.Text("Download.Version.Latest.Title")));
                     AddAllLabel(body, versions.Count);
                 }
 
@@ -1672,7 +1607,6 @@ internal sealed class InstallLoaderSelector : IDisposable
         NotifyChanged();
     }
 
-
     private void ClearKind(InstallLoaderKind kind)
     {
         switch (kind)
@@ -1714,7 +1648,6 @@ internal sealed class InstallLoaderSelector : IDisposable
                 Selection.LabyModChannel = null;
                 Selection.LabyModCommitRef = null;
                 Selection.LabyModVersion = null;
-                _existingLabyModVersion = null;
                 break;
             case InstallLoaderKind.OptiFine:
                 Selection.OptiFine = null;
@@ -1725,27 +1658,6 @@ internal sealed class InstallLoaderSelector : IDisposable
                 Selection.LiteLoader = null;
                 break;
         }
-    }
-
-    private void TryResolveExistingLabyMod()
-    {
-        if (Selection.LabyModCommitRef is not null
-            || string.IsNullOrEmpty(_existingLabyModVersion))
-            return;
-        var choice = GetLabyModChoices()
-            .FirstOrDefault(item =>
-                string.Equals(
-                    item.Version,
-                    _existingLabyModVersion,
-                    StringComparison.OrdinalIgnoreCase)
-                || item.DisplayName.StartsWith(
-                    _existingLabyModVersion,
-                    StringComparison.OrdinalIgnoreCase));
-        if (choice is null)
-            return;
-        Selection.LabyModChannel = choice.Channel;
-        Selection.LabyModCommitRef = choice.CommitReference;
-        Selection.LabyModVersion = choice.Version;
     }
 
     private bool TryAutoSelectApis(out List<InstallLoaderKind> selected)

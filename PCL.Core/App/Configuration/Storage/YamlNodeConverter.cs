@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using YamlDotNet.Core;
 using YamlDotNet.Core.Events;
@@ -23,29 +23,6 @@ public static class YamlNodeConverter
 	public static IParser GetParser(this IEnumerable<ParsingEvent> eventStream)
 	{
 		return new EventStreamParserAdapter(eventStream);
-	}
-
-	public static IEnumerable<ParsingEvent> ConvertToEventStream(this YamlStream stream)
-	{
-		yield return new StreamStart();
-		foreach (var document in stream.Documents)
-		{
-			foreach (var evt in document.ConvertToEventStream())
-			{
-				yield return evt;
-			}
-		}
-		yield return new StreamEnd();
-	}
-
-	public static IEnumerable<ParsingEvent> ConvertToEventStream(this YamlDocument document)
-	{
-		yield return new DocumentStart();
-		foreach (var evt in document.RootNode.ConvertToEventStream())
-		{
-			yield return evt;
-		}
-		yield return new DocumentEnd(false);
 	}
 
 	public static IEnumerable<ParsingEvent> ConvertToEventStream(this YamlNode node)

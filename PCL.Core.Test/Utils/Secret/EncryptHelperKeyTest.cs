@@ -67,10 +67,7 @@ public class EncryptHelperKeyTest
 
         Assert.HasCount(32, EncryptHelper.EncryptionKey);
         Assert.HasCount(1, BrokenFiles(), "坏文件应被改名留存");
-        Assert.AreEqual(
-            OperatingSystem.IsWindows() ? 2u : 3u,
-            ReadVersion(),
-            "应生成当前平台版本的新密钥");
+        Assert.AreEqual(2u, ReadVersion(), "应生成 DPAPI 版本的新密钥");
     }
 
     [TestMethod]
@@ -78,7 +75,7 @@ public class EncryptHelperKeyTest
     {
         var key = EncryptHelper.EncryptionKey;
         Assert.HasCount(32, key);
-        Assert.AreEqual(OperatingSystem.IsWindows() ? 2u : 3u, ReadVersion());
+        Assert.AreEqual(2u, ReadVersion());
 
         EncryptHelper.ResetKeyCache(); // 落盘的密钥必须能重新读回同一把
         Assert.AreSequenceEqual(key, EncryptHelper.EncryptionKey);

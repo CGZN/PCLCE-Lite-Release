@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
@@ -78,9 +78,6 @@ public static class Basics
     /// <summary>版本名称。</summary>
     public static string VersionName => Metadata.Version.BaseName;
 
-    /// <summary>版本分支名。</summary>
-    public static string VersionBranch => Metadata.Version.BranchName;
-
     /// <summary>当前日期是否为愚人节。</summary>
     public static bool IsAprilFool => DateTime.Now is { Month: 4, Day: 1 };
 
@@ -103,10 +100,6 @@ public static class Basics
 
     /// <summary>当前进程可执行文件的名称，含扩展名。</summary>
     public static string ExecutableName { get; } = Path.GetFileName(ExecutablePath);
-
-    /// <summary>当前进程可执行文件的名称，不含扩展名。</summary>
-    public static string ExecutableNameWithoutExtension { get; } =
-        Path.GetFileNameWithoutExtension(ExecutablePath);
 
     /// <summary>当前进程包括第一个参数（文件名）的完整命令行参数。</summary>
     public static string[] FullCommandLineArguments { get; } = Environment.GetCommandLineArgs();
@@ -163,14 +156,6 @@ public static class Basics
     public static string GetAppImageRootUri()
     {
         return ApplicationRuntime.GetService<IResourceStore>()?.GetImageRootUri() ?? string.Empty;
-    }
-
-    /// <summary>获取程序内嵌图片的 URI。</summary>
-    /// <param name="imageName">相对于图片根目录的图片路径，例如 "Icons/NoIcon.png"</param>
-    /// <returns>图片 URI；未注册资源访问实现时原样返回 <paramref name="imageName" /></returns>
-    public static string GetAppImagePath(string imageName)
-    {
-        return ApplicationRuntime.GetService<IResourceStore>()?.GetImageUri(imageName) ?? imageName;
     }
 
     #endregion

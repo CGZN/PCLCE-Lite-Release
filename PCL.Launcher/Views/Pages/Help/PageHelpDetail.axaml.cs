@@ -1,4 +1,4 @@
-using System.Xml.Linq;
+﻿using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
@@ -70,11 +70,6 @@ public partial class PageHelpDetail : MyPageRight, IRefreshable
     public static string ReadTitle(string jsonPath)
     {
         return PageHelpDetailViewModel.ReadTitle(jsonPath);
-    }
-
-    public static HelpContent LoadContent(string jsonPath)
-    {
-        return PageHelpDetailViewModel.LoadContent(jsonPath);
     }
 
     private void ApplyContent(HelpContent content)

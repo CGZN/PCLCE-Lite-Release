@@ -1,4 +1,4 @@
-using PCL.Core.App;
+﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Utils;
@@ -30,8 +30,6 @@ public static partial class GameDownload
     /// <summary>Minecraft 客户端 版本列表，Mojang 官方源加载器。</summary>
     public static Loading.LoaderTask<string, DlClientListResult> dlClientListMojangLoader =
         new("DlClientList Mojang", DlClientListMojangMain);
-
-    private static bool _isNewClientVersionHinted = false;
 
     private static bool _dlClientListMojangMainIsHinted;
 

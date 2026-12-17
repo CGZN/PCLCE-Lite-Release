@@ -4,7 +4,6 @@ using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Navigation;
 using PCL.Platform;
-using PCL.UI.SystemIntegration;
 using PCL.Views.Pages;
 using PCL.Views.Pages.Download;
 using PCL.Views.Pages.Instance;
@@ -29,11 +28,8 @@ public static class LauncherServiceRegistration
         services.AddSingleton(applicationServices.Platform);
         services.AddSingleton(applicationServices.Ui);
 
-        var kind = applicationServices.Platform.Kind;
-
-        services.AddPlatformServices(kind);
-        services.AddAvaloniaUi(kind);
-        services.AddSingleton(applicationServices.Platform.Capabilities);
+        services.AddPlatformServices();
+        services.AddAvaloniaUi();
 
         services.AddSingleton<INavigationService>(_ => NavigationService.Instance);
         services.AddSingleton(_ => PageCatalog.Snapshot);
@@ -41,13 +37,6 @@ public static class LauncherServiceRegistration
         services.AddSingleton<PageViewFactory>();
         services.AddLauncherUi();
         UiServiceRegistration.Validate(services);
-
-        services.AddSingleton<ITaskbarProgressBackend>(_ => kind switch
-        {
-            PlatformKind.Windows => WindowsTaskbarProgress.Instance,
-            PlatformKind.Linux => LinuxTaskbarProgress.Instance,
-            _ => UnsupportedTaskbarProgressBackend.Instance
-        });
 
         // Host 的构造依赖。页面本身由 PageViewFactory 创建，不需要逐个注册。
         services.AddTransient<PageLaunchLeft>();

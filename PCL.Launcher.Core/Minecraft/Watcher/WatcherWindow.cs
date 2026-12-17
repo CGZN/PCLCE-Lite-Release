@@ -131,10 +131,7 @@ public static partial class GameWatcher
                 "MinecraftWindowMaximize");
         }
 
-        /// <summary>
-        /// 获取可能是当前进程对应的 Minecraft 窗口的句柄和标题。 <c>null</c> 代表未找到；非 Windows 平台未注册窗口交互实现时始终返回
-        /// <c>null</c>。
-        /// </summary>
+        /// <summary>获取可能是当前进程对应的 Minecraft 窗口的句柄和标题，<c>null</c> 代表未找到。</summary>
         private KeyValuePair<nint, string>? TryGetMinecraftWindow()
         {
             return ApplicationRuntime

@@ -1,4 +1,4 @@
-using System.Buffers;
+﻿using System.Buffers;
 using System.Collections.Concurrent;
 using System.Diagnostics;
 
@@ -97,11 +97,6 @@ internal static class DownloadResourceManager
     internal static void ReleaseConnection()
     {
         Interlocked.Decrement(ref _activeConnectionCount);
-    }
-
-    public static void OnConnectionLimitChanged()
-    {
-        ConnectionQuota.NotifyCapacityChanged();
     }
 
     private static HostQuotaEntry AcquireHostQuotaEntry(string host)
@@ -274,8 +269,6 @@ internal sealed class DownloadConnectionLease(
 internal sealed class DownloadBufferLease(DownloadQuotaLease lase, byte[] buffer) : IDisposable
 {
     public byte[] Buffer { get; } = buffer;
-    public int Length => Buffer.Length;
-
 
     /// <inheritdoc />
     public void Dispose()
@@ -359,18 +352,6 @@ internal sealed class AsyncQuota
         lock (_lock)
         {
             _used = Math.Max(0, _used - amount);
-            PromoteWaitersLocked(waitersToWake);
-        }
-
-        foreach (var waiter in waitersToWake)
-            waiter.Tcs.TrySetResult();
-    }
-
-    public void NotifyCapacityChanged()
-    {
-        List<QuotaWaiter> waitersToWake = [];
-        lock (_lock)
-        {
             PromoteWaitersLocked(waitersToWake);
         }
 

@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
@@ -11,8 +11,6 @@ public static partial class GameLaunch
     private static string _mcLaunchArgument = "";
 
     private static readonly Lock ExtractJavaWrapperLock = new();
-
-    private static readonly Lock ExtractLinkDLock = new();
 
     internal static void SecretLaunchJvmArgs(ref List<string> dataList)
     {
@@ -140,49 +138,6 @@ public static partial class GameLaunch
         Files.WriteAllStream(
             path,
             Basics.GetResourceStream("Resources/java-wrapper.jar")!);
-    }
-
-    /// <summary>释放 linkd 并返回完整文件路径。</summary>
-    public static string ExtractLinkD()
-    {
-        var linkDPath = Path.Combine(LauncherPaths.PureAsciiDirectory, "linkd.exe");
-        lock (ExtractLinkDLock)
-        {
-            try
-            {
-                WriteLinkD(linkDPath);
-            }
-            catch (Exception ex)
-            {
-                if (File.Exists(linkDPath))
-                {
-                    LauncherCommon.Log(
-                        ex,
-                        "linkd 文件释放失败，但文件已存在，将在删除后尝试重新生成",
-                        LauncherLogLevel.Developer);
-                    try
-                    {
-                        File.Delete(linkDPath);
-                        WriteLinkD(linkDPath);
-                    }
-                    catch (Exception ex2)
-                    {
-                        throw new FileNotFoundException("释放 linkd 失败", ex2);
-                    }
-                }
-                else
-                {
-                    throw new FileNotFoundException("释放 linkd 失败", ex);
-                }
-            }
-        }
-
-        return linkDPath;
-    }
-
-    private static void WriteLinkD(string path)
-    {
-        Files.WriteAllStream(path, Basics.GetResourceStream("Resources/linkd.exe")!);
     }
 
     /// <summary>判断是否使用 LegacyFix。</summary>

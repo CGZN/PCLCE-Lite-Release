@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
@@ -47,15 +47,6 @@ public sealed class ClipboardInterceptor
             true);
 
         LogWrapper.Debug(Module, "[Clipboard] 已全局挂载文本框剪贴板安全拦截");
-    }
-
-    public static void Disable()
-    {
-        if (!_enabled) return;
-
-        _enabled = false;
-        _attachSubscription?.Dispose();
-        _attachSubscription = null;
     }
 
     public static void SetEnableSafeClipboard(TextBox textBox, bool value)

@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
@@ -248,27 +248,6 @@ public partial class PageCompViewModel : ViewModelBase
     {
         foreach (var project in Projects)
             project.RefreshFavoriteStatus();
-    }
-
-    /// <summary>整体替换当前页条目，供外部在已持有视图模型时复用。</summary>
-    public void ReplaceProjects(IReadOnlyList<MyCompItemViewModel> projects)
-    {
-        Projects = [.. projects];
-    }
-
-    /// <summary>按给定页码与存储状态刷新分页控件状态。</summary>
-    public void ApplyPagerState(int currentPage, Comp.CompProjectStorage storage)
-    {
-        _page = currentPage;
-        _storage = storage;
-        ApplyPagerState();
-    }
-
-    /// <summary>按给定存储状态刷新错误提示。</summary>
-    public void ApplyErrorState(Comp.CompProjectStorage storage)
-    {
-        _storage = storage;
-        ApplyErrorState();
     }
 
     /// <summary>返回下载页筛选器应插入的最高版本；没有时返回 null。</summary>

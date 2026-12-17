@@ -3,7 +3,7 @@ using PCL.Core.Platform;
 
 namespace PCL.Platform;
 
-/// <summary>游戏窗口交互的共享异常兜底；具体平台只实现查找、改名和最大化。</summary>
+/// <summary>游戏窗口交互的异常兜底基类；Windows 实现只需提供查找、改名和最大化。</summary>
 public abstract class WindowInteropBase : IWindowInterop
 {
     protected const string ModuleName = "WindowInterop";

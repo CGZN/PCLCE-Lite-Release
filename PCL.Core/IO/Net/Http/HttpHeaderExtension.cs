@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -30,9 +30,6 @@ public static class HttpHeaderHandler
 
             return requestMessage;
         }
-
-        public HttpRequestMessage WithHeader(KeyValuePair<string, string> pair) =>
-            requestMessage.WithHeader(pair.Key, pair.Value);
 
         public HttpRequestMessage WithAuthentication(string scheme, string token)
         {
