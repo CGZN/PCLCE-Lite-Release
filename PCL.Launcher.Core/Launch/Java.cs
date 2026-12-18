@@ -98,7 +98,6 @@ public static partial class GameLaunch
         _ApplyCleanroomJavaRange(ref minVer);
         _ApplyFabricJavaRange(ref minVer);
         _ApplyLiteLoaderJavaRange(ref maxVer);
-        _ApplyLabyModJavaRange(ref minVer, ref maxVer);
     }
 
     private static void _ApplyOptiFineJavaRange(ref Version minVer, ref Version maxVer)
@@ -215,17 +214,6 @@ public static partial class GameLaunch
         if (LauncherCommon.ModeDebug)
             LauncherCommon.Log("[Launch] [Debug] LiteLoader 要求最高 Java 8");
         maxVer = _MinVersion(maxVer, new Version(8, 999, 999, 999));
-    }
-
-    private static void _ApplyLabyModJavaRange(ref Version minVer, ref Version maxVer)
-    {
-        if (!InstanceList.McMcInstanceSelected!.Info.HasLabyMod)
-            return;
-
-        if (LauncherCommon.ModeDebug)
-            LauncherCommon.Log("[Launch] [Debug] LabyMod 要求至少 Java 21");
-        minVer = _MaxVersion(minVer, new Version(21, 0, 0, 0));
-        maxVer = new Version(999, 999, 999, 999);
     }
 
     private static IReadOnlySet<int>? _ApplyJsonJavaRequirements(

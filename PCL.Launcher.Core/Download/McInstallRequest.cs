@@ -37,16 +37,6 @@ public class McInstallRequest
     public string? forgeVersion;
 
     /// <summary>
-    ///     欲下载的 LabyMod 通道。
-    /// </summary>
-    public string? labyModChannel = null;
-
-    /// <summary>
-    ///     欲下载的 LabyMod 版本。
-    /// </summary>
-    public string? labyModCommitRef = null;
-
-    /// <summary>
     ///     欲下载的 Legacy Fabric API 信息。
     /// </summary>
     public Comp.CompFile? legacyFabricApi = null;

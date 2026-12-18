@@ -172,18 +172,6 @@ public sealed class DownloadPageModule : IPageModule
             refresh: true),
         Sub(
             PageIds.Download,
-            SubPageIds.DownloadLabyMod,
-            "Download.Left.LabyMod",
-            "lucide/box",
-            "install",
-            15,
-            (sp, _) =>
-                ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
-                    sp,
-                    DownloadLoaderKind.LabyMod),
-            refresh: true),
-        Sub(
-            PageIds.Download,
             SubPageIds.DownloadLiteLoader,
             "Download.Left.LiteLoader",
             "lucide/egg",

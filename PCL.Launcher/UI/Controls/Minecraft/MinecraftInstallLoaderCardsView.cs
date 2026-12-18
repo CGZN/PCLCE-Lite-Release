@@ -14,7 +14,6 @@ public class MinecraftInstallLoaderCardsView : UserControl
         "Common.Installation.LegacyFabric",
         "Common.Installation.FabricApi",
         "Common.Installation.LegacyFabricApi",
-        "Common.Installation.LabyMod",
         "Common.Installation.OptiFine",
         "Common.Installation.OptiFabric",
         "Common.Installation.LiteLoader"

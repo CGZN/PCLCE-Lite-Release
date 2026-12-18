@@ -21,7 +21,6 @@ public class ImageResourceLayoutTest
         "Blocks/GrassPath.png",
         "Blocks/Egg.png",
         "Blocks/GoldBlock.png",
-        "Blocks/LabyMod.png",
         "Blocks/RedstoneBlock.png",
         "Icons/Folder.png",
         "Icons/NoIcon.png",

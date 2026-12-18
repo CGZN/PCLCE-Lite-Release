@@ -93,7 +93,6 @@ public static partial class InstanceList
                                     .LegacyFabricVersion[instance.PathInstance],
                                 Quilt = instanceCfg.QuiltVersion[instance.PathInstance],
                                 Forge = instanceCfg.ForgeVersion[instance.PathInstance],
-                                LabyMod = instanceCfg.LabyModVersion[instance.PathInstance],
                                 NeoForge = instanceCfg.NeoForgeVersion[instance.PathInstance],
                                 Cleanroom = instanceCfg.CleanroomVersion[instance.PathInstance],
                                 OptiFine = instanceCfg.OptiFineVersion[instance.PathInstance],

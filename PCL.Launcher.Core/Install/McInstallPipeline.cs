@@ -8,8 +8,8 @@ namespace PCL;
 
 /// <summary>
 /// 合并安装管线：下载原版客户端文件，按需追加加载器版本 Json 并合并为单个实例 Json， 最后补全合并后实例缺失的支持库与资源文件。 Forge /
-/// NeoForge / Cleanroom 使用官方安装器；Fabric / Legacy Fabric 使用 meta Json； OptiFine / LiteLoader /
-/// LabyMod 及 Fabric API / OptiFabric 等附属组件使用各自的官方链路。
+/// NeoForge / Cleanroom 使用官方安装器；Fabric / Legacy Fabric 使用 meta Json； OptiFine / LiteLoader 及
+/// Fabric API / OptiFabric 等附属组件使用各自的官方链路。
 /// </summary>
 public static class McInstallPipeline
 {
@@ -36,8 +36,7 @@ public static class McInstallPipeline
             ("Cleanroom",
                 request.cleanroomEntry is not null || request.cleanroomVersion is not null),
             ("Fabric", request.fabricVersion is not null),
-            ("Legacy Fabric", request.legacyFabricVersion is not null),
-            ("LabyMod", request.labyModCommitRef is not null)
+            ("Legacy Fabric", request.legacyFabricVersion is not null)
         };
         var selectedMain = mainLoaders.Where(loader => loader.Selected).ToList();
 
@@ -143,14 +142,6 @@ public static class McInstallPipeline
             minecraftName,
             tempFolder,
             sources);
-        LoaderSpecialInstall.AddLabyModLoaders(
-            loaders,
-            request,
-            instanceFolder,
-            instanceName,
-            minecraftName,
-            tempFolder,
-            sources);
         LoaderSpecialInstall.AddOptiFineLoaders(
             loaders,
             request,
@@ -170,9 +161,7 @@ public static class McInstallPipeline
                         instanceFolder,
                         instanceName,
                         sources.Snapshot(),
-                        request.mmcPackInfo,
-                        request.labyModChannel ?? "production",
-                        minecraftName);
+                        request.mmcPackInfo);
                     CreateInstanceFolders(instanceFolder, request);
                 })
             {
@@ -280,10 +269,6 @@ public static class McInstallPipeline
         if (request.liteLoaderEntry is not null
             && string.IsNullOrEmpty(request.liteLoaderEntry.Inherit))
             request.liteLoaderEntry.Inherit = request.minecraftName;
-
-        if (request.labyModCommitRef is not null
-            && string.IsNullOrEmpty(request.labyModChannel))
-            request.labyModChannel = "production";
     }
 
     private static void AddVanillaLoaders(

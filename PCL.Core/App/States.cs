@@ -40,6 +40,11 @@ public static partial class States
         // [ConfigItem<int>("HintDownload", 0)] public partial int Download { get; set; }
 
         /// <summary>
+        /// 单击 Minecraft 返回游戏版本选择提示。
+        /// </summary>
+        [ConfigItem<bool>("HintInstallBack", false)] public partial bool InstallPageBack { get; set; }
+
+        /// <summary>
         /// 隐藏实例提示。
         /// </summary>
         [ConfigItem<bool>("HintHide", false)] public partial bool HideGameInstance { get; set; }
@@ -237,7 +242,6 @@ public static partial class States
         [ConfigItem<string>("VersionFabric", "")] public partial ArgConfig<string> FabricVersion { get; }
         [ConfigItem<string>("VersionLegacyFabric", "")] public partial ArgConfig<string> LegacyFabricVersion { get; }
         [ConfigItem<string>("VersionQuilt", "")] public partial ArgConfig<string> QuiltVersion { get; }
-        [ConfigItem<string>("VersionLabyMod", "")] public partial ArgConfig<string> LabyModVersion { get; }
         [ConfigItem<string>("VersionOptiFine", "")] public partial ArgConfig<string> OptiFineVersion { get; }
         [ConfigItem<bool>("VersionLiteLoader", false)] public partial ArgConfig<bool> HasLiteLoader { get; }
         [ConfigItem<string>("VersionForge", "")] public partial ArgConfig<string> ForgeVersion { get; }

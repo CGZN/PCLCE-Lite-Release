@@ -14,72 +14,11 @@ using PCL.Network.Loaders;
 namespace PCL;
 
 /// <summary>
-/// OptiFine / LiteLoader / LabyMod 的特殊安装链路。 OptiFine 在存在模组加载器时作为模组放入
-/// mods；否则运行官方安装器或生成 Legacy 版本 Json。 LiteLoader 按官方版本元数据生成加载器 Json；LabyMod 下载官方 manifest
-/// 并在合并阶段注入支持库。
+/// OptiFine / LiteLoader 的特殊安装链路。 OptiFine 在存在模组加载器时作为模组放入
+/// mods；否则运行官方安装器或生成 Legacy 版本 Json。 LiteLoader 按官方版本元数据生成加载器 Json。
 /// </summary>
 internal static class LoaderSpecialInstall
 {
-    #region LabyMod
-
-    public static void AddLabyModLoaders(
-        List<Loading.LoaderBase> loaders,
-        McInstallRequest request,
-        string instanceFolder,
-        string instanceName,
-        string minecraftName,
-        string tempFolder,
-        InstallJsonSourceCollection sources)
-    {
-        if (request.labyModCommitRef is null)
-            return;
-        var channel = string.IsNullOrEmpty(request.labyModChannel)
-            ? "production"
-            : request.labyModChannel;
-        var safeMinecraftName = minecraftName.Replace("∞", "infinite");
-        var id = $"labymod-{request.labyModCommitRef}-{minecraftName}";
-        var target = Path.Combine(tempFolder, "versions", id, $"{id}.json");
-        var url =
-            $"https://releases.r2.labymod.net/api/v1/download/manifest/labymod4/{channel}/{safeMinecraftName}/{request.labyModCommitRef}.json";
-
-        loaders.Add(
-            new Loading.LoaderTask<int, List<DownloadFile>>(
-                Lang.Text("Minecraft.Download.Stage.ObtainLabyModClientUrl"),
-                task =>
-                {
-                    task.output =
-                    [
-                        new DownloadFile(
-                            [url],
-                            target,
-                            new FileChecker(isJson: true),
-                            true)
-                    ];
-                    task.Progress = 0.5d;
-                })
-            {
-                ProgressWeight = 2d
-            });
-        loaders.Add(
-            new LoaderDownload(
-                Lang.Text("Minecraft.Download.Stage.DownloadLoaderLibraries", "LabyMod"),
-                [])
-            {
-                ProgressWeight = 10d
-            });
-        loaders.Add(
-            new Loading.LoaderTask<int, int>(
-                Lang.Text("Minecraft.Download.Stage.InstallGame"),
-                _ => sources.Add(InstallJsonKind.LabyMod, target))
-            {
-                ProgressWeight = 0.1d,
-                show = false
-            });
-        LauncherCommon.Log($"[Install] 已为 {instanceName} 追加 LabyMod {channel} 安装步骤");
-    }
-
-    #endregion
-
     #region OptiFine
 
     public static void AddOptiFineLoaders(

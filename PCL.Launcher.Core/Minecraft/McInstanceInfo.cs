@@ -46,13 +46,6 @@ public class McInstanceInfo
     /// </summary>
     public bool HasForge;
 
-    // LabyMod
-
-    /// <summary>
-    ///     该实例是否安装了 LabyMod。
-    /// </summary>
-    public bool HasLabyMod;
-
     // LegacyFabric
 
     /// <summary>
@@ -87,11 +80,6 @@ public class McInstanceInfo
     ///     该实例是否安装了 Quilt。
     /// </summary>
     public bool HasQuilt;
-
-    /// <summary>
-    ///     LabyMod 版本号，如 4.2.59。未安装或无法确定时为 <see langword="null" />。
-    /// </summary>
-    public string? LabyMod;
 
     /// <summary>
     ///     Legacy Fabric 版本号，如 0.7.2.175。未安装或无法确定时为 <see langword="null" />。
@@ -266,8 +254,6 @@ public class McInstanceInfo
             toStringRet += ", LegacyFabric" + FormatVersion(LegacyFabric);
         if (HasQuilt)
             toStringRet += ", Quilt" + FormatVersion(Quilt);
-        if (HasLabyMod)
-            toStringRet += ", LabyMod" + FormatVersion(LabyMod);
         if (HasOptiFine)
             toStringRet += ", OptiFine" + FormatVersion(OptiFine);
         if (HasLiteLoader)

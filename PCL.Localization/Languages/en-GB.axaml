@@ -96,7 +96,6 @@
     <sys:String x:Key="Common.Installation.FabricApi">Fabric API</sys:String>
     <sys:String x:Key="Common.Installation.Forge">Forge</sys:String>
     <sys:String x:Key="Common.Installation.Iris">Iris</sys:String>
-    <sys:String x:Key="Common.Installation.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Common.Installation.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Common.Installation.LegacyFabricApi">Legacy Fabric API</sys:String>
     <sys:String x:Key="Common.Installation.LiteLoader">LiteLoader</sys:String>
@@ -635,6 +634,7 @@
     <!-- Download.Install -->
 
     <sys:String x:Key="Download.Install.Error.OperationFailed">An installation version list operation failed. See the details below.</sys:String>
+    <sys:String x:Key="Download.Install.Hint.MinecraftBack">Click the Minecraft tile to return!</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Cancel">Cancel</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Continue">Continue</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Message">Instance isolation is not enabled, causing multiple instances to share the same mods folder.&#xA;As a result, Minecraft may crash when switching instances due to incompatible mods being loaded.&#xA;It is strongly recommended to enable instance isolation under 'Settings → Launch options → Instance isolation' before proceeding with the installation.</sys:String>
@@ -686,7 +686,6 @@
     <sys:String x:Key="Download.Left.Forge">Forge</sys:String>
     <sys:String x:Key="Download.Left.Hint.Refreshing">Refreshing...</sys:String>
     <sys:String x:Key="Download.Left.Installation">Installation</sys:String>
-    <sys:String x:Key="Download.Left.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Download.Left.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Download.Left.LiteLoader">LiteLoader</sys:String>
     <sys:String x:Key="Download.Left.Minecraft">Minecraft</sys:String>
@@ -728,11 +727,7 @@
     <sys:String x:Key="Download.Version.Fresh.Latest">Latest</sys:String>
     <sys:String x:Key="Download.Version.Fresh.Stable">Latest stable</sys:String>
     <sys:String x:Key="Download.Version.Installer.Fabric.Filter">Fabric installer (*.jar)|*.jar</sys:String>
-    <sys:String x:Key="Download.Version.Installer.LabyMod.Filter">LabyMod installer (*.jar)|*.jar</sys:String>
     <sys:String x:Key="Download.Version.Installer.LegacyFabric.Filter">Legacy Fabric installer (*.jar)|*.jar</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.Intro.Description">LabyMod is an optimisation client for Minecraft.&#xA;This page offers the LabyMod installer for download. After downloading, you need to complete the installation process manually through the installer.</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.Intro.Title">Introduction of LabyMod</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.LoadingList">Getting LabyMod list...</sys:String>
     <sys:String x:Key="Download.Version.Latest.Development">Latest development, released on {0}</sys:String>
     <sys:String x:Key="Download.Version.Latest.Release">Latest release, released on {0}</sys:String>
     <sys:String x:Key="Download.Version.Latest.Title">Latest version</sys:String>
@@ -801,6 +796,7 @@
     <!-- Instance -->
 
     <sys:String x:Key="Instance.Error.OperationFailed">An instance operation failed. See the details below.</sys:String>
+    <sys:String x:Key="Instance.Install.Action.ModifyLabel">Modify</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartModify">Modify</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartReset">Reset</sys:String>
     <sys:String x:Key="Instance.Install.Error.OperationFailed">An instance installation operation failed. See the details below.</sys:String>
@@ -1993,7 +1989,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeCoreJarUrl">Analyse core JAR URL</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeFabricLibraries">Analyse Fabric libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeGameLibrariesSide">Analyse game libraries (side loader)</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLabyModLibraries">Analyse LabyMod libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLegacyFabricLibraries">Analyse Legacy Fabric libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLiteLoaderLibraries">Analyse LiteLoader libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLoaderLibraries">Analyse {0} libraries</sys:String>
@@ -2001,8 +1996,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeMissingLibraries">Analyse missing libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeOptiFineLibraries">Analyse OptiFine libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeRequiredAssets.Side">Analyse required assets (side loader)</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaAndLabyModLibrariesSide">Analyse Vanilla and LabyMod libraries (side loader)</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaLibraries.Side">Analyse Vanilla libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.CopyAssetsIndex.Background">Copy assets index (background)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DeleteIgnoreFlag">Delete ignore flag</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadAssets">Download assets</sys:String>
@@ -2016,7 +2009,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadGameLibraries">Download game libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadGameLibrariesSide">Download game libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadInstanceJson">Download instance JSON</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadLabyModClientJson">Download LabyMod client JSON</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLegacyFabricApi">Download Legacy Fabric API</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLibraries">Download libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLibraries.MainLoader">Download libraries (main loader)</sys:String>
@@ -2028,9 +2020,7 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFabric">Download OptiFabric</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineLibraries">Download OptiFine libraries</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineMainFile">Download OptiFine main file</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAndLabyModLibrariesSide">Download Vanilla and LabyMod libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAssets">Download Vanilla assets</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaLibraries.Side">Download Vanilla libraries (side loader)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.FabricInstallerDownload">Fabric {0} installer download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ForgelikeDownload">{0} download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ForgelikeInstallerFilter">{0} installer (*.{1})|*.{1}</sys:String>
@@ -2042,7 +2032,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.InstallLiteLoader">Install LiteLoader</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.InstallOptiFine.MethodA">Install OptiFine (method A)</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.InstallOptiFine.MethodB">Install OptiFine (method B)</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.LabyModInstallerDownload">LabyMod installer download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LegacyFabricInstallerDownload">Legacy Fabric {0} installer download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LiteLoaderDownload">LiteLoader {0} download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LiteLoaderInstallerDownload">LiteLoader {0} installer download</sys:String>
@@ -2050,7 +2039,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.LoaderInstallerDownload">Download {0} {1}</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.MinecraftDownload">Minecraft {0} download</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainFabricMainFileUrl">Obtain Fabric main file URI</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.ObtainLabyModClientUrl">Obtain LabyMod client file URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLegacyFabricMainFileUrl">Obtain Legacy Fabric main file URI</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLoaderDetails">Obtain {0} details</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainOptiFineDownloadUrl">Obtain OptiFine URI</sys:String>
@@ -2385,7 +2373,6 @@
     <sys:String x:Key="Select.Instance.Card.Favorites">Favourites</sys:String>
     <sys:String x:Key="Select.Instance.Card.Forge">Forge</sys:String>
     <sys:String x:Key="Select.Instance.Card.Hidden">Hidden</sys:String>
-    <sys:String x:Key="Select.Instance.Card.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Select.Instance.Card.LessUsed">Less-used</sys:String>
     <sys:String x:Key="Select.Instance.Card.LiteLoader">LiteLoader</sys:String>
     <sys:String x:Key="Select.Instance.Card.Modable">Mod-installable</sys:String>

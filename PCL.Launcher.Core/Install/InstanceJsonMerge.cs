@@ -15,8 +15,7 @@ internal enum InstallJsonKind
     Cleanroom,
     LiteLoader,
     Fabric,
-    LegacyFabric,
-    LabyMod
+    LegacyFabric
 }
 
 /// <summary>加载器 Json 与其种类。</summary>
@@ -61,13 +60,11 @@ internal static class InstanceJsonMerge
         InstallJsonKind.Cleanroom,
         InstallJsonKind.LiteLoader,
         InstallJsonKind.Fabric,
-        InstallJsonKind.LegacyFabric,
-        InstallJsonKind.LabyMod
+        InstallJsonKind.LegacyFabric
     ];
 
     private static readonly InstallJsonKind[] ArgumentOrder =
     [
-        InstallJsonKind.LabyMod,
         InstallJsonKind.OptiFine,
         InstallJsonKind.Forge,
         InstallJsonKind.NeoForge,
@@ -77,15 +74,13 @@ internal static class InstanceJsonMerge
 
     /// <summary>
     /// 合并全部加载器 Json。顺序与 WPF MergeJson 一致：OptiFine → Forge → NeoForge → Cleanroom →
-    /// LiteLoader → Fabric → Legacy Fabric → LabyMod。
+    /// LiteLoader → Fabric → Legacy Fabric。
     /// </summary>
     public static void MergeInstall(
         string instanceFolder,
         string instanceName,
         IReadOnlyList<InstallJsonSource> sources,
-        MmcPackInfo? mmcPackInfo,
-        string? labyModChannel,
-        string? clientVersion = null)
+        MmcPackInfo? mmcPackInfo)
     {
         var jsonPath = Path.Combine(instanceFolder, $"{instanceName}.json");
         var vanillaJson = ReadJson(jsonPath, Lang.Text("Minecraft.Version.Vanilla"));
@@ -123,13 +118,7 @@ internal static class InstanceJsonMerge
 
             loaderJson.Remove("releaseTime");
             loaderJson.Remove("time");
-            if (kind == InstallJsonKind.LabyMod)
-                outputJson = ApplyLabyModJson(
-                    outputJson,
-                    loaderJson,
-                    labyModChannel ?? "production");
-            else
-                outputJson.Merge(loaderJson);
+            outputJson.Merge(loaderJson);
         }
 
         RemoveConflictingLwjgl2(outputJson);
@@ -144,10 +133,6 @@ internal static class InstanceJsonMerge
         {
             outputJson.Remove("minecraftArguments");
         }
-
-        if (sourceByKind.ContainsKey(InstallJsonKind.LabyMod))
-            if (clientVersion is not null)
-                outputJson["clientVersion"] = clientVersion;
 
         outputJson.Remove("_comment_");
         outputJson.Remove("inheritsFrom");
@@ -197,121 +182,6 @@ internal static class InstanceJsonMerge
                     .isFabricOverrided,
                 _ => false
             };
-    }
-
-    private static JsonObject ApplyLabyModJson(
-        JsonObject outputJson,
-        JsonObject labyModJson,
-        string labyModChannel)
-    {
-        outputJson.Merge(labyModJson);
-
-        var labyModLib = (JsonObject)Requester.FetchJson(
-            $"https://releases.r2.labymod.net/api/v1/libraries/{labyModChannel}.json",
-            RequestParam.WithRetry);
-        var labyModCore = (JsonObject)Requester.FetchJson(
-            $"https://releases.r2.labymod.net/api/v1/manifest/{labyModChannel}/latest.json",
-            RequestParam.WithRetry);
-        var existingLibraries = outputJson["libraries"] as JsonArray ?? [];
-        var outputLibraries = CreateLabyModLibraries(
-            labyModLib,
-            existingLibraries,
-            labyModJson["_minecraftVersion"]);
-        var commitReference = labyModCore["commitReference"]?.ToString() ?? "";
-        outputLibraries.Add(CreateLabyModCoreLibrary(labyModCore, labyModChannel, commitReference));
-
-        outputJson["libraries"] = outputLibraries;
-        outputJson["labymod_data"] = new JsonObject
-        {
-            ["channelType"] = labyModChannel,
-            ["commitReference"] = commitReference,
-            ["version"] = labyModCore["labyModVersion"]?.ToString(),
-            ["versionType"] = "release"
-        };
-
-        return outputJson;
-    }
-
-    private static JsonArray CreateLabyModLibraries(
-        JsonObject labyModLib,
-        JsonArray existingLibraries,
-        JsonNode? minecraftVersion)
-    {
-        var outputLibraries = new JsonArray();
-        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        var isolatedLibraries = (labyModLib["isolated_libraries"]?.AsArray() ?? [])
-            .Where(library =>
-                (library?["versions"] as JsonArray)?.Contains(minecraftVersion) == true)
-            .Select(library => library?["name"]?.ToString() ?? "")
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var library in existingLibraries.OfType<JsonNode>())
-        {
-            var name = library["name"]?.ToString() ?? "";
-            var isolatedName = name.RegexSeek(RegexPatterns.CatchLwjglInLib);
-            if (isolatedName is not null && isolatedLibraries.Contains(isolatedName))
-                continue;
-            if (names.Add(name))
-                outputLibraries.Add(library.DeepClone());
-        }
-
-        foreach (var library in (labyModLib["libraries"]?.AsArray() ?? [])
-                 .OfType<JsonNode>())
-        {
-            var name = library["name"]?.ToString() ?? "";
-            if (!names.Add(name))
-                continue;
-            var libraryUrl = library["url"]?.ToString() ?? "";
-            outputLibraries.Add(CreateLabyModLibrary(library, libraryUrl));
-        }
-
-        return outputLibraries;
-    }
-
-    private static JsonObject CreateLabyModLibrary(JsonNode library, string libraryUrl)
-    {
-        const string prefix = "https://releases.r2.labymod.net/libraries/";
-        var index = libraryUrl.LastIndexOfF(prefix);
-        var path = index >= 0
-            ? libraryUrl[(index + prefix.Length)..]
-            : libraryUrl[(libraryUrl.LastIndexOfF("/") + 1)..];
-        return new JsonObject
-        {
-            ["name"] = library["name"]?.ToString(),
-            ["downloads"] = new JsonObject
-            {
-                ["artifact"] = new JsonObject
-                {
-                    ["path"] = path,
-                    ["sha1"] = library["sha1"]?.ToString(),
-                    ["size"] = library["size"]?.DeepClone(),
-                    ["url"] = libraryUrl
-                }
-            }
-        };
-    }
-
-    private static JsonObject CreateLabyModCoreLibrary(
-        JsonObject labyModCore,
-        string labyModChannel,
-        string labyModCommitReference)
-    {
-        return new JsonObject
-        {
-            ["name"] = "net.labymod:LabyMod:4",
-            ["downloads"] = new JsonObject
-            {
-                ["artifact"] = new JsonObject
-                {
-                    ["path"] = "net/labymod/LabyMod/4/LabyMod-4.jar",
-                    ["sha1"] = labyModCore["sha1"]?.ToString(),
-                    ["size"] = labyModCore["size"]?.DeepClone(),
-                    ["url"] =
-                        $"https://releases.r2.labymod.net/api/v1/download/labymod4/{labyModChannel}/{labyModCommitReference}.jar"
-                }
-            }
-        };
     }
 
     private static JsonObject ReadJson(string path, string sourceName)
@@ -393,7 +263,6 @@ internal static class InstanceJsonMerge
             InstallJsonKind.LiteLoader => "LiteLoader",
             InstallJsonKind.Fabric => "Fabric",
             InstallJsonKind.LegacyFabric => "Legacy Fabric",
-            InstallJsonKind.LabyMod => "LabyMod",
             _ => kind.ToString()
         };
     }

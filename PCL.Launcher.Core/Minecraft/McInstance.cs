@@ -119,9 +119,9 @@ public class McInstance
                     return Config.Launch.IndieSolutionV2 switch
                     {
                         0 => false, // 关闭
-                        1 => Info.HasLabyMod || Modable, // 仅隔离可安装 Mod 的实例
+                        1 => Modable, // 仅隔离可安装 Mod 的实例
                         2 => !isRelease, // 仅隔离非正式版
-                        3 => Info.HasLabyMod || Modable || !isRelease, // 隔离非正式版与可安装 Mod 的实例
+                        3 => Modable || !isRelease, // 隔离非正式版与可安装 Mod 的实例
                         _ => true // 隔离所有实例
                     };
                 }
@@ -244,18 +244,6 @@ public class McInstance
                     field.VanillaName = fmlVersion;
                     goto VersionSearchFinish;
                 }
-
-                // 从 LabyMod Arguments 中获取版本号
-                if (JsonObject["arguments"]?["jvm"] is JsonArray jvmArguments)
-                    foreach (var argument in jvmArguments)
-                    {
-                        var regexArgument = argument?.ToString().RegexSeek(RegexPatterns.LabyModVersion);
-                        if (regexArgument is not null)
-                        {
-                            field.VanillaName = regexArgument;
-                            goto VersionSearchFinish;
-                        }
-                    }
 
                 // 从继承实例中获取版本号
                 if (!string.IsNullOrEmpty(InheritInstanceName))
@@ -826,14 +814,8 @@ public class McInstance
                         Info.HasLiteLoader = true;
                     }
 
-                    // Fabric、Forge、Quilt、LabyMod、Legacy Fabric
-                    if (realJson.Contains("labymod_data"))
-                    {
-                        state = McInstanceState.LabyMod;
-                        Info.HasLabyMod = true;
-                        Info.LabyMod = (string)JsonObject["labymod_data"]["version"];
-                    }
-                    else if (realJson.ContainsF("net.legacyfabric:intermediary", true))
+                    // Fabric、Forge、Quilt、Legacy Fabric
+                    if (realJson.ContainsF("net.legacyfabric:intermediary", true))
                     {
                         state = McInstanceState.LegacyFabric;
                         Info.HasLegacyFabric = true;
@@ -896,8 +878,7 @@ public class McInstance
                             or McInstanceState.Cleanroom
                             or McInstanceState.Fabric
                             or McInstanceState.LegacyFabric
-                            or McInstanceState.Quilt
-                            or McInstanceState.LabyMod)
+                            or McInstanceState.Quilt)
                     {
                         var optiFineMod = FindOptiFineModVersion(Path.Combine(PathIndie, "mods"));
                         if (optiFineMod is not null)
@@ -999,11 +980,6 @@ public class McInstance
                         Logo = LauncherPaths.ImageRoot + "Blocks/GoldBlock.png";
                         break;
                     }
-                    case McInstanceState.LabyMod:
-                    {
-                        Logo = LauncherPaths.ImageRoot + "Blocks/LabyMod.png";
-                        break;
-                    }
 
                     default:
                     {
@@ -1043,7 +1019,6 @@ public class McInstance
                 States.Instance.FabricVersion[PathInstance] = Info.Fabric;
                 States.Instance.LegacyFabricVersion[PathInstance] = Info.LegacyFabric;
                 States.Instance.QuiltVersion[PathInstance] = Info.Quilt;
-                States.Instance.LabyModVersion[PathInstance] = Info.LabyMod;
                 States.Instance.OptiFineVersion[PathInstance] = Info.OptiFine;
                 States.Instance.HasLiteLoader[PathInstance] = Info.HasLiteLoader;
                 States.Instance.ForgeVersion[PathInstance] = Info.Forge;
@@ -1160,8 +1135,6 @@ public class McInstance
             modLoaderInfo += $", NeoForge{McInstanceInfo.FormatVersion(Info.NeoForge)}";
         if (Info.HasCleanroom)
             modLoaderInfo += $", Cleanroom{McInstanceInfo.FormatVersion(Info.Cleanroom)}";
-        if (Info.HasLabyMod)
-            modLoaderInfo += $", LabyMod{McInstanceInfo.FormatVersion(Info.LabyMod)}";
         if (Info.HasFabric)
             modLoaderInfo += $", Fabric{McInstanceInfo.FormatVersion(Info.Fabric)}";
         if (Info.HasQuilt)

@@ -445,7 +445,6 @@ public partial class PageSelectRightViewModel : ViewModelBase
             if (instance.Info.HasForge) flags.Add("Forge");
             if (instance.Info.HasNeoForge) flags.Add("NeoForge");
             if (instance.Info.HasCleanroom) flags.Add("Cleanroom");
-            if (instance.Info.HasLabyMod) flags.Add("LabyMod");
         }
 
         return flags.Count switch
@@ -454,7 +453,6 @@ public partial class PageSelectRightViewModel : ViewModelBase
             _ when flags.Contains("Forge") => "Select.Instance.Card.Forge",
             _ when flags.Contains("NeoForge") => "Select.Instance.Card.NeoForge",
             _ when flags.Contains("Cleanroom") => "Select.Instance.Card.Cleanroom",
-            _ when flags.Contains("LabyMod") => "Select.Instance.Card.LabyMod",
             _ when flags.Contains("LiteLoader") => "Select.Instance.Card.LiteLoader",
             _ when flags.Contains("Quilt") => "Select.Instance.Card.Quilt",
             _ => "Select.Instance.Card.Fabric"

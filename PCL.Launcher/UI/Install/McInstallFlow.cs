@@ -122,8 +122,6 @@ internal static class McInstallFlow
                 => $"{LauncherPaths.ImageRoot}Blocks/GrassPath.png",
             { Cleanroom: not null }
                 => $"{LauncherPaths.ImageRoot}Blocks/Cleanroom.png",
-            { LabyModCommitRef: not null } or { LabyModVersion: not null }
-                => $"{LauncherPaths.ImageRoot}Blocks/LabyMod.png",
             _ => fallback
         };
     }

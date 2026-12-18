@@ -24,7 +24,6 @@ internal enum DownloadLoaderKind
     Cleanroom,
     Fabric,
     LegacyFabric,
-    LabyMod,
     LiteLoader
 }
 
@@ -41,7 +40,6 @@ internal static class DownloadLoaderMeta
             DownloadLoaderKind.Cleanroom => "Download.Version.Cleanroom.Intro.Title",
             DownloadLoaderKind.Fabric => "Download.Version.Fabric.Intro.Title",
             DownloadLoaderKind.LegacyFabric => "Download.Version.LegacyFabric.Intro.Title",
-            DownloadLoaderKind.LabyMod => "Download.Version.LabyMod.Intro.Title",
             _ => "Download.Version.LiteLoader.Intro.Title"
         };
     }
@@ -56,7 +54,6 @@ internal static class DownloadLoaderMeta
             DownloadLoaderKind.Cleanroom => "Download.Version.Cleanroom.Intro.Description",
             DownloadLoaderKind.Fabric => "Download.Version.Fabric.Intro.Description",
             DownloadLoaderKind.LegacyFabric => "Download.Version.LegacyFabric.Intro.Description",
-            DownloadLoaderKind.LabyMod => "Download.Version.LabyMod.Intro.Description",
             _ => "Download.Version.LiteLoader.Intro.Description"
         };
     }
@@ -71,7 +68,6 @@ internal static class DownloadLoaderMeta
             DownloadLoaderKind.Cleanroom => "Download.Version.Cleanroom.LoadingList",
             DownloadLoaderKind.Fabric => "Download.Version.Fabric.LoadingList",
             DownloadLoaderKind.LegacyFabric => "Download.Version.LegacyFabric.LoadingList",
-            DownloadLoaderKind.LabyMod => "Download.Version.LabyMod.LoadingList",
             _ => "Download.Version.LiteLoader.LoadingList"
         };
     }
@@ -86,7 +82,6 @@ internal static class DownloadLoaderMeta
             DownloadLoaderKind.Cleanroom => "https://cleanroommc.com/zh/",
             DownloadLoaderKind.Fabric => "https://www.fabricmc.net",
             DownloadLoaderKind.LegacyFabric => "https://legacyfabric.net/",
-            DownloadLoaderKind.LabyMod => "https://labymod.net",
             _ => "https://www.liteloader.com"
         };
     }
@@ -101,7 +96,6 @@ internal static class DownloadLoaderMeta
             DownloadLoaderKind.Cleanroom => GameDownload.DlCleanroomListLoader,
             DownloadLoaderKind.Fabric => GameDownload.DlFabricListLoader,
             DownloadLoaderKind.LegacyFabric => GameDownload.DlLegacyFabricListLoader,
-            DownloadLoaderKind.LabyMod => GameDownload.DlLabyModListLoader,
             _ => GameDownload.DlLiteLoaderListLoader
         };
     }
@@ -109,14 +103,13 @@ internal static class DownloadLoaderMeta
     public static bool UsesVersionCard(DownloadLoaderKind kind)
     {
         return kind is DownloadLoaderKind.Fabric
-            or DownloadLoaderKind.LegacyFabric
-            or DownloadLoaderKind.LabyMod;
+            or DownloadLoaderKind.LegacyFabric;
     }
 }
 
 /// <summary>
-/// 加载器下载子页：展示简介与官方版本列表，点击版本可保存对应的安装器 Jar。 结构按 WPF 页面区分：Fabric / Legacy Fabric /
-/// LabyMod 使用单一版本卡片， Forge / NeoForge / Cleanroom / OptiFine / LiteLoader 使用按 MC 版本分组的可折叠卡片。
+/// 加载器下载子页：展示简介与官方版本列表，点击版本可保存对应的安装器 Jar。 结构按 WPF 页面区分：Fabric / Legacy Fabric
+/// 使用单一版本卡片， Forge / NeoForge / Cleanroom / OptiFine / LiteLoader 使用按 MC 版本分组的可折叠卡片。
 /// </summary>
 internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefreshable
 {
@@ -282,9 +275,6 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                     case DownloadLoaderKind.LegacyFabric:
                         BuildFabricVersions(true);
                         break;
-                    case DownloadLoaderKind.LabyMod:
-                        BuildLabyModVersions();
-                        break;
                     case DownloadLoaderKind.OptiFine:
                     case DownloadLoaderKind.Forge:
                     case DownloadLoaderKind.NeoForge:
@@ -325,7 +315,6 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                     break;
                 case DownloadLoaderKind.Fabric:
                 case DownloadLoaderKind.LegacyFabric:
-                case DownloadLoaderKind.LabyMod:
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -465,88 +454,6 @@ internal sealed class PageDownloadLoaderPage : MyPageRight, IPageView, IRefresha
                 break;
         }
     }
-
-    #region LabyMod
-
-    private void BuildLabyModVersions()
-    {
-        var value = GameDownload.DlLabyModListLoader.output.Value;
-        if (value is null)
-            return;
-
-        LocalizedText.Bind(
-            _cardVersions,
-            MyCard.TitleProperty,
-            () => Lang.Text("Download.Version.VersionListCount", value.Count));
-        foreach (var channel in new[]
-                 {
-                     "production",
-                     "snapshot"
-                 })
-        {
-            if (value[channel] is not JsonObject channelObject)
-                continue;
-            var version = channelObject["labyModVersion"]?.ToString() ?? channel;
-            var isSnapshot = channel == "snapshot";
-            var item = new MyListItem
-            {
-                Height = 42d,
-                Type = MyListItem.CheckType.Clickable,
-                Logo = $"{LauncherPaths.ImageRoot}Blocks/LabyMod.png"
-            };
-            LocalizedText.Bind(
-                item,
-                MyListItem.TitleProperty,
-                () => $"{version} {Lang.Text(
-                    isSnapshot
-                        ? "Download.Version.Type.Snapshot"
-                        : "Download.Version.Type.Stable")}");
-            LocalizedText.Bind(
-                item,
-                MyListItem.InfoProperty,
-                () => Lang.Text(
-                    isSnapshot
-                        ? "Download.Version.Type.Snapshot"
-                        : "Download.Version.Type.Stable"));
-
-            var saveButton = new MyIconButton
-            {
-                SvgIcon = "lucide/save",
-                Theme = MyIconButton.Themes.Color
-            };
-            saveButton.SetLocalizedValue(ToolTip.TipProperty, "Download.Version.SaveAs");
-            saveButton.Click += (_, _) => SaveLabyMod(isSnapshot);
-
-            var changelogButton = new MyIconButton
-            {
-                SvgIcon = "lucide/info",
-                LogoScale = 1.05d,
-                Theme = MyIconButton.Themes.Color
-            };
-            changelogButton.SetLocalizedValue(
-                ToolTip.TipProperty,
-                "Download.Version.Changelog");
-            changelogButton.Click += (_, _) =>
-                LauncherUi.Interaction?.OpenWebsite("https://www.labymod.net/zh_Hans/download");
-            item.Buttons = [saveButton, changelogButton];
-            item.Click += (_, _) => SaveLabyMod(isSnapshot);
-            _panVersions.Children.Add(item);
-        }
-    }
-
-    internal static void SaveLabyMod(bool isSnapshot)
-    {
-        _ = SaveInstallerAsync(
-            [
-                isSnapshot
-                    ? "https://releases.labymod.net/api/v1/installer/snapshot/java"
-                    : "https://releases.labymod.net/api/v1/installer/production/java"
-            ],
-            isSnapshot ? "LabyMod4SnapshotInstaller.jar" : "LabyMod4ProductionInstaller.jar",
-            "Download.Version.Installer.LabyMod.Filter");
-    }
-
-    #endregion
 
     #region Forge
 

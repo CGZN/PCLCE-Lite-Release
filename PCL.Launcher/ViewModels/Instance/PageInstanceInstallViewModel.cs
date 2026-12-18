@@ -16,6 +16,8 @@ public partial class PageInstanceInstallViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool CanStartInstall { get; set; }
 
+    [ObservableProperty] public partial string CurrentInfo { get; set; } = "";
+
     public string SelectedInfo => _selectedInfoProvider?.Invoke() ?? string.Empty;
 
     [ObservableProperty] public partial string InstanceName { get; set; } = "";
@@ -34,6 +36,8 @@ public partial class PageInstanceInstallViewModel : ViewModelBase
         $"{LauncherPaths.ImageRoot}Blocks/Grass.png";
 
     [ObservableProperty] public partial string VersionName { get; set; } = "";
+
+    [ObservableProperty] public partial string? VersionUrl { get; set; }
 
     internal InstallLoaderSelection Selection { get; } = new();
 

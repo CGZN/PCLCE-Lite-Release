@@ -40,8 +40,6 @@ public static class SubPageIds
         PageIds.Download,
         "DownloadLiteLoader");
 
-    public static readonly SubPageId DownloadLabyMod = new(PageIds.Download, "DownloadLabyMod");
-
     public static readonly SubPageId DownloadLegacyFabric = new(
         PageIds.Download,
         "DownloadLegacyFabric");

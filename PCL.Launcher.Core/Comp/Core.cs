@@ -82,12 +82,7 @@ public static partial class Comp
         /// <summary>
         ///     光影包
         /// </summary>
-        Vanilla = 11,
-
-        /// <summary>
-        ///     LabyMod 客户端
-        /// </summary>
-        LabyMod = 12
+        Vanilla = 11
     }
 
     /// <summary>

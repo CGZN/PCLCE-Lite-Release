@@ -25,10 +25,6 @@ public static partial class Libraries
         var mesaLoaderFile = _GetMesaLoaderFile();
         if (mesaLoaderFile is not null)
             result.Add(mesaLoaderFile);
-
-        if (mcInstance.Info.HasLabyMod)
-            _AddLabyModFiles(result, mcInstance);
-
         if (ShouldIgnoreFileCheck(mcInstance))
             result = _FilterIgnoredFiles(result);
 
@@ -136,74 +132,6 @@ public static partial class Libraries
         return new DownloadFile([downloadAddress], mesaLoaderWindowsTargetFile);
     }
 
-    private static void _AddLabyModFiles(List<DownloadFile> result, McInstance mcInstance)
-    {
-        _EnsureLabyModSymlink(mcInstance);
-
-        try
-        {
-            var channelType =
-                mcInstance.JsonObject["labymod_data"]?["channelType"]?.ToString() ?? "";
-            Directory.CreateDirectory(
-                Path.Combine(GameFolders.mcFolderSelected!, "labymod-neo", "libraries"));
-            LauncherCommon.Log("[Minecraft] 开始获取 LabyMod 信息");
-            var labyManifest = (JsonObject)
-                NetFacade.NetGetCodeByRequestRetry(
-                    $"https://releases.r2.labymod.net/api/v1/manifest/{channelType}/latest.json",
-                    isJson: true);
-            var labyAssets = labyManifest["assets"] as JsonObject ?? [];
-            var labyModCommitRef = labyManifest["commitReference"]?.ToString() ?? "";
-            foreach (var (assetName, value) in labyAssets)
-            {
-                var assetFile = _CreateLabyModAssetFile(
-                    assetName,
-                    value,
-                    channelType,
-                    labyModCommitRef);
-                if (assetFile is not null)
-                    result.Add(assetFile);
-            }
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "获取 LabyMod 信息失败，跳过检查");
-        }
-    }
-
-    private static void _EnsureLabyModSymlink(McInstance mcInstance)
-    {
-        if ((mcInstance.PathIndie ?? "") != (mcInstance.PathInstance ?? ""))
-            return;
-
-        var labymodFolder = Path.Combine(mcInstance.PathInstance ?? "", "labymod-neo");
-        if (Directory.Exists(labymodFolder))
-            Directory.Delete(labymodFolder, true);
-        Files.CreateSymbolicLink(
-            labymodFolder,
-            Path.Combine(GameFolders.mcFolderSelected ?? "", "labymod-neo"));
-    }
-
-    private static DownloadFile? _CreateLabyModAssetFile(
-        string assetName,
-        JsonNode? value,
-        string channelType,
-        string labyModCommitRef)
-    {
-        var assetSha1 = value?.ToString() ?? "";
-        var assetPath = Path.Combine(
-            GameFolders.mcFolderSelected!,
-            "labymod-neo",
-            "assets",
-            $"{assetName}.jar");
-        var assetUrl =
-            "https://releases.r2.labymod.net/api/v1/download/assets/labymod4/"
-            + $"{channelType}/{labyModCommitRef}/{assetName}/{assetSha1}.jar";
-        var checker = new FileChecker(hash: assetSha1);
-        return checker.Check(assetPath) is null
-            ? null
-            : new DownloadFile([assetUrl], assetPath, checker);
-    }
-
     private static List<DownloadFile> _FilterIgnoredFiles(List<DownloadFile> files)
     {
         LauncherCommon.Log("[Minecraft] 用户要求尽量忽略文件检查，这可能会保留有误的文件");
@@ -254,15 +182,6 @@ public static partial class Libraries
                     $"optifine{Path.DirectorySeparatorChar}OptiFine"))
             {
                 _AddOptiFineMirrorUrl(urls, token, customMcFolder);
-            }
-            else if (token.Name.Contains("LabyMod"))
-            {
-                if (token.Url is not null)
-                    urls.Add(token.Url);
-                LauncherCommon.Log(
-                    $"[Download] 获取到 LabyMod 主要库文件的 Size = {token.size},"
-                    + $"SHA1 = {token.Sha1}，由于 LabyMod 乱写 Size，已忽略 Size");
-                checker = new FileChecker(hash: token.Sha1);
             }
             else if (urls.Count <= 2)
             {

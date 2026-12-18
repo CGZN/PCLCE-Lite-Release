@@ -11,7 +11,7 @@ public sealed class PageCatalogTest
     public void CatalogShouldContainAllFeaturePages()
     {
         Assert.HasCount(11, PageCatalog.Pages);
-        Assert.AreEqual(40, PageCatalog.Pages.Sum(page => page.SubPages.Count));
+        Assert.AreEqual(39, PageCatalog.Pages.Sum(page => page.SubPages.Count));
     }
 
     [TestMethod]

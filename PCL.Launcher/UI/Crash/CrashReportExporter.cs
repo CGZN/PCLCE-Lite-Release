@@ -298,14 +298,7 @@ internal sealed class CrashReportExporter
             JarInJarCache.UseInstance(instance.PathInstance);
             LocalComp.jijScanContext = new JarInJar.ScanContext();
             var modsFolderName = LocalComp.GetPathNameByCompType(Comp.CompType.Mod);
-            var modsFolder = instance.Info.HasLabyMod
-                ? Path.Combine(
-                    instance.PathIndie,
-                    "labymod-neo",
-                    "fabric",
-                    instance.Info.VanillaName,
-                    modsFolderName)
-                : Path.Combine(instance.PathIndie, modsFolderName);
+            var modsFolder = Path.Combine(instance.PathIndie, modsFolderName);
 
             if (!Directory.Exists(modsFolder))
                 return;

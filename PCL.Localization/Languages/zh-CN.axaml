@@ -96,7 +96,6 @@
     <sys:String x:Key="Common.Installation.FabricApi">Fabric API</sys:String>
     <sys:String x:Key="Common.Installation.Forge">Forge</sys:String>
     <sys:String x:Key="Common.Installation.Iris">Iris</sys:String>
-    <sys:String x:Key="Common.Installation.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Common.Installation.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Common.Installation.LegacyFabricApi">Legacy Fabric API</sys:String>
     <sys:String x:Key="Common.Installation.LiteLoader">LiteLoader</sys:String>
@@ -677,6 +676,7 @@
     <!-- Download.Install -->
 
     <sys:String x:Key="Download.Install.Error.OperationFailed">安装版本列表操作失败。请查看错误详情。</sys:String>
+    <sys:String x:Key="Download.Install.Hint.MinecraftBack">点击 Minecraft 项即可返回游戏主版本选择页面！</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Cancel">取消下载</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Continue">继续</sys:String>
     <sys:String x:Key="Download.Install.InstanceIsolation.Warning.Message">你尚未开启实例隔离，多个 MC 实例会共用同一个模组文件夹。&#xD;因此，游戏可能会因为读取到与当前实例不符的模组而崩溃。&#xD;推荐先在 设置 → 启动选项 → 默认实例隔离 中开启实例隔离！</sys:String>
@@ -725,7 +725,6 @@
     <sys:String x:Key="Download.Left.Forge">Forge</sys:String>
     <sys:String x:Key="Download.Left.Hint.Refreshing">正在刷新……</sys:String>
     <sys:String x:Key="Download.Left.Installation">安装包</sys:String>
-    <sys:String x:Key="Download.Left.LabyMod">LabyMod</sys:String>
     <sys:String x:Key="Download.Left.LegacyFabric">Legacy Fabric</sys:String>
     <sys:String x:Key="Download.Left.LiteLoader">LiteLoader</sys:String>
     <sys:String x:Key="Download.Left.Minecraft">Minecraft</sys:String>
@@ -767,11 +766,7 @@
     <sys:String x:Key="Download.Version.Fresh.Latest">最新</sys:String>
     <sys:String x:Key="Download.Version.Fresh.Stable">最新稳定版</sys:String>
     <sys:String x:Key="Download.Version.Installer.Fabric.Filter">Fabric 安装器 (*.jar)|*.jar</sys:String>
-    <sys:String x:Key="Download.Version.Installer.LabyMod.Filter">LabyMod 安装器 (*.jar)|*.jar</sys:String>
     <sys:String x:Key="Download.Version.Installer.LegacyFabric.Filter">LegacyFabric 安装器 (*.jar)|*.jar</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.Intro.Description">LabyMod 是 Minecraft 下的优化客户端。&#xA;本页面提供 LabyMod 安装器下载，在下载后你需要手动打开安装器进行安装。</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.Intro.Title">LabyMod 简介</sys:String>
-    <sys:String x:Key="Download.Version.LabyMod.LoadingList">正在获取 LabyMod 列表</sys:String>
     <sys:String x:Key="Download.Version.Latest.Development">最新预览版，发布于 {0}</sys:String>
     <sys:String x:Key="Download.Version.Latest.Release">最新正式版，发布于 {0}</sys:String>
     <sys:String x:Key="Download.Version.Latest.Title">最新版本</sys:String>
@@ -840,6 +835,7 @@
     <!-- Instance -->
 
     <sys:String x:Key="Instance.Error.OperationFailed">实例操作失败。请查看错误详情。</sys:String>
+    <sys:String x:Key="Instance.Install.Action.ModifyLabel">修改</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartModify">开始修改</sys:String>
     <sys:String x:Key="Instance.Install.Action.StartReset">开始重置</sys:String>
     <sys:String x:Key="Instance.Install.Error.OperationFailed">实例安装操作失败。请查看错误详情。</sys:String>
@@ -2047,7 +2043,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeCoreJarUrl">分析核心 Jar 文件下载地址</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeFabricLibraries">分析 Fabric 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeGameLibrariesSide">分析游戏支持库文件（副加载器）</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLabyModLibraries">分析 LabyMod 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLegacyFabricLibraries">分析 Legacy Fabric 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLiteLoaderLibraries">分析 LiteLoader 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeLoaderLibraries">分析 {0} 支持库文件</sys:String>
@@ -2055,8 +2050,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeMissingLibraries">分析缺失支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeOptiFineLibraries">分析 OptiFine 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.AnalyzeRequiredAssets.Side">分析所需资源文件（副加载器）</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaAndLabyModLibrariesSide">分析原版与 LabyMod 支持库文件（副加载器）</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.AnalyzeVanillaLibraries.Side">分析原版支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.CopyAssetsIndex.Background">后台复制资源文件索引</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DeleteIgnoreFlag">删除忽略标识</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadAssets">下载资源文件</sys:String>
@@ -2070,7 +2063,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadGameLibraries">下载游戏支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadGameLibrariesSide">下载游戏支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadInstanceJson">下载实例 JSON 文件</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadLabyModClientJson">下载 LabyMod 客户端 JSON 文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLegacyFabricApi">下载 Legacy Fabric API</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLibraries">下载支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadLibraries.MainLoader">下载支持库文件（主加载器）</sys:String>
@@ -2082,9 +2074,7 @@
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFabric">下载 OptiFabric</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineLibraries">下载 OptiFine 支持库文件</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadOptiFineMainFile">下载 OptiFine 主文件</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAndLabyModLibrariesSide">下载原版与 LabyMod 支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaAssets">下载原版资源文件</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.DownloadVanillaLibraries.Side">下载原版支持库文件（副加载器）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.FabricInstallerDownload">Fabric {0} 安装器下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ForgelikeDownload">{0} 下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ForgelikeInstallerFilter">{0} 安装器 (*.{1})|*.{1}</sys:String>
@@ -2096,7 +2086,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.InstallLiteLoader">安装 LiteLoader</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.InstallOptiFine.MethodA">安装 OptiFine（方式 A）</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.InstallOptiFine.MethodB">安装 OptiFine（方式 B）</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.LabyModInstallerDownload">LabyMod 安装器下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LegacyFabricInstallerDownload">Legacy Fabric {0} 安装器下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LiteLoaderDownload">LiteLoader {0} 下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.LiteLoaderInstallerDownload">LiteLoader {0} 安装器下载</sys:String>
@@ -2104,7 +2093,6 @@
     <sys:String x:Key="Minecraft.Download.Stage.LoaderInstallerDownload">下载 {0} {1}</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.MinecraftDownload">Minecraft {0} 下载</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainFabricMainFileUrl">获取 Fabric 主文件下载地址</sys:String>
-    <sys:String x:Key="Minecraft.Download.Stage.ObtainLabyModClientUrl">获取 LabyMod 客户端文件下载地址</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLegacyFabricMainFileUrl">获取 Legacy Fabric 主文件下载地址</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainLoaderDetails">获取 {0} 详细信息</sys:String>
     <sys:String x:Key="Minecraft.Download.Stage.ObtainOptiFineDownloadUrl">获取 OptiFine 下载地址</sys:String>
@@ -2441,7 +2429,6 @@
     <sys:String x:Key="Select.Instance.Card.Favorites">收藏夹</sys:String>
     <sys:String x:Key="Select.Instance.Card.Forge">Forge 实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Hidden">隐藏的实例</sys:String>
-    <sys:String x:Key="Select.Instance.Card.LabyMod">LabyMod 实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.LessUsed">不常用实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.LiteLoader">LiteLoader 实例</sys:String>
     <sys:String x:Key="Select.Instance.Card.Modable">可安装模组</sys:String>

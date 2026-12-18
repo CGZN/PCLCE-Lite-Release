@@ -14,6 +14,5 @@ public enum McInstanceState
     Fabric,
     LegacyFabric,
     Quilt,
-    Cleanroom,
-    LabyMod
+    Cleanroom
 }

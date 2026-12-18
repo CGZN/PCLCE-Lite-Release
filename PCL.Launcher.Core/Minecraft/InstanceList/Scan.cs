@@ -139,8 +139,7 @@ public static partial class InstanceList
                 McInstanceState.Fabric,
                 McInstanceState.LegacyFabric,
                 McInstanceState.Quilt,
-                McInstanceState.Cleanroom,
-                McInstanceState.LabyMod
+                McInstanceState.Cleanroom
             ],
             McInstanceCardType.API);
 
@@ -287,9 +286,6 @@ public static partial class InstanceList
 
         if (left.Info.HasCleanroom != right.Info.HasCleanroom)
             return left.Info.HasCleanroom;
-
-        if (left.Info.HasLabyMod != right.Info.HasLabyMod)
-            return left.Info.HasLabyMod;
 
         if (left.Info.HasOptiFine != right.Info.HasOptiFine)
             return left.Info.HasOptiFine;

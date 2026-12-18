@@ -204,9 +204,6 @@ public partial class PageInstanceCompResource
             if (instance is null)
                 return string.Empty;
             var root = instance.PathIndie
-                + (instance.Info.HasLabyMod
-                    ? Path.Combine("labymod-neo", "fabric", instance.Info.VanillaName)
-                    : "")
                 + LocalComp.GetPathNameByCompType(_compType)
                 + Path.DirectorySeparatorChar;
             return root;

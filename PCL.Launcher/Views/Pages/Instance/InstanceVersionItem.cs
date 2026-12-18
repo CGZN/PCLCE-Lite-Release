@@ -31,8 +31,6 @@ internal static class InstanceVersionItem
             tags.Add($"NeoForge{McInstanceInfo.FormatVersion(info.NeoForge)}");
         else if (info.HasCleanroom)
             tags.Add($"Cleanroom{McInstanceInfo.FormatVersion(info.Cleanroom)}");
-        else if (info.HasLabyMod)
-            tags.Add($"LabyMod{McInstanceInfo.FormatVersion(info.LabyMod)}");
         else if (info.HasQuilt)
             tags.Add($"Quilt{McInstanceInfo.FormatVersion(info.Quilt)}");
         else if (info.HasFabric)

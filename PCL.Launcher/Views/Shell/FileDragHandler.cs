@@ -292,9 +292,6 @@ public sealed class FileDragHandler
 
         var folder = Path.Combine(
             instance.PathIndie,
-            instance.Info.HasLabyMod
-                ? Path.Combine("labymod-neo", "fabric", instance.Info.VanillaName)
-                : string.Empty,
             LocalComp.GetPathNameByCompType(Comp.CompType.Mod));
         return await InstallInstanceFiles(paths, folder);
     }

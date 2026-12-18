@@ -98,7 +98,7 @@ public static partial class GameLaunch
 
         if (selectedProfile is null)
             checkResult = Lang.Text("Minecraft.Launch.Precheck.NoProfile");
-        // 实例的「登录要求」（含 LabyMod 强制正版）不再作为启动拦截条件：
+        // 实例的「登录要求」不再作为启动拦截条件：
         // 任意类型的档案（含离线、第三方验证）都可以直接启动游戏。
 
         if (!string.IsNullOrEmpty(checkResult))

@@ -1022,14 +1022,7 @@ public partial class PageDownloadCompDetail : MyPageRight
                 return;
             }
 
-            var baseFolder = instance.PathIndie;
-            if (instance.Info.HasLabyMod && file.Type == Comp.CompType.Mod)
-                baseFolder = Path.Combine(
-                    baseFolder,
-                    "labymod-neo",
-                    "fabric",
-                    instance.Info.VanillaName);
-            var folder = Path.Combine(baseFolder, subFolder);
+            var folder = Path.Combine(instance.PathIndie, subFolder);
             Directory.CreateDirectory(folder);
             var targetPath = Path.Combine(folder, Comp.CompFileNameGet(project, file));
             if (!_installingFiles.Add(file.FileName))

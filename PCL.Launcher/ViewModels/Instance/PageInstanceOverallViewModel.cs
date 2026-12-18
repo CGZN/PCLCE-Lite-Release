@@ -189,8 +189,6 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                     $"{LauncherPaths.ImageRoot}Blocks/Egg.png"));
         if (instanceInfo.HasLegacyFabric)
             rows.Add(CreateLoaderRow("Legacy Fabric", instanceInfo.LegacyFabric, "Fabric"));
-        if (instanceInfo.HasLabyMod)
-            rows.Add(CreateLoaderRow("LabyMod", instanceInfo.LabyMod, "LabyMod"));
         return rows;
     }
 
@@ -920,22 +918,8 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                     }
                     : null,
                 legacyFabricVersion =
-                    currentVersion.HasLegacyFabric ? currentVersion.LegacyFabric : null,
-                labyModChannel = currentVersion.HasLabyMod
-                    ? instance.JsonObject?["labymod_data"]?["channelType"]?.ToString()
-                    : null,
-                labyModCommitRef = currentVersion.HasLabyMod
-                    ? instance.JsonObject?["labymod_data"]?["commitReference"]?.ToString()
-                    : null
+                    currentVersion.HasLegacyFabric ? currentVersion.LegacyFabric : null
             };
-
-            if (currentVersion.HasLabyMod && string.IsNullOrEmpty(request.labyModCommitRef))
-            {
-                HintService.Show(
-                    Hints.Warning(
-                        Lang.Text("Download.Install.State.GetVersionListFailed", "LabyMod")));
-                return;
-            }
 
             var combinationError = McInstallPipeline.GetCombinationError(request);
             if (combinationError is not null)
