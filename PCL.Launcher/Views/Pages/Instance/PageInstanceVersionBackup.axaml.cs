@@ -249,6 +249,7 @@ public partial class PageInstanceVersionBackup : MyPageRight, IRefreshable
                 VersionFileBackupKind.Sync => "Instance.Backup.Kind.Sync",
                 VersionFileBackupKind.FreeTypeUpgrade => "Instance.Backup.Kind.FreeTypeUpgrade",
                 VersionFileBackupKind.PreRestore => "Instance.Backup.Kind.PreRestore",
+                VersionFileBackupKind.Repair => "Instance.Backup.Kind.Repair",
                 _ => "Instance.Backup.Kind.Legacy"
             });
     }

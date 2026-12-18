@@ -619,19 +619,41 @@ public static class VersionJsonSync
     {
         var localEntries = _ParseLibraries(local);
         var officialEntries = _ParseLibraries(official);
-        var localMap = new Dictionary<string, LibraryInfo>(StringComparer.OrdinalIgnoreCase);
-        foreach (var entry in localEntries)
-            localMap[entry.Key] = entry;
+        var used = new bool[localEntries.Count];
 
-        var officialKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        // 同一 group:artifact 可能对应多个条目（例如 1.13.2 起不带 natives 与带 natives 的两个同版本条目），
+        // 因此不能按 key 建字典覆盖，而是逐条配对：优先匹配内容完全一致的条目，其次匹配同 key 的未使用条目。
         foreach (var entry in officialEntries)
         {
-            officialKeys.Add(entry.Key);
-            if (!localMap.TryGetValue(entry.Key, out var current))
+            var index = -1;
+            for (var i = 0; i < localEntries.Count; i++)
+            {
+                if (used[i]
+                    || !string.Equals(localEntries[i].Key, entry.Key, StringComparison.OrdinalIgnoreCase)
+                    || !JsonNode.DeepEquals(localEntries[i].Node, entry.Node))
+                    continue;
+                index = i;
+                break;
+            }
+
+            if (index < 0)
+                for (var i = 0; i < localEntries.Count; i++)
+                {
+                    if (used[i]
+                        || !string.Equals(localEntries[i].Key, entry.Key, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    index = i;
+                    break;
+                }
+
+            if (index < 0)
             {
                 changes.Add($"libraries  + {entry.Name}");
                 continue;
             }
+
+            used[index] = true;
+            var current = localEntries[index];
 
             if (!string.Equals(current.Version, entry.Version, StringComparison.Ordinal))
             {
@@ -650,9 +672,9 @@ public static class VersionJsonSync
             changes.Add($"libraries  {entry.Key}  {entry.Version}  (entry changed: {detail})");
         }
 
-        foreach (var entry in localEntries)
-            if (!officialKeys.Contains(entry.Key))
-                changes.Add($"libraries  - {entry.Name}");
+        for (var i = 0; i < localEntries.Count; i++)
+            if (!used[i])
+                changes.Add($"libraries  - {localEntries[i].Name}");
     }
 
     private sealed record LibraryInfo(string Key, string Version, string Name, JsonObject Node);

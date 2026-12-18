@@ -13,6 +13,19 @@ public static partial class Files
 {
     public static string ReadAllTextOrEmpty(string filePath, Encoding? encoding = null)
     {
+        return TryReadAllText(filePath, out var text, out _, encoding) ? text : "";
+    }
+
+    /// <summary>
+    ///     尝试读取文本文件并自动识别编码。读取失败时返回 <see langword="false" /> 并通过
+    ///     <paramref name="error" /> 给出异常，调用方可以区分“读取失败”与“空文件”。
+    /// </summary>
+    public static bool TryReadAllText(
+        string filePath,
+        out string text,
+        out Exception? error,
+        Encoding? encoding = null)
+    {
         try
         {
             var bytes = File.ReadAllBytes(filePath);
@@ -27,11 +40,15 @@ public static partial class Files
                 _ => targetEncoding.GetPreamble()
             };
             var offset = preamble.Length > 0 && bytes.AsSpan().StartsWith(preamble) ? preamble.Length : 0;
-            return targetEncoding.GetString(bytes, offset, bytes.Length - offset);
+            text = targetEncoding.GetString(bytes, offset, bytes.Length - offset);
+            error = null;
+            return true;
         }
-        catch
+        catch (Exception ex)
         {
-            return "";
+            text = "";
+            error = ex;
+            return false;
         }
     }
 

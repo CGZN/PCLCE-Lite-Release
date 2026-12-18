@@ -156,6 +156,48 @@ public class VersionJsonSyncTest
     }
 
     [TestMethod]
+    public void Diff_HandlesDuplicateLibraryKeysLike1132()
+    {
+        const string duplicateLibraries = """
+        {
+          "id": "1.13.2",
+          "libraries": [
+            {
+              "name": "org.lwjgl:lwjgl:3.1.6",
+              "downloads": { "artifact": { "sha1": "aaaa1111", "size": 299086 } }
+            },
+            {
+              "name": "org.lwjgl:lwjgl:3.1.6",
+              "downloads": {
+                "artifact": { "sha1": "aaaa1111", "size": 299086 },
+                "classifiers": { "natives-windows": { "sha1": "bbbb2222", "size": 237025 } }
+              },
+              "natives": { "windows": "natives-windows" }
+            }
+          ]
+        }
+        """;
+
+        var local = JsonNode.Parse(duplicateLibraries)!.AsObject();
+        var same = JsonNode.Parse(duplicateLibraries)!.AsObject();
+        Assert.IsEmpty(VersionJsonSync.Diff(local, same), "内容相同的重复库条目不应再产生虚假差异");
+
+        var official = JsonNode.Parse(duplicateLibraries)!.AsObject();
+        var officialLibraries = official["libraries"]!.AsArray();
+        officialLibraries[1]!["downloads"]!["classifiers"]!["natives-windows"]!["sha1"] = "cccc3333";
+        var changes = VersionJsonSync.Diff(local, official);
+        Assert.HasCount(1, changes);
+        StringAssert.Contains(changes[0], "org.lwjgl:lwjgl  3.1.6  (entry changed:");
+        StringAssert.Contains(changes[0], "classifiers.natives-windows.sha1");
+
+        var missingOne = JsonNode.Parse(duplicateLibraries)!.AsObject();
+        missingOne["libraries"]!.AsArray().RemoveAt(1);
+        var added = VersionJsonSync.Diff(missingOne, official);
+        Assert.HasCount(1, added);
+        Assert.AreEqual("libraries  + org.lwjgl:lwjgl:3.1.6", added[0]);
+    }
+
+    [TestMethod]
     public void DiffForRestore_CapsLongDiff()
     {
         var current = new JsonObject

@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Controls;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
@@ -15,6 +16,7 @@ using PCL.Core.UI.Hints;
 using PCL.Core.Utils.Validate;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
+using PCL.UI;
 using PCL.Views.Pages.Instance;
 
 namespace PCL;
@@ -524,12 +526,7 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
         try
         {
             var instance = Instance;
-            if (Libraries.ShouldIgnoreFileCheck(instance))
-            {
-                HintService.Show(
-                    Hints.Info(Lang.Text("Instance.Overall.Repair.DisableVerificationHint")));
-                return;
-            }
+            var ignoreFileCheck = Libraries.ShouldIgnoreFileCheck(instance);
 
             var taskName = $"{instance.Name} {Lang.Text("Instance.Overall.Repair.TaskName")}";
             if (Loading.loaderTaskbar.Any(loader => loader.name == taskName))
@@ -538,23 +535,86 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                 return;
             }
 
-            var loader = new Loading.LoaderCombo<string>(
-                taskName,
-                GameDownload.DlClientFix(
-                    instance,
-                    true,
-                    GameDownload.AssetsIndexExistsBehaviour.AlwaysDownload))
+            var jsonRepaired = false;
+            string? jsonRepairIssue = null;
+            var loaders = new List<Loading.LoaderBase>
+            {
+                new Loading.LoaderTask<string, string>(
+                    Lang.Text("Instance.Overall.Repair.Stage.RepairVersionJson"),
+                    _ =>
+                    {
+                        var result = VersionJsonRepair.Inspect(instance);
+                        foreach (var warning in result.Warnings)
+                            LauncherCommon.Log(
+                                $"[Version] 版本文件检查提示（{instance.Name}）：{warning}");
+                        if (result.State == VersionJsonRepairState.Unrepairable)
+                        {
+                            // 版本文件无法自动修复时只记录提示，不阻断后续补全文件
+                            jsonRepairIssue = result.Reason ?? string.Empty;
+                            LauncherCommon.Log(
+                                $"[Version] 实例 {instance.Name} 的版本文件无法自动修复：{jsonRepairIssue}");
+                            return;
+                        }
+
+                        if (result.State != VersionJsonRepairState.Repairable)
+                            return;
+
+                        var error = VersionJsonRepair.Apply(result);
+                        if (error is not null)
+                            throw new Exception(error);
+
+                        // 修复后丢弃实例缓存，后续库与资源检查读取修复后的版本文件
+                        instance.ResetJsonCache();
+                        instance.Load();
+                        jsonRepaired = true;
+                    })
+                {
+                    ProgressWeight = 0.5d,
+                    show = false
+                }
+            };
+            if (!ignoreFileCheck)
+                loaders.AddRange(
+                    GameDownload.DlClientFix(
+                        instance,
+                        true,
+                        GameDownload.AssetsIndexExistsBehaviour.AlwaysDownload));
+
+            var loader = new Loading.LoaderCombo<string>(taskName, loaders)
             {
                 OnStateChanged = changed =>
                 {
                     switch (changed.State)
                     {
                         case LoadState.Finished:
-                            HintService.Show(
-                                Hints.Success(
-                                    Lang.Text(
-                                        "Instance.Overall.Repair.Success.WithTaskName",
-                                        taskName)));
+                            if (jsonRepairIssue is not null)
+                                HintService.Show(
+                                    Hints.Warning(
+                                        Lang.Text(
+                                            "Instance.Overall.Repair.Json.Hint.Unrepairable",
+                                            jsonRepairIssue)));
+                            else if (ignoreFileCheck)
+                                HintService.Show(
+                                    jsonRepaired
+                                        ? Hints.Success(
+                                            Lang.Text(
+                                                "Instance.Overall.Repair.Json.Hint.Repaired",
+                                                instance.Name))
+                                        : Hints.Info(
+                                            Lang.Text(
+                                                "Instance.Overall.Repair.DisableVerificationHint")));
+                            else
+                                HintService.Show(
+                                    Hints.Success(
+                                        Lang.Text(
+                                            "Instance.Overall.Repair.Success.WithTaskName",
+                                            taskName)));
+                            if (jsonRepaired)
+                            {
+                                ReloadInstance(instance.Name);
+                                InstanceChanged?.Invoke();
+                            }
+
                             break;
 
                         case LoadState.Failed:
@@ -626,6 +686,8 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                     return;
             }
 
+            // 联网检查可能耗时，用户可能已切到其他窗口或最小化主窗口；弹出确认框前把主窗口置前
+            BringMainWindowToFront();
             var dialog = await DialogService.Instance.ShowAsync(new TextDialogRequest
             {
                 Title = Lang.Text("Instance.Overall.SyncVersionJson.Dialog.Title"),
@@ -697,6 +759,8 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
                     return;
             }
 
+            // 联网检查可能耗时，用户可能已切到其他窗口或最小化主窗口；弹出确认框前把主窗口置前
+            BringMainWindowToFront();
             var dialog = await DialogService.Instance.ShowAsync(new TextDialogRequest
             {
                 Title = Lang.Text("Instance.Overall.FreeTypeUpgrade.Dialog.Title"),
@@ -735,6 +799,26 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
         finally
         {
             FreeTypeUpgradeButtonEnabled = true;
+        }
+    }
+
+    /// <summary>把主窗口恢复到前台，确保随后在主窗口遮罩层弹出的确认框不会被其他窗口遮挡。</summary>
+    private static void BringMainWindowToFront()
+    {
+        try
+        {
+            var window = UiInteraction.MainWindow;
+            if (window is null)
+                return;
+            if (!window.IsVisible)
+                window.Show();
+            if (window.WindowState == WindowState.Minimized)
+                window.WindowState = WindowState.Normal;
+            window.Activate();
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "把主窗口置前失败", LauncherLogLevel.Debug);
         }
     }
 

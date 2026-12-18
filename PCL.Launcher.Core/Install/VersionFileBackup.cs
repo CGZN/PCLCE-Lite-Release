@@ -18,6 +18,9 @@ public enum VersionFileBackupKind
     /// <summary>恢复旧备份前对当前文件的自动备份。</summary>
     PreRestore,
 
+    /// <summary>补全文件时修复版本文件前的备份。</summary>
+    Repair,
+
     /// <summary>旧版遗留的单份 <c>&lt;原版&gt;.json.pclbak</c>，只读识别，不参与轮转。</summary>
     Legacy
 }
@@ -44,7 +47,7 @@ public static partial class VersionFileBackupStore
 
     private const string LegacySuffix = ".pclbak";
 
-    [GeneratedRegex(@"^(\d{8})-(\d{6})-(sync|freetype|pre-restore)(?:-(\d+))?\.json$",
+    [GeneratedRegex(@"^(\d{8})-(\d{6})-(sync|freetype|pre-restore|repair)(?:-(\d+))?\.json$",
         RegexOptions.Compiled)]
     private static partial Regex BackupFileRegex();
 
@@ -246,6 +249,7 @@ public static partial class VersionFileBackupStore
             VersionFileBackupKind.Sync => "sync",
             VersionFileBackupKind.FreeTypeUpgrade => "freetype",
             VersionFileBackupKind.PreRestore => "pre-restore",
+            VersionFileBackupKind.Repair => "repair",
             _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, null)
         };
     }
@@ -257,6 +261,7 @@ public static partial class VersionFileBackupStore
             "sync" => VersionFileBackupKind.Sync,
             "freetype" => VersionFileBackupKind.FreeTypeUpgrade,
             "pre-restore" => VersionFileBackupKind.PreRestore,
+            "repair" => VersionFileBackupKind.Repair,
             _ => null
         };
     }

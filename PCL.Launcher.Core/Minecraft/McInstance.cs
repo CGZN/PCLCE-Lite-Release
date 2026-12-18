@@ -637,6 +637,25 @@ public class McInstance
 
             return field;
         }
+        private set => field = value;
+    }
+
+    /// <summary>
+    ///     丢弃已缓存的版本 JSON 文本、解析结果与实例信息，使后续访问重新从磁盘读取。
+    ///     用于在外部修复版本文件后刷新实例状态。
+    /// </summary>
+    public void ResetJsonCache()
+    {
+        JsonText = null!;
+        JsonObject = null!;
+        Info = null!;
+        InheritInstanceName = null!;
+        IsHmclFormatJson = false;
+        _jsonVersionInited = false;
+        _descNotLoaded = true;
+        releaseTime = new DateTime(1970, 1, 1, 15, 0, 0);
+        state = McInstanceState.Error;
+        IsLoaded = false;
     }
 
     /// <summary>设置按资源键生成的运行时描述。</summary>

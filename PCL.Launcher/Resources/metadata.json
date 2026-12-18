@@ -1,7 +1,7 @@
 {
   "name": "Plain Craft Launcher Community Edition",
   "version": {
-    "base": "2.2.7",
+    "base": "2.2.9",
     "upstream": "2.12.1",
     "suffix": ""
   },

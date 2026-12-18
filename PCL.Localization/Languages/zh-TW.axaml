@@ -1051,12 +1051,13 @@
     <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NothingToApply">沒有可寫入的變更</sys:String>
     <sys:String x:Key="Instance.Backup.List.Title">版本檔案備份</sys:String>
     <sys:String x:Key="Instance.Backup.List.Desc">原版 {0} 的版本檔案備份（最多保留最近 {1} 份）。還原前會自動備份目前版本檔案。</sys:String>
-    <sys:String x:Key="Instance.Backup.List.Tip">備份會在每次「校驗版本檔案」或「FreeType 安全升級」寫入前自動產生，儲存在版本目錄的 .pclbak 資料夾中。</sys:String>
+    <sys:String x:Key="Instance.Backup.List.Tip">備份會在每次「校驗版本檔案」「FreeType 升級」或「補全檔案」修復版本檔案前自動產生，儲存在版本目錄的 .pclbak 資料夾中。</sys:String>
     <sys:String x:Key="Instance.Backup.List.Empty">尚無備份</sys:String>
     <sys:String x:Key="Instance.Backup.List.Unavailable">無法確定該實例對應的原版版本號，或原版版本檔案不存在</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.Sync">版本同步</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.FreeTypeUpgrade">FreeType 升級</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.PreRestore">還原前自動備份</sys:String>
+    <sys:String x:Key="Instance.Backup.Kind.Repair">修復版本檔案</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.Legacy">舊版備份</sys:String>
     <sys:String x:Key="Instance.Backup.Item.Format">{0} · {1} · {2}</sys:String>
     <sys:String x:Key="Instance.Backup.Summary.Title">備份詳情</sys:String>
@@ -1088,6 +1089,21 @@
     <sys:String x:Key="Instance.Overall.Repair.Success">成功！</sys:String>
     <sys:String x:Key="Instance.Overall.Repair.Success.WithTaskName">{0}成功！</sys:String>
     <sys:String x:Key="Instance.Overall.Repair.TaskName">檔案補全</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Stage.RepairVersionJson">檢查並修復版本檔案</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Missing">找不到實例的版本檔案</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.SyntaxErrorNoBackup">版本檔案 JSON 語法損壞，且沒有可用的備份</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.ReadFailed">讀取版本檔案失敗：{0}</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.RestoredBackup">JSON 語法損壞，已從備份 {0} 還原</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.RemoveSelfInherit">移除自參照的 inheritsFrom</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.FillId">補全缺少的 id</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.FillField">從原版版本檔案補全 {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.NoMainClass">版本檔案缺少 mainClass，無法自動修復，請重新安裝該實例</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.NothingToApply">沒有可寫入的修復</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.ParentMissing">依賴版本 {0} 不存在，請先安裝或補全該版本</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.MissingLibraries">版本檔案缺少 libraries，無法自動補全，請重新安裝或校驗版本檔案</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.MissingFields">版本檔案缺少 {0}，且找不到對應的原版版本檔案，無法補全</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Hint.Repaired">已修復 {0} 的版本檔案</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Hint.Unrepairable">版本檔案無法自動修復：{0}</sys:String>
 
     <!-- Instance.Resource -->
 

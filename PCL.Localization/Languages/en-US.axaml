@@ -1090,12 +1090,13 @@
     <sys:String x:Key="Instance.Overall.SyncVersionJson.Reason.NothingToApply">There is nothing to write</sys:String>
     <sys:String x:Key="Instance.Backup.List.Title">Version File Backups</sys:String>
     <sys:String x:Key="Instance.Backup.List.Desc">Backups of the vanilla {0} version file (up to {1} most recent kept). The current file is backed up automatically before restoring.</sys:String>
-    <sys:String x:Key="Instance.Backup.List.Tip">A backup is created automatically before each "Verify Version File" or "FreeType Security Upgrade" write and stored in the .pclbak folder of the version directory.</sys:String>
+    <sys:String x:Key="Instance.Backup.List.Tip">A backup is created automatically before each "Verify Version File", "FreeType Security Upgrade", or version file repair write and stored in the .pclbak folder of the version directory.</sys:String>
     <sys:String x:Key="Instance.Backup.List.Empty">No backups yet</sys:String>
     <sys:String x:Key="Instance.Backup.List.Unavailable">Could not determine the vanilla version of this instance, or its version file does not exist.</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.Sync">Version sync</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.FreeTypeUpgrade">FreeType upgrade</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.PreRestore">Auto backup before restore</sys:String>
+    <sys:String x:Key="Instance.Backup.Kind.Repair">Version file repair</sys:String>
     <sys:String x:Key="Instance.Backup.Kind.Legacy">Legacy backup</sys:String>
     <sys:String x:Key="Instance.Backup.Item.Format">{0} · {1} · {2}</sys:String>
     <sys:String x:Key="Instance.Backup.Summary.Title">Backup Details</sys:String>
@@ -1127,6 +1128,21 @@
     <sys:String x:Key="Instance.Overall.Repair.Success">Success!</sys:String>
     <sys:String x:Key="Instance.Overall.Repair.Success.WithTaskName">{0} completed successfully!</sys:String>
     <sys:String x:Key="Instance.Overall.Repair.TaskName">File repair</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Stage.RepairVersionJson">Check and repair version file</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Missing">Instance version file not found</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.SyntaxErrorNoBackup">Version file JSON is malformed and no usable backup was found</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.ReadFailed">Failed to read the version file: {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.RestoredBackup">JSON was malformed; restored from backup {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.RemoveSelfInherit">Removed self-referencing inheritsFrom</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.FillId">Filled missing id</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Change.FillField">Filled {0} from the vanilla version file</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.NoMainClass">Version file is missing mainClass and cannot be repaired automatically; please reinstall the instance</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Reason.NothingToApply">Nothing to apply</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.ParentMissing">Parent version {0} does not exist; install or repair it first</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.MissingLibraries">Version file is missing libraries and cannot be repaired automatically; reinstall the instance or sync the version file</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Warning.MissingFields">Version file is missing {0} and no matching vanilla version file was found</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Hint.Repaired">Repaired the version file for {0}</sys:String>
+    <sys:String x:Key="Instance.Overall.Repair.Json.Hint.Unrepairable">The version file cannot be repaired automatically: {0}</sys:String>
 
     <!-- Instance.Resource -->
 

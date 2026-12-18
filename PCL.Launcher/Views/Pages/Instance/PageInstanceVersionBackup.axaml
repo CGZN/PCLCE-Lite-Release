@@ -15,6 +15,7 @@
                                Margin="0,0,0,12"
                                TextWrapping="Wrap" />
                     <ui:MyComboBox x:Name="ComboBackups"
+                                   Height="28"
                                    HorizontalAlignment="Stretch" />
                     <TextBlock x:Name="TextEmpty"
                                Margin="0,12,0,0"
