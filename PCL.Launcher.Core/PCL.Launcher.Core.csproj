@@ -16,8 +16,8 @@
         <NoWarn>$(NoWarn);CS9113</NoWarn>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="Dapper" Version="2.1.89" />
-        <PackageReference Include="protobuf-net" Version="3.4.40" />
+        <PackageReference Include="Dapper" Version="2.1.100" />
+        <PackageReference Include="protobuf-net" Version="3.4.68" />
     </ItemGroup>
     <ItemGroup>
         <Using Include="PCL.Text" />

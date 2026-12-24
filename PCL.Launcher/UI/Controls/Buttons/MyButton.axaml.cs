@@ -159,7 +159,7 @@ public partial class MyButton : Border
             LabText.Padding = change.GetNewValue<Thickness>();
         else if (change.Property == PaddingProperty)
             PanFore.Padding = change.GetNewValue<Thickness>();
-        else if (change.Property == IsEnabledProperty)
+        else if (change.Property == IsEffectivelyEnabledProperty)
             RefreshColor(false);
     }
 
@@ -172,7 +172,7 @@ public partial class MyButton : Border
 
     private (string Background, string Border) GetColorKeys()
     {
-        if (!IsEnabled)
+        if (!IsEffectivelyEnabled)
             return ("ColorBrushHalfWhite", "ColorBrushGray4");
 
         if (_colorType == ColorState.Red)
@@ -287,7 +287,7 @@ public partial class MyButton : Border
     public void PerformClick(KeyModifiers modifiers = KeyModifiers.None)
     {
         LastClickKeyModifiers = modifiers;
-        if (!IsEnabled) return;
+        if (!IsEffectivelyEnabled) return;
         LogWrapper.Debug("[Control] 按下按钮：" + Text);
         Click?.Invoke(this, null!);
         CustomEventService.Raise(this);

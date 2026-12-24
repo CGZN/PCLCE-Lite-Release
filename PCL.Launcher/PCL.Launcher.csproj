@@ -16,10 +16,10 @@
         <Platforms>AnyCPU;x64;ARM64</Platforms>
         <PlatformTarget>$(Platform)</PlatformTarget>
         <NoWarn>$(NoWarn);CS9113</NoWarn>
-        <Version>2.3.2</Version>
-        <AssemblyVersion>2.3.2</AssemblyVersion>
-        <FileVersion>2.3.2</FileVersion>
-        <InformationalVersion>2.3.2</InformationalVersion>
+        <Version>2.5.4</Version>
+        <AssemblyVersion>2.5.4</AssemblyVersion>
+        <FileVersion>2.5.4</FileVersion>
+        <InformationalVersion>2.5.4</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
         <ApplicationIcon>Assets/Images/icon.ico</ApplicationIcon>
         <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -34,8 +34,7 @@
             <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="JAJ.Packages.MiniAudioEx" Version="4.0.1" />
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     </ItemGroup>
     <ItemGroup>
         <EmbeddedResource Include="Resources\metadata.json" Link="metadata.json">

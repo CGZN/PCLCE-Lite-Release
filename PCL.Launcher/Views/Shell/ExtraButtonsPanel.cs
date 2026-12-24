@@ -13,7 +13,7 @@ using PCL.UI.Controls;
 namespace PCL.Views.Shell;
 
 /// <summary>
-/// 主窗口右下角的快捷按钮组：更新重启、返回顶部、任务管理、愚人节、关闭游戏、游戏日志、背景音乐。 每个按钮通过
+/// 主窗口右下角的快捷按钮组：更新重启、返回顶部、任务管理、愚人节、关闭游戏与游戏日志。 每个按钮通过
 /// <see cref="MyExtraButton.showCheck" /> 按实时状态显隐，状态在页面切换与定时轮询时刷新。
 /// </summary>
 public sealed class ExtraButtonsPanel : StackPanel
@@ -24,7 +24,6 @@ public sealed class ExtraButtonsPanel : StackPanel
     private readonly MyExtraButton _backToTop;
     private readonly MyExtraButton _download;
     private readonly MyExtraButton _log;
-    private readonly MyExtraButton _music;
     private readonly MyExtraButton _shutdown;
     private readonly DispatcherTimer _stateTimer;
 
@@ -53,9 +52,6 @@ public sealed class ExtraButtonsPanel : StackPanel
             "Main.Extra.ShutdownMinecraft.ToolTip",
             ShutdownMinecraft);
         _log = CreateButton("lucide/scroll-text", "Main.Extra.GameLog.ToolTip", ShowGameLog);
-        _music = CreateButton(string.Empty, string.Empty, ToggleMusic);
-        _music.CanRightClick = true;
-        _music.RightClick += (_, _) => MusicNextAction?.Invoke();
 
         _backToTop.showCheck = CanScrollToTop;
         _download.showCheck = () => NetFacade.HasDownloadingTask()
@@ -65,8 +61,6 @@ public sealed class ExtraButtonsPanel : StackPanel
             && PageRouter.Current.Page == PageIds.Launch;
         _shutdown.showCheck = () => GameWatcher.hasRunningMinecraft;
         _log.showCheck = ShowLogButton;
-        _music.showCheck = () => MusicStateProvider?.Invoke() is { Visible: true }
-            && MediaService.Current?.IsAvailable == true;
 
         _stateTimer = new DispatcherTimer
         {
@@ -83,12 +77,6 @@ public sealed class ExtraButtonsPanel : StackPanel
     public static ExtraButtonsPanel? Current { get; private set; }
 
     public static bool IsAprilGiveup { get; private set; }
-
-    public static Func<MusicButtonState?>? MusicStateProvider { get; set; }
-
-    public static Action? MusicToggleAction { get; set; }
-
-    public static Action? MusicNextAction { get; set; }
 
     public static Func<bool>? GameLogProvider { get; set; }
 
@@ -147,8 +135,6 @@ public sealed class ExtraButtonsPanel : StackPanel
             _april.ShowRefresh();
             _shutdown.ShowRefresh();
             _log.ShowRefresh();
-            _music.ShowRefresh();
-            RefreshMusicAppearance();
         }
         catch (Exception ex)
         {
@@ -189,17 +175,6 @@ public sealed class ExtraButtonsPanel : StackPanel
         button.Click += (_, _) => action();
         Children.Add(button);
         return button;
-    }
-
-    private void RefreshMusicAppearance()
-    {
-        var state = MusicStateProvider?.Invoke();
-        if (state is null) return;
-
-        _music.SvgIcon = state.Value.Playing ? "lucide/music" : "lucide/play";
-        _music.LogoScale = state.Value.Playing ? 1d : 0.8d;
-        if (!string.IsNullOrEmpty(state.Value.TipText))
-            ToolTip.SetTip(_music, state.Value.TipText);
     }
 
     private void UpdateScrollHook()
@@ -286,14 +261,4 @@ public sealed class ExtraButtonsPanel : StackPanel
         }
     }
 
-    private static void ToggleMusic()
-    {
-        MusicToggleAction?.Invoke();
-    }
-
-    /// <summary>音乐按钮的展示状态。</summary>
-    public readonly record struct MusicButtonState(
-        bool Visible,
-        bool Playing,
-        string? TipText);
 }

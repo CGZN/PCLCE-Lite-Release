@@ -17,7 +17,7 @@ namespace PCL.Core.Logging;
 /// <summary>
 /// The single lifecycle log service. It owns the <see cref="Logger" /> instance,
 /// bridges both logging entry points (<c>LogWrapper</c> and <c>LifecycleContext</c>) into it,
-/// forwards unhandled exceptions to telemetry, and translates <see cref="ActionLevel" />
+/// records errors, and translates <see cref="ActionLevel" />
 /// values into user-visible hints, message boxes and fatal exits. Level filtering is delegated
 /// to <see cref="Logger" /> so it can never suppress those side effects.
 /// </summary>

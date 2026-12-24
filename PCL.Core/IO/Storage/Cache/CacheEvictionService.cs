@@ -22,22 +22,29 @@ internal class CacheEvictionService(SqliteCacheStorage db, FileCacheStorage file
             }
 
             _cts = new CancellationTokenSource();
-            _loop = Task.Run(() => _EvictionLoopAsync(_cts.Token));
+            var token = _cts.Token;
+            _loop = Task.Run(() => _EvictionLoopAsync(token));
         }
     }
 
-    public void Stop()
+    public async Task StopAsync()
     {
+        CancellationTokenSource? cts;
+        Task? loop;
         lock (_startLock)
         {
-            if (_cts is not null)
-            {
-                _cts.Cancel();
-                _cts.Dispose();
-                _cts = null;
-            }
-
+            cts = _cts;
+            loop = _loop;
+            _cts = null;
             _loop = null;
+        }
+
+        if (cts == null || loop == null)
+            return;
+        using (cts)
+        {
+            await cts.CancelAsync().ConfigureAwait(false);
+            await loop.ConfigureAwait(false);
         }
     }
 

@@ -3,8 +3,6 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
-using PCL.Core.App;
-using PCL.Core.App.Configuration;
 using PCL.Core.App.IoC;
 using PCL.Core.Logging;
 using PCL.Core.UI.Animation.Animatable;
@@ -36,9 +34,7 @@ public sealed class AnimationService : GeneralService
 
     public static double Speed
     {
-        get =>
-            _speedOverride
-            ?? (ConfigService.IsInitialized ? MapSpeedValue(Config.Debug.AnimationSpeed) : 1d);
+        get => _speedOverride ?? 1d;
         set => _speedOverride = value;
     }
 
@@ -59,15 +55,6 @@ public sealed class AnimationService : GeneralService
     internal static void ResetUiAccessProviderForTest()
     {
         _uiAccessProvider = null;
-    }
-
-    public static double MapSpeedValue(int value)
-    {
-        if (value <= 0) return 0d;
-
-        return value >= 30
-            ? 200d
-            : Math.Clamp(value * 0.1d + 0.1d, 0.1d, 3d);
     }
 
     public static void ResetSpeed()

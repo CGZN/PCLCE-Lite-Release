@@ -55,6 +55,7 @@ public class MyHint : Border
             IsHitTestVisible = false,
             LineHeight = 16d,
             Padding = new Thickness(12d, 9d),
+            Margin = new Thickness(0d, 0d, 0d, -1d),
             VerticalAlignment = VerticalAlignment.Center,
             TextWrapping = TextWrapping.Wrap
         };
@@ -77,6 +78,7 @@ public class MyHint : Border
 
         var grid = new Grid
         {
+            MinHeight = 32d,
             UseLayoutRounding = true
         };
         grid.ColumnDefinitions = new ColumnDefinitions("*,Auto");
@@ -254,13 +256,15 @@ public class MyHint : Border
 
     #region 点击
 
+    public event EventHandler<PointerReleasedEventArgs>? Click;
+
     private void _OnPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
         if (e.InitialPressMouseButton != MouseButton.Left || !_isMouseDown)
             return;
 
         _isMouseDown = false;
-        e.Handled = true;
+        Click?.Invoke(this, e);
         CustomEventService.Raise(this);
     }
 

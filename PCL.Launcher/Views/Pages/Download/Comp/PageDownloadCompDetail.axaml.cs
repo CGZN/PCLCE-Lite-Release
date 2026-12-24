@@ -30,7 +30,6 @@ public partial class PageDownloadCompDetail : MyPageRight
     {
         InitializeComponent();
         PanScroll = PanBack;
-        ShowAlwaysWhileLoading = false;
         PageLoaderInit(
             Load,
             PanLoad,

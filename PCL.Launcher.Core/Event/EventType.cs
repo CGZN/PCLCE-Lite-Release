@@ -8,7 +8,6 @@ public enum EventType
     ExecuteCommand,
     LaunchGame,
     CopyText,
-    RefreshHomepage,
     RefreshPage,
     DailyFortune,
     ClearTrash,

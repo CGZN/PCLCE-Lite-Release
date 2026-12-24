@@ -115,15 +115,12 @@ public partial class MyCheckBox : UserControl
 
     // 外观
 
-    private string CheckScaleShowKey => InputAnimation.Key("MyCheckBox Check Scale Show", Uuid);
+    private string PressScaleKey => InputAnimation.Key("MyCheckBox Scale", Uuid);
 
-    private string CheckScaleHideKey => InputAnimation.Key("MyCheckBox Check Scale Hide", Uuid);
+    private string CheckScaleKey => InputAnimation.Key("MyCheckBox Check Scale", Uuid);
 
-    private string IndeterminateScaleShowKey =>
-        InputAnimation.Key("MyCheckBox Indeterminate Scale Show", Uuid);
-
-    private string IndeterminateScaleHideKey =>
-        InputAnimation.Key("MyCheckBox Indeterminate Scale Hide", Uuid);
+    private string IndeterminateScaleKey =>
+        InputAnimation.Key("MyCheckBox Indeterminate Scale", Uuid);
 
     private string BackgroundScaleKey => InputAnimation.Key("MyCheckBox Background Scale", Uuid);
 
@@ -142,7 +139,7 @@ public partial class MyCheckBox : UserControl
     /// <summary>执行勾选语义；键盘 Enter/Space 与自动化调用共用。</summary>
     public void PerformClick()
     {
-        if (!IsEnabled) return;
+        if (!IsEffectivelyEnabled) return;
         if (IsThreeState)
             switch (Checked)
             {
@@ -269,10 +266,9 @@ public partial class MyCheckBox : UserControl
     {
         InputAnimation.Stop(
             BackgroundScaleKey,
-            CheckScaleShowKey,
-            CheckScaleHideKey,
-            IndeterminateScaleShowKey,
-            IndeterminateScaleHideKey,
+            PressScaleKey,
+            CheckScaleKey,
+            IndeterminateScaleKey,
             BorderColorKey,
             TextColorKey,
             BackgroundKey,
@@ -295,6 +291,7 @@ public partial class MyCheckBox : UserControl
         if (changed && animate && InputAnimation.CanAnimate(this))
         {
             _allowMouseDown = false;
+            AnimationService.CancelAnimationByName(PressScaleKey);
 
             switch (isChecked, _previousState)
             {
@@ -342,7 +339,7 @@ public partial class MyCheckBox : UserControl
         }
         else
         {
-            AnimateColors(IsEnabled ? AnimationTimeOfMouseOut : AnimationTimeOfCheck);
+            AnimateColors(IsEffectivelyEnabled ? AnimationTimeOfMouseOut : AnimationTimeOfCheck);
         }
 
         _previousState = isChecked;
@@ -388,7 +385,7 @@ public partial class MyCheckBox : UserControl
                 AnimationTimeOfCheck * 2,
                 (int)Math.Round(AnimationTimeOfCheck * 0.7d),
                 new BackEaseWithPowerOut(EasePower.Weak)),
-            CheckScaleShowKey);
+            CheckScaleKey);
     }
 
     private void AnimateCheckHide()
@@ -399,7 +396,7 @@ public partial class MyCheckBox : UserControl
                 -InputAnimation.CurrentScale(ShapeCheckElement),
                 (int)Math.Round(AnimationTimeOfCheck * 0.9d),
                 ease: new FluentEaseIn(EasePower.Weak)),
-            CheckScaleHideKey);
+            CheckScaleKey);
     }
 
     private void AnimateIndeterminateShow()
@@ -411,7 +408,7 @@ public partial class MyCheckBox : UserControl
                 AnimationTimeOfCheck * 2,
                 (int)Math.Round(AnimationTimeOfCheck * 0.7d),
                 new BackEaseWithPowerOut(EasePower.Weak)),
-            IndeterminateScaleShowKey);
+            IndeterminateScaleKey);
     }
 
     private void AnimateIndeterminateHide()
@@ -422,7 +419,7 @@ public partial class MyCheckBox : UserControl
                 -InputAnimation.CurrentScale(ShapeIndeterminateElement),
                 (int)Math.Round(AnimationTimeOfCheck * 0.9d),
                 ease: new FluentEaseIn(EasePower.Weak)),
-            IndeterminateScaleHideKey);
+            IndeterminateScaleKey);
     }
 
     private void AnimatePressedScale()
@@ -453,7 +450,7 @@ public partial class MyCheckBox : UserControl
                     1000,
                     ease: new FluentEaseOut(EasePower.Strong)));
 
-        AnimationService.Run(animations, InputAnimation.Key("MyCheckBox Scale", Uuid));
+        AnimationService.Run(animations, PressScaleKey);
     }
 
     private void RestoreBorderScale()
@@ -484,7 +481,7 @@ public partial class MyCheckBox : UserControl
                     500,
                     ease: new FluentEaseOut(EasePower.Strong)));
 
-        AnimationService.Run(animations, InputAnimation.Key("MyCheckBox Scale", Uuid));
+        AnimationService.Run(animations, PressScaleKey);
     }
 
     private void AnimateBackground(int time, bool animate)
@@ -515,7 +512,7 @@ public partial class MyCheckBox : UserControl
         var hover = IsPointerOver;
 
         string borderKey;
-        if (!IsEnabled)
+        if (!IsEffectivelyEnabled)
             borderKey = InputTheme.DisabledTextKey;
         else if (isChecked == true)
             borderKey = InputTheme.CheckedKey;
@@ -527,7 +524,7 @@ public partial class MyCheckBox : UserControl
         var borderFallback = InputTheme.Brush(
             this,
             borderKey,
-            !IsEnabled ? Brushes.Gray : hover ? Brushes.DodgerBlue : Brushes.Black);
+            !IsEffectivelyEnabled ? Brushes.Gray : hover ? Brushes.DodgerBlue : Brushes.Black);
         InputAnimation.Color(
             ShapeBorderElement,
             Border.BorderBrushProperty,
@@ -537,7 +534,7 @@ public partial class MyCheckBox : UserControl
             BorderColorKey,
             animate);
 
-        var textKey = !IsEnabled
+        var textKey = !IsEffectivelyEnabled
             ? InputTheme.DisabledTextKey
             : hover
                 ? InputTheme.HoverKey
@@ -598,7 +595,8 @@ public partial class MyCheckBox : UserControl
         {
             LabTextElement?.Text = change.NewValue as string ?? string.Empty;
         }
-        else if (change.Property == IsThreeStateProperty || change.Property == IsEnabledProperty)
+        else if (change.Property == IsThreeStateProperty
+                 || change.Property == IsEffectivelyEnabledProperty)
         {
             SyncUI(true);
         }

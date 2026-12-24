@@ -167,7 +167,8 @@ public partial class PageCompViewModel : ViewModelBase
                     tag.TextKey,
                     tag.Tag ?? "",
                     !tag.IsGroupHeader,
-                    tag.IsIndented));
+                    tag.IsIndented,
+                    tag.ToolTipKey));
         SearchTagIndex = selectedIndex >= 0 && selectedIndex < CategoryOptions.Count
             ? selectedIndex
             : 0;
@@ -508,7 +509,8 @@ public partial class PageCompViewModel : ViewModelBase
 public sealed record CompCategoryFilterTag(
     string TextKey,
     string? Tag,
-    bool IsIndented = false)
+    bool IsIndented = false,
+    string? ToolTipKey = null)
 {
     public bool IsGroupHeader => Tag is null;
 }
@@ -518,8 +520,11 @@ public sealed class CompCategoryFilterOption(
     string textKey,
     string tag,
     bool isEnabled = true,
-    bool isIndented = false)
+    bool isIndented = false,
+    string? toolTipKey = null)
 {
+    public string? ToolTipKey { get; } = toolTipKey;
+
     public string TextKey { get; } = textKey;
 
     public string Text => Lang.Text(TextKey);

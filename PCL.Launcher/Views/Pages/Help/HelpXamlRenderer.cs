@@ -4,8 +4,8 @@ using PCL.UI.Xaml;
 namespace PCL.Views.Pages;
 
 /// <summary>
-///     帮助内容的运行时 XAML 渲染入口。与自定义主页共用
-///     <see cref="RuntimeXamlRenderer" /> 的白名单渲染链路，避免两套解析规则不一致。
+///     帮助内容的运行时 XAML 渲染入口，使用
+///     <see cref="RuntimeXamlRenderer" /> 的白名单渲染链路。
 /// </summary>
 internal static class HelpXamlRenderer
 {

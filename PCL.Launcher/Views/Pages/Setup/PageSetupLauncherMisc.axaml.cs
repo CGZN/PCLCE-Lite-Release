@@ -28,12 +28,9 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
         DataContext = ViewModel;
 
         SliderMaxLog.getHintText = new Func<object, object>(FormatMaxLogHint);
-        SliderDebugAnim.getHintText = new Func<object, object>(FormatAnimationSpeedHint);
         ComboSystemActivity.SelectionChanged += async (_, _) => await OnAnnouncementChangedAsync();
         SliderMaxLog.Change += (_, _) =>
             WriteIfReady(() => Config.System.MaxGameLog = SliderMaxLog.Value);
-        SliderDebugAnim.Change += (_, _) =>
-            WriteIfReady(() => Config.Debug.AnimationSpeed = SliderDebugAnim.Value);
 
         CheckSystemDisableHardwareAcceleration.Change += (_, _) => WriteIfReady(() =>
         {
@@ -128,7 +125,6 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             radios[proxyType].SetChecked(true, false);
             PanHttpProxyCustom.IsVisible = proxyType == 2;
 
-            SliderDebugAnim.Value = Config.Debug.AnimationSpeed;
             CheckDebugSkipCopy.Checked = Config.Debug.DontCopy;
             CheckDebugMode.Checked = Config.Debug.Enabled;
             CheckDebugDelay.Checked = Config.Debug.AddRandomDelay;
@@ -252,13 +248,6 @@ public partial class PageSetupLauncherMisc : MyPageRight, ISetupResetPage
             <= 28 => tick * 100 - 800,
             _ => Lang.Text("Setup.Misc.System.MaxLogLines.Unlimited")
         };
-    }
-
-    private static object FormatAnimationSpeedHint(object value)
-    {
-        var tick = Convert.ToInt32(value);
-        if (tick > 29) return Lang.Text("Common.Action.Close");
-        return Lang.Number(Math.Round(tick / 10d + 0.1d, 1), "N1") + "x";
     }
 
     #region 停止使用 PCL CE

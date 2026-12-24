@@ -21,7 +21,7 @@
                          Padding="13,0"
                          HorizontalAlignment="Left"
                          IsVisible="False"
-                         Text="{loc:Loc Launch.Homepage.LoadFailed.Retry}" />
+                         Text="{loc:Loc Common.Action.Retry}" />
         </StackPanel>
         <StackPanel x:Name="PanVersions" />
     </StackPanel>

@@ -29,10 +29,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     [ObservableProperty] private bool _backgroundSuitVisible;
 
-    [ObservableProperty] private string _customNetText = string.Empty;
-
-    [ObservableProperty] private int _customPresetSelectedIndex = -1;
-
     [ObservableProperty] private int _darkColorSelectedIndex = -1;
 
     [ObservableProperty] private int _darkModeSelectedIndex = -1;
@@ -41,25 +37,12 @@ public partial class PageSetupUIViewModel : ViewModelBase
 
     private bool _forceShowFeatureHide;
     private bool _hasBackground;
-    private bool _hasMusic;
 
     [ObservableProperty] private int _launcherOpacity = Config.Preference.Theme.WindowOpacity;
 
     [ObservableProperty] private int _lightColorSelectedIndex = -1;
 
     [ObservableProperty] private string _logoText = string.Empty;
-
-    [ObservableProperty] private bool _musicClearEnabled = true;
-
-    [ObservableProperty] private bool _musicClearVisible;
-
-    private int _musicCount;
-
-    [ObservableProperty] private bool _musicDetailVisible;
-
-    [ObservableProperty] private int _musicVolume = Config.Preference.Music.Volume;
-
-    [ObservableProperty] private bool _musicVolumeVisible;
 
     private bool _reloading;
 
@@ -72,11 +55,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
         _forceShowFeatureHide
             ? Lang.Text("Setup.Ui.FeatureHide.TitleTemporarilyDisabled")
             : Lang.Text("Setup.Ui.FeatureHide.Title");
-
-    public string MusicTitle =>
-        _hasMusic
-            ? Lang.Text("Setup.Ui.Music.TitleWithCount", _musicCount)
-            : Lang.Text("Setup.Ui.Music.Title");
 
     partial void OnDarkModeSelectedIndexChanged(int value)
     {
@@ -102,12 +80,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
             Config.Preference.Background.WallpaperSuitMode = value;
     }
 
-    partial void OnCustomPresetSelectedIndexChanged(int value)
-    {
-        if (!_reloading && value >= 0)
-            Config.Preference.Homepage.SelectedPreset = value;
-    }
-
     partial void OnLogoTextChanged(string value)
     {
         if (!_reloading)
@@ -127,11 +99,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
     partial void OnBackgroundBlurChanged(int value)
     {
         if (!_reloading) Config.Preference.Background.WallpaperBlurRadius = value;
-    }
-
-    partial void OnMusicVolumeChanged(int value)
-    {
-        if (!_reloading) Config.Preference.Music.Volume = value;
     }
 
     public void Reload(int themeColorCount = 4)
@@ -154,13 +121,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
                 8);
 
             LogoText = Config.Preference.WindowTitleCustomText;
-            CustomNetText = Config.Preference.Homepage.CustomUrl;
-            CustomPresetSelectedIndex = Math.Clamp(
-                Config.Preference.Homepage.SelectedPreset,
-                0,
-                15);
-
-            MusicVolume = Config.Preference.Music.Volume;
         }
         finally
         {
@@ -179,16 +139,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
         OnPropertyChanged(nameof(BackgroundTitle));
     }
 
-    public void ApplyMusicState(bool hasMusic, int count)
-    {
-        MusicVolumeVisible = hasMusic;
-        MusicDetailVisible = hasMusic;
-        MusicClearVisible = hasMusic;
-        _hasMusic = hasMusic;
-        _musicCount = count;
-        OnPropertyChanged(nameof(MusicTitle));
-    }
-
     public void ApplyFeatureHideState(bool forceShow, bool functionHidden)
     {
         _forceShowFeatureHide = forceShow;
@@ -203,18 +153,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
             {
                 Title = Lang.Text("Common.Dialog.Warning"),
                 Content = Lang.Text("Setup.Ui.Background.Clear.Confirm.Message"),
-                Buttons = DialogButtons.OkCancel,
-                IsWarn = true
-            })).IsConfirmed;
-    }
-
-    public async Task<bool> ConfirmMusicClearAsync()
-    {
-        return (await Dialog.ShowAsync(
-            new TextDialogRequest
-            {
-                Title = Lang.Text("Common.Dialog.Warning"),
-                Content = Lang.Text("Setup.Ui.Music.Clear.Confirm.Message"),
                 Buttons = DialogButtons.OkCancel,
                 IsWarn = true
             })).IsConfirmed;
@@ -237,11 +175,6 @@ public partial class PageSetupUIViewModel : ViewModelBase
         {
             return 0;
         }
-    }
-
-    public static object FormatMusicVolumeHint(object value)
-    {
-        return Lang.Number(Math.Ceiling(Convert.ToDouble(value) * 0.1d) / 100d, "P0");
     }
 
     public static object FormatLauncherOpacityHint(object value)

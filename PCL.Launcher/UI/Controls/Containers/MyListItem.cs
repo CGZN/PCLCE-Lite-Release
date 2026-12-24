@@ -423,7 +423,7 @@ public partial class MyListItem : Grid, IMyRadio
             EnsureSingleChecked();
             RefreshCheckedVisual(change.NewValue is true, true);
         }
-        else if (change.Property == IsEnabledProperty
+        else if (change.Property == IsEffectivelyEnabledProperty
                  || change.Property == IsVisibleProperty
                  || change.Property == IsHitTestVisibleProperty
                  || change.Property == CommandProperty
@@ -487,6 +487,11 @@ public partial class MyListItem : Grid, IMyRadio
             stateNew = "MouseOver";
             time = AnimationTimeIn;
         }
+        else if (Type == CheckType.CheckBox && Checked)
+        {
+            stateNew = "Checked";
+            time = AnimationTimeOut;
+        }
         else
         {
             stateNew = "Idle";
@@ -509,7 +514,7 @@ public partial class MyListItem : Grid, IMyRadio
         AddButtonAnimations(animations, showButtons, time);
 
         var back = RectBackElement;
-        if (stateNew is "MouseOver" or "MouseDown")
+        if (stateNew is "MouseOver" or "MouseDown" or "Checked")
         {
             animations.Add(
                 new OpacityAnimation(
@@ -594,6 +599,7 @@ public partial class MyListItem : Grid, IMyRadio
                 ContainerTheme.BindDynamic(back, Border.BackgroundProperty, "ColorBrush6");
                 break;
             case "MouseOver":
+            case "Checked":
                 ContainerTheme.BindDynamic(back, Border.BackgroundProperty, "ColorBrushBg1");
                 break;
             default:
@@ -990,6 +996,12 @@ public partial class MyListItem : Grid, IMyRadio
             return;
         if (Parent is not Panel panel)
             return;
+        if (panel is RadioGroupPanel group)
+        {
+            if (Checked)
+                group.SelectItem(this);
+            return;
+        }
 
         var radioBoxList = panel
             .Children
@@ -1096,6 +1108,8 @@ public partial class MyListItem : Grid, IMyRadio
 
             animations.Add(new ActionAnimation(ApplyCheckedForeground, true));
             AnimationService.Run(animations, animationKey);
+            if (Type == CheckType.CheckBox)
+                RefreshColor(this, EventArgs.Empty);
             return;
         }
 
@@ -1106,6 +1120,8 @@ public partial class MyListItem : Grid, IMyRadio
         check.VerticalAlignment = VerticalAlignment.Center;
         check.RenderTransform = null;
         ApplyCheckedForeground();
+        if (Type == CheckType.CheckBox)
+            RefreshColor(this, EventArgs.Empty);
     }
 
     private string CheckedForegroundKey => IsCompact ? "ColorBrush3" : "ColorBrush2";
@@ -1295,7 +1311,7 @@ public partial class MyListItem : Grid, IMyRadio
         KeyModifiers modifiers = KeyModifiers.None,
         PointerReleasedEventArgs? pointerArgs = null)
     {
-        if (!IsEnabled)
+        if (!IsEffectivelyEnabled)
             return;
         LastClickKeyModifiers = modifiers;
         Click?.Invoke(this, pointerArgs);
@@ -1344,6 +1360,11 @@ public partial class MyListItem : Grid, IMyRadio
     }
 
     private void Button_MouseLeave(object? sender, PointerEventArgs e)
+    {
+        ResetPointerState();
+    }
+
+    internal void CancelPressState()
     {
         ResetPointerState();
     }
@@ -1399,7 +1420,8 @@ public partial class MyListItem : Grid, IMyRadio
 
     private void UpdateInteractivity()
     {
-        var interactive = IsEnabled && IsVisible && IsHitTestVisible && IsInteractiveItem;
+        var interactive =
+            IsEffectivelyEnabled && IsVisible && IsHitTestVisible && IsInteractiveItem;
 
         Focusable = interactive;
         IsTabStop = interactive;

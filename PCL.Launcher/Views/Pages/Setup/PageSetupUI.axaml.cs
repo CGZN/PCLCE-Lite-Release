@@ -10,7 +10,6 @@ using PCL.Core.App.Localization;
 using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Core.UI.Hints;
-using PCL.Core.Utils.Validate;
 using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Common;
@@ -20,7 +19,7 @@ using PCL.Views.Shell;
 namespace PCL.Views.Pages.Setup;
 
 /// <summary>
-/// 外观设置页：窗口透明度、深浅色模式、配色主题、字体、标题栏类型、背景、背景音乐、自定义主页与功能隐藏。 状态与配置写入由
+/// 外观设置页：窗口透明度、深浅色模式、配色主题、字体、标题栏类型、背景与功能隐藏。 状态与配置写入由
 /// <see cref="PageSetupUIViewModel" /> 承担；页面负责动态控件构建、文件选择与标题栏刷新。
 /// </summary>
 public partial class PageSetupUI : MyPageRight, ISetupResetPage
@@ -34,7 +33,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
     ];
 
     private readonly List<MyCheckBox> _hideChecks = [];
-    private readonly MyRadioBox[] _homepageRadios;
     private readonly MyRadioBox[] _logoTypeRadios;
     private bool _loaded;
     private bool _reloading;
@@ -47,7 +45,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         DataContext = ViewModel;
 
         _logoTypeRadios = [RadioLogoType0, RadioLogoType1, RadioLogoType2, RadioLogoType3];
-        _homepageRadios = [RadioCustomType0, RadioCustomType3, RadioCustomType1, RadioCustomType2];
 
         SliderLauncherOpacity.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatLauncherOpacityHint);
@@ -55,48 +52,16 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             new Func<object, object>(PageSetupUIViewModel.FormatBackgroundOpacityHint);
         SliderBackgroundBlur.getHintText =
             new Func<object, object>(PageSetupUIViewModel.FormatPixelHint);
-        SliderMusicVolume.getHintText =
-            new Func<object, object>(PageSetupUIViewModel.FormatMusicVolumeHint);
-
-        TextCustomNet.ValidateRules.Add(
-            new HttpValidator
-            {
-                AllowsNullOrEmpty = true
-            });
-        TextCustomNet.ValidatedTextChanged += (_, _) => WriteIfReady(() =>
-        {
-            Config.Preference.Homepage.CustomUrl = TextCustomNet.Text ?? string.Empty;
-            ViewModel.CustomNetText = TextCustomNet.Text ?? string.Empty;
-        });
 
         CheckLockWindowSize.Change += (_, _) => WriteIfReady(() =>
             Config.Preference.LockWindowSize = CheckLockWindowSize.Checked == true);
-        CheckShowLaunchingHint.Change += (_, _) => WriteIfReady(() =>
-            Config.Preference.ShowLaunchingHint = CheckShowLaunchingHint.Checked == true);
+        CheckShowHomepageTrivia.Change += (_, _) => WriteIfReady(() =>
+            Config.Preference.ShowHomepageTrivia = CheckShowHomepageTrivia.Checked == true);
         CheckBackgroundColorful.Change += (_, _) => WriteIfReady(() =>
             Config.Preference.Background.BackgroundColorful =
                 CheckBackgroundColorful.Checked == true);
         CheckLogoLeft.Change += (_, _) => WriteIfReady(() =>
             Config.Preference.TopBarLeftAlign = CheckLogoLeft.Checked == true);
-
-        CheckMusicRandom.Change += (_, _) => WriteIfReady(() =>
-            Config.Preference.Music.ShufflePlayback = CheckMusicRandom.Checked == true);
-        CheckMusicAuto.Change += (_, _) => WriteIfReady(() =>
-            Config.Preference.Music.StartOnStartup = CheckMusicAuto.Checked == true);
-        CheckMusicStart.Change += (_, _) => WriteIfReady(() =>
-        {
-            Config.Preference.Music.StartInGame = CheckMusicStart.Checked == true;
-            if (CheckMusicStart.Checked == true && CheckMusicStop.Checked == true)
-                CheckMusicStop.Checked = false;
-        });
-        CheckMusicStop.Change += (_, _) => WriteIfReady(() =>
-        {
-            Config.Preference.Music.StopInGame = CheckMusicStop.Checked == true;
-            if (CheckMusicStop.Checked == true && CheckMusicStart.Checked == true)
-                CheckMusicStart.Checked = false;
-        });
-        CheckMusicSMTC.Change += (_, _) => WriteIfReady(() =>
-            Config.Preference.Music.EnableSMTC = CheckMusicSMTC.Checked == true);
 
         foreach (var (index, radio) in _logoTypeRadios.Index())
             radio.Check += (_, _) => WriteIfReady(() =>
@@ -107,27 +72,8 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 RefreshTitleBar();
             });
 
-        foreach (var (index, radio) in _homepageRadios.Index())
-        {
-            var type = index switch
-            {
-                0 => 0,
-                1 => 3,
-                2 => 1,
-                _ => 2
-            };
-            radio.Check += (_, _) => WriteIfReady(() =>
-            {
-                if (!radio.Checked) return;
-                Config.Preference.Homepage.Type = type;
-                RefreshHomepagePanels();
-            });
-        }
-
         ComboUiFont.SelectionChanged += (_, _) =>
             WriteIfReady(() => Config.Preference.Font = ComboUiFont.SelectedFontTag);
-        ComboUiMotdFont.SelectionChanged += (_, _) =>
-            WriteIfReady(() => Config.Preference.MotdFont = ComboUiMotdFont.SelectedFontTag);
 
         BtnLogoChange.Click += (_, _) => OnChangeLogo();
         BtnLogoDelete.Click += (_, _) => OnDeleteLogo();
@@ -139,29 +85,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
             HintService.Show(Hints.Info(Lang.Text("Setup.Ui.Background.Refresh"), false));
         };
         BtnBackgroundClear.Click += async (_, _) => await ClearBackgroundAsync();
-        BtnMusicOpen.Click += (_, _) => OpenFolder(MusicFolder);
-        BtnMusicRefresh.Click += (_, _) =>
-        {
-            if (MediaService.Current is not { IsMusicAvailable: true } media)
-            {
-                HintService.Show(Hints.Error(Lang.Text("Music.Error.OperationFailed")));
-                RefreshMusicState();
-                return;
-            }
-
-            media.RefreshMusic(true);
-            RefreshMusicState();
-        };
-        BtnMusicClear.Click += async (_, _) => await ClearMusicAsync();
-        BtnCustomRefresh.Click += (_, _) =>
-        {
-            PageLaunchRight.Current?.ForceRefresh();
-            HintService.Show(Hints.Success(Lang.Text("Setup.Ui.Homepage.Refresh.Success")));
-        };
-        BtnCustomTutorial.Click += (_, _) =>
-            Basics.OpenPath("https://docs.pclc.cc/ce/customization/xaml-format");
-        BtnCustomFolder.Click += (_, _) => OpenFolder(Paths.Data);
-
         BuildHideGrid();
         BuildThemeColorItems();
 
@@ -201,7 +124,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         PanBack.ScrollToHome();
         if (_loaded) Reload();
         RefreshBackgroundState();
-        RefreshMusicState();
     }
 
     public override void OnNavigatedFrom()
@@ -215,33 +137,14 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         {
             ViewModel.Reload(Math.Max(1, ComboLightColor.ItemCount));
             CheckLockWindowSize.Checked = Config.Preference.LockWindowSize;
-            CheckShowLaunchingHint.Checked = Config.Preference.ShowLaunchingHint;
+            CheckShowHomepageTrivia.Checked = Config.Preference.ShowHomepageTrivia;
 
             ComboUiFont.SelectedFontTag = Config.Preference.Font;
-            ComboUiMotdFont.SelectedFontTag = Config.Preference.MotdFont;
 
             CheckBackgroundColorful.Checked = Config.Preference.Background.BackgroundColorful;
 
             CheckLogoLeft.Checked = Config.Preference.TopBarLeftAlign;
             _RefreshLogoRadios();
-
-            CheckMusicRandom.Checked = Config.Preference.Music.ShufflePlayback;
-            CheckMusicAuto.Checked = Config.Preference.Music.StartOnStartup;
-            CheckMusicStart.Checked = Config.Preference.Music.StartInGame;
-            CheckMusicStop.Checked = Config.Preference.Music.StopInGame;
-            CheckMusicSMTC.Checked = Config.Preference.Music.EnableSMTC;
-
-            var homepageType = Math.Clamp(Config.Preference.Homepage.Type, 0, 3);
-            var homepageIndex = homepageType switch
-            {
-                0 => 0,
-                3 => 1,
-                1 => 2,
-                _ => 3
-            };
-            _homepageRadios[homepageIndex].SetChecked(true, false);
-            TextCustomNet.Text = Config.Preference.Homepage.CustomUrl;
-            RefreshHomepagePanels();
 
             RefreshFeatureHideState();
             ReloadHideChecks();
@@ -252,7 +155,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         }
 
         RefreshBackgroundState();
-        RefreshMusicState();
     }
 
     private void WriteIfReady(Action action)
@@ -293,7 +195,7 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
 
     #endregion
 
-    #region 标题栏与主页
+    #region 标题栏
 
     private void RefreshLogoPanels()
     {
@@ -319,37 +221,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         }
 
         RefreshLogoPanels();
-    }
-
-    private void RefreshHomepagePanels()
-    {
-        var type = Config.Preference.Homepage.Type;
-        PanCustomLocal.IsVisible = type == 1;
-        PanCustomNet.IsVisible = type == 2;
-        PanCustomPreset.IsVisible = type == 3;
-
-        HintCustomMigrationWarn.IsVisible = type != 0;
-        var showHint = type is 1 or 2;
-        HintCustom.IsVisible = showHint;
-        HintCustomWarn.IsVisible = showHint && !States.Hint.UntrustedHomepage;
-        if (showHint)
-        {
-            HintCustom.SetLocalizedValue(
-                MyHint.TextProperty,
-                type == 1
-                    ? "Setup.Ui.Homepage.LocalFile.Hint"
-                    : "Setup.Ui.Homepage.NetUpdate.Hint");
-            CustomEventService.SetEventType(
-                HintCustom,
-                type == 2 ? EventType.OpenUrl : EventType.None);
-            CustomEventService.SetEventData(
-                HintCustom,
-                type == 2
-                    ? "https://github.com/PCL-Community/PCL-CE/discussions"
-                    : "");
-        }
-
-        CardCustom.TriggerForceResize();
     }
 
     private static void RefreshTitleBar()
@@ -429,69 +300,6 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
         finally
         {
             ViewModel.BackgroundClearEnabled = true;
-        }
-    }
-
-    #endregion
-
-    #region 背景音乐
-
-    private static string MusicFolder => Path.Combine(Paths.Data, "Musics");
-
-    private void RefreshMusicState()
-    {
-        try
-        {
-            var service = MediaService.Current;
-            var count = service?.MusicCount
-                ?? PageSetupUIViewModel.CountContentFiles(MusicFolder);
-            var hasMusic = count > 0;
-            var musicAvailable = !hasMusic || service?.IsMusicAvailable == true;
-            ViewModel.ApplyMusicState(hasMusic, count);
-            BtnMusicRefresh.IsEnabled = musicAvailable;
-            BtnMusicRefresh.SetLocalizedValue(
-                ToolTip.TipProperty,
-                musicAvailable
-                    ? "Setup.Ui.Music.Refresh.ToolTip"
-                    : "Setup.Ui.Music.Refresh.Unavailable");
-            ToolTip.SetShowOnDisabled(BtnMusicRefresh, true);
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(ex, "刷新背景音乐状态失败");
-        }
-    }
-
-    private async Task ClearMusicAsync()
-    {
-        ViewModel.MusicClearEnabled = false;
-        try
-        {
-            if (!await ViewModel.ConfirmMusicClearAsync()) return;
-            HintService.Show(Hints.Info(Lang.Text("Setup.Ui.Music.Deleting")));
-
-            MediaService.Current?.ClearMusic();
-            await Task.Run(() =>
-            {
-                if (Directory.Exists(MusicFolder))
-                    Directory.Delete(MusicFolder, true);
-                Directory.CreateDirectory(MusicFolder);
-            });
-            MediaService.Current?.RefreshMusic(false);
-            RefreshMusicState();
-            HintService.Show(Hints.Success(Lang.Text("Setup.Ui.Music.Delete.Success")));
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(
-                ex,
-                "清空背景音乐失败",
-                LauncherLogLevel.Msgbox,
-                userSummary: Lang.Text("Setup.Ui.Error.OperationFailed"));
-        }
-        finally
-        {
-            ViewModel.MusicClearEnabled = true;
         }
     }
 

@@ -54,7 +54,6 @@ public static partial class Config
     [ConfigGroup("Debug")] partial class DebugConfigGroup
     {
         [ConfigItem<bool>("SystemDebugMode", false)] public partial bool Enabled { get; set; }
-        [ConfigItem<int>("SystemDebugAnim", 9)] public partial int AnimationSpeed { get; set; }
         [ConfigItem<bool>("SystemDebugDelay", false)] public partial bool AddRandomDelay { get; set; }
         [ConfigItem<bool>("SystemDebugSkipCopy", false)] public partial bool DontCopy { get; set; }
 
@@ -100,16 +99,8 @@ public static partial class Config
     [ConfigGroup("Tool")] partial class ToolConfigGroup
     {
         [ConfigItem<bool>("ToolHelpChinese", true)] public partial bool AutoChangeLanguage { get; set; }
-        // [ConfigItem<int>("ToolUpdateAlpha", 0, ConfigSource.SharedEncrypt)] public partial int Alpha { get; set; }
         [ConfigItem<bool>("ToolUpdateRelease", false)] public partial bool ReleaseNotification { get; set; }
         [ConfigItem<bool>("ToolUpdateSnapshot", false)] public partial bool SnapshotNotification { get; set; }
-    }
-
-    /// <summary>
-    /// 更新配置。
-    /// </summary>
-    [ConfigGroup("Update")] partial class UpdateConfigGroup
-    {
     }
 
     /// <summary>
@@ -123,9 +114,9 @@ public static partial class Config
         [ConfigItem<bool>("UiLockWindowSize", false)] public partial bool LockWindowSize { get; set; }
 
         /// <summary>
-        /// 在启动游戏时显示你知道吗。
+        /// 在主页显示“你知道吗”。
         /// </summary>
-        [ConfigItem<bool>("UiShowLaunchingHint", true, ConfigSource.Local)] public partial bool ShowLaunchingHint { get; set; }
+        [ConfigItem<bool>("UiShowLaunchingHint", true, ConfigSource.Local)] public partial bool ShowHomepageTrivia { get; set; }
 
         /// <summary>
         /// 标题内容类型。
@@ -146,11 +137,6 @@ public static partial class Config
         /// 全局字体。
         /// </summary>
         [ConfigItem<string>("UiFont", "", ConfigSource.Local)] public partial string Font { get; set; }
-
-        /// <summary>
-        /// MOTD 字体。
-        /// </summary>
-        [ConfigItem<string>("UiMotdFont", "", ConfigSource.Local)] public partial string MotdFont { get; set; }
 
         /// <summary>
         /// 本地化配置。
@@ -220,62 +206,6 @@ public static partial class Config
             [ConfigItem<int>("UiBackgroundSuit", 0, ConfigSource.Local)] public partial int WallpaperSuitMode { get; set; }
         }
 
-        /// <summary>
-        /// 自定义主页。
-        /// </summary>
-        [ConfigGroup("Homepage")] partial class HomepageConfigGroup
-        {
-            /// <summary>
-            /// 主页来源类型。
-            /// </summary>
-            [ConfigItem<int>("UiCustomType", 0, ConfigSource.Local)] public partial int Type { get; set; }
-
-            /// <summary>
-            /// 预设选项。
-            /// </summary>
-            [ConfigItem<int>("UiCustomPreset", 0, ConfigSource.Local)] public partial int SelectedPreset { get; set; }
-
-            /// <summary>
-            /// 自定义 URL。
-            /// </summary>
-            [ConfigItem<string>("UiCustomNet", "", ConfigSource.Local)] public partial string CustomUrl { get; set; }
-        }
-
-        /// <summary>
-        /// 背景音乐。
-        /// </summary>
-        [ConfigGroup("Music")] partial class MusicConfigGroup
-        {
-            /// <summary>
-            /// 音量。
-            /// </summary>
-            [ConfigItem<int>("UiMusicVolume", 500, ConfigSource.Local)] public partial int Volume { get; set; }
-
-            /// <summary>
-            /// 启动游戏后自动暂停。
-            /// </summary>
-            [ConfigItem<bool>("UiMusicStop", false, ConfigSource.Local)] public partial bool StopInGame { get; set; }
-
-            /// <summary>
-            /// 启动游戏后自动开始播放。
-            /// </summary>
-            [ConfigItem<bool>("UiMusicStart", false, ConfigSource.Local)] public partial bool StartInGame { get; set; }
-
-            /// <summary>
-            /// 自动开始播放。
-            /// </summary>
-            [ConfigItem<bool>("UiMusicAuto", true, ConfigSource.Local)] public partial bool StartOnStartup { get; set; }
-
-            /// <summary>
-            /// 随机播放。
-            /// </summary>
-            [ConfigItem<bool>("UiMusicRandom", true, ConfigSource.Local)] public partial bool ShufflePlayback { get; set; }
-
-            /// <summary>
-            /// 启用 SMTC。
-            /// </summary>
-            [ConfigItem<bool>("UiMusicSMTC", true, ConfigSource.Local)] public partial bool EnableSMTC { get; set; }
-        }
 
         /// <summary>
         /// 功能隐藏。

@@ -117,7 +117,8 @@ public partial class PageComp : UserControl
             _categoryTags.Select(tag => new CompCategoryFilterTag(
                 tag.TextKey,
                 tag.Tag,
-                tag.IsIndented)));
+                tag.IsIndented,
+                tag.ToolTipKey)));
         if (IsInitialized) ApplyCategoryTags();
     }
 
@@ -231,7 +232,7 @@ public partial class PageComp : UserControl
                     return compItem;
                 })
                 {
-                    Height = 66d
+                    Height = MyCompItem.RowHeight
                 };
                 PanProjects.Children.Add(item);
             }
@@ -339,6 +340,8 @@ public partial class PageComp : UserControl
                 item,
                 ContentProperty,
                 () => option.Text);
+            if (option.ToolTipKey is not null)
+                item.SetLocalizedValue(ToolTip.TipProperty, option.ToolTipKey);
             if (!option.IsEnabled)
                 item.IsEnabled = false;
             else if (option.IsIndented)

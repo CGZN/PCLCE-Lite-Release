@@ -13,7 +13,7 @@ public class CustomEvent
 {
     private static readonly ConcurrentDictionary<string, byte> HelpOpening = new();
 
-    /// <summary>禁止自定义主页写入的高危设置黑名单</summary>
+    /// <summary>禁止自定义事件写入的高危设置黑名单</summary>
     private static readonly HashSet<string> SecuritySensitiveSettingKeys =
     [
         with(StringComparer.OrdinalIgnoreCase),
@@ -29,7 +29,6 @@ public class CustomEvent
         [EventType.ExecuteCommand] = _OpenFileOrCommand,
         [EventType.LaunchGame] = _LaunchGame,
         [EventType.CopyText] = _CopyText,
-        [EventType.RefreshHomepage] = _Refresh,
         [EventType.RefreshPage] = _Refresh,
         [EventType.DailyFortune] = _DailyFortune,
         [EventType.ClearTrash] = _ClearTrash,
@@ -338,7 +337,7 @@ public class CustomEvent
                 NotificationType.Success);
     }
 
-    /// <summary>打开帮助或自定义主页页面</summary>
+    /// <summary>打开帮助页面</summary>
     private static void _OpenHelp(string arg, EventType type)
     {
         var args = SplitArgs(arg);
@@ -481,7 +480,7 @@ public class CustomEvent
     /// <summary>安全确认对话框。已由用户勾选"不再询问"时跳过。</summary>
     private static async Task<bool> EventSafetyConfirmAsync(string message)
     {
-        if (States.Hint.HomepageCommand)
+        if (States.Hint.CustomEventCommandConfirmed)
             return true;
 
         var result = await DialogService.Instance.ShowAsync(
@@ -497,7 +496,7 @@ public class CustomEvent
         return result.Button switch
         {
             1 => true,
-            2 => States.Hint.HomepageCommand = true,
+            2 => States.Hint.CustomEventCommandConfirmed = true,
             _ => false
         };
     }

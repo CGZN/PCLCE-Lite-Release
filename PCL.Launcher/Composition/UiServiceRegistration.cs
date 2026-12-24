@@ -25,11 +25,9 @@ public static class UiServiceRegistration
         typeof(IAnnouncementUi),
         typeof(IAnnouncementActionHandler),
         typeof(IWatcherUi),
-        typeof(IMediaService),
         typeof(ICrashAnalysisService),
         typeof(ICompNavigationService),
         typeof(ICompUi),
-        typeof(ICompLocalUi),
         typeof(IMemorySettings),
         typeof(ILaunchUi),
         typeof(IProfileUi),
@@ -57,13 +55,9 @@ public static class UiServiceRegistration
         services.AddSingleton<IAnnouncementUi, AnnouncementUiBridge>();
         services.AddSingleton<IAnnouncementActionHandler, AnnouncementActionsBridge>();
         services.AddSingleton<IWatcherUi, WatcherUiBridge>();
-        services.AddSingleton<MediaServiceBridge>();
-        services.AddSingleton<IMediaService>(provider =>
-            provider.GetRequiredService<MediaServiceBridge>());
         services.AddSingleton<ICrashAnalysisService, CrashAnalysisBridge>();
         services.AddSingleton<ICompNavigationService, CompNavigationBridge>();
         services.AddSingleton<ICompUi, CompUiBridge>();
-        services.AddSingleton<ICompLocalUi, CompLocalUiBridge>();
         services.AddSingleton<IMemorySettings, MemorySettingsBridge>();
         services.AddSingleton<ILaunchUi, LaunchUiBridge>();
         services.AddSingleton<IProfileUi, ProfileUiBridge>();

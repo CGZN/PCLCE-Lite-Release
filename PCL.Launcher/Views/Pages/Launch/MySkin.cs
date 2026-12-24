@@ -64,6 +64,10 @@ public sealed class MySkin : Grid
                 Mode = BindingMode.OneWay
             });
 
+        Tooltip.SetFollowCursor(this, false);
+        ToolTip.SetPlacement(this, PlacementMode.Center);
+        ToolTip.SetHorizontalOffset(this, 2d);
+        ToolTip.SetVerticalOffset(this, -50d);
         Effect = _shadow;
         ApplyShadowColor();
         AttachedToVisualTree += (_, _) => ApplyShadowColor();

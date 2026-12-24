@@ -15,7 +15,7 @@ namespace PCL.Views.Pages.Launch;
 
 /// <summary>
 /// 启动页左栏：实例状态、账号区与启动按钮。 实例与账号状态、启动按钮状态机由 <see cref="PageLaunchLeftViewModel" /> 负责，
-/// 页面保留控件构建、登录子页切换动画、进度条与提示动画以及拖放交互。
+/// 页面保留控件构建、登录子页切换动画、进度条以及拖放交互。
 /// </summary>
 public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
 {
@@ -27,7 +27,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
     private readonly Grid _panInput;
     private readonly Grid _panLaunch;
     private readonly Grid _panLaunching;
-    private readonly Grid _panLaunchingHint;
     private readonly Grid _panLaunchingInfo;
     private readonly Grid _panLogin;
     private readonly Rectangle _progressFinished;
@@ -50,7 +49,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         _panLaunching = this.FindControl<Grid>("PanLaunching")!;
         _panLogin = this.FindControl<Grid>("PanLogin")!;
         _panLaunchingInfo = this.FindControl<Grid>("PanLaunchingInfo")!;
-        _panLaunchingHint = this.FindControl<Grid>("PanLaunchingHint")!;
         _btnLaunch = this.FindControl<MyButton>("BtnLaunch")!;
         _labVersion = this.FindControl<TextBlock>("LabVersion")!;
         _gridProgress = this.FindControl<Grid>("GridLaunchProgress")!;
@@ -63,11 +61,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         ActualThemeVariantChanged += (_, _) => RefreshProgressGradient();
         ThemeService.ColorModeChanged += (_, _) => RefreshProgressGradient();
         ThemeService.ColorThemeChanged += _ => RefreshProgressGradient();
-
-        this.FindControl<Border>("HintBorder")!.Clip = new CombinedGeometry(
-            GeometryCombineMode.Exclude,
-            new RectangleGeometry(new Rect(0d, 0d, 1000d, 1000d)),
-            new RectangleGeometry(new Rect(94d, 0d, 72d, 10d)));
 
         _labVersion.RenderTransformOrigin = new RelativePoint(0.5d, -0.2d, RelativeUnit.Relative);
         _labVersion.RenderTransform = new ScaleTransform(1d, 1d);
@@ -258,8 +251,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         ViewModel.BeginLaunching();
         _gridProgress.ColumnDefinitions[0].Width = new GridLength(0d, GridUnitType.Star);
         _gridProgress.ColumnDefinitions[1].Width = new GridLength(1d, GridUnitType.Star);
-        _panLaunchingHint.IsVisible = false;
-        _panLaunchingHint.Opacity = 0d;
         _panLaunchingInfo.Width = double.NaN;
         _panLaunchingInfo.Height = double.NaN;
 
@@ -269,19 +260,35 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
         _loadLaunching.State.LoadingState = LoadingState.Run;
         _panLaunching.IsVisible = true;
 
+        const int preflightDelay = 50;
         AnimationService.Run(
             new List<IAnimation>
             {
-                new OpacityAnimation(_panInput, -_panInput.Opacity, 110, ease: new FluentEaseIn()),
-                new ScaleTransformAnimation(_panInput, 1.2d - GetScale(_panInput).ScaleX, 160),
-                new OpacityAnimation(_panLaunching, 1d - _panLaunching.Opacity, 150, 100),
+                new OpacityAnimation(
+                    _panInput,
+                    -_panInput.Opacity,
+                    110,
+                    preflightDelay,
+                    new FluentEaseIn()),
+                new ScaleTransformAnimation(
+                    _panInput,
+                    1.2d - GetScale(_panInput).ScaleX,
+                    160,
+                    preflightDelay),
+                new OpacityAnimation(
+                    _panLaunching,
+                    1d - _panLaunching.Opacity,
+                    150,
+                    preflightDelay + 100),
                 new ScaleTransformAnimation(
                     _panLaunching,
                     1d - GetScale(_panLaunching).ScaleX,
                     500,
-                    100,
+                    preflightDelay + 100,
                     new BackEaseWithPowerOut(EasePower.Weak)),
-                new ActionAnimation(() => _panLaunching.IsHitTestVisible = true, 150)
+                new ActionAnimation(
+                    () => _panLaunching.IsHitTestVisible = true,
+                    preflightDelay + 150)
             },
             "Launch State Page");
     }
@@ -345,22 +352,6 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                         100)
                 },
                 "Launching Download");
-
-        var shouldShowHint = ViewModel.ShouldShowHint;
-        if (shouldShowHint != _panLaunchingHint.IsVisible)
-        {
-            if (shouldShowHint)
-                _panLaunchingHint.IsVisible = true;
-
-            AnimationService.Run(
-                new OpacityAnimation(
-                    _panLaunchingHint,
-                    (shouldShowHint ? 1d : 0d) - _panLaunchingHint.Opacity,
-                    100),
-                "Launching Hint");
-            if (!shouldShowHint)
-                _panLaunchingHint.IsVisible = false;
-        }
 
         var columns = _gridProgress.ColumnDefinitions;
         AnimationService.Run(

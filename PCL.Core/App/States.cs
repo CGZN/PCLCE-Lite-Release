@@ -60,14 +60,9 @@ public static partial class States
         [ConfigItem<bool>("HintUpdateMod", false)] public partial bool UpdateMod { get; set; }
 
         /// <summary>
-        /// 执行自定义主页内含命令提示。
+        /// 执行自定义事件内含命令前已确认不再询问。
         /// </summary>
-        [ConfigItem<bool>("HintCustomCommand", false)] public partial bool HomepageCommand { get; set; }
-
-        /// <summary>
-        /// 非信任主页警告。
-        /// </summary>
-        [ConfigItem<bool>("HintCustomWarn", false)] public partial bool UntrustedHomepage { get; set; }
+        [ConfigItem<bool>("HintCustomCommand", false)] public partial bool CustomEventCommandConfirmed { get; set; }
 
         /// <summary>
         /// 选择档案以启动游戏提示。
@@ -152,16 +147,6 @@ public static partial class States
     /// </summary>
     [ConfigGroup("UI")] partial class UiStatesGroup
     {
-        /// <summary>
-        /// 当前自定义主页 URL。
-        /// </summary>
-        [ConfigItem<string>("CacheSavedPageUrl", "")] public partial string SavedHomepageUrl { get; set; }
-
-        /// <summary>
-        /// 当前自定义主页版本。
-        /// </summary>
-        [ConfigItem<string>("CacheSavedPageVersion", "")] public partial string SavedHomepageVersion { get; set; }
-
         /// <summary>
         /// 窗口高度。
         /// </summary>

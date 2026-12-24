@@ -45,6 +45,7 @@ public sealed class BackgroundLayer
 
     private Bitmap? _bitmap;
     private ImageBrush? _imageBrush;
+    private CancellationTokenSource? _imageLoad;
 
     public BackgroundLayer(Panel formPan, Image image)
     {
@@ -73,9 +74,62 @@ public sealed class BackgroundLayer
         AnimateContentIn();
     }
 
+    /// <summary>在后台解码背景图片，加载期间界面保持可交互；新的加载请求会取消旧的请求。</summary>
+    private async Task RefreshImageAsync()
+    {
+        var previous = _imageLoad;
+        var cts = new CancellationTokenSource();
+        _imageLoad = cts;
+        if (previous is not null)
+        {
+            await previous.CancelAsync();
+            previous.Dispose();
+        }
+
+        try
+        {
+            var pictures = CollectPictures();
+            if (pictures.Count == 0)
+            {
+                ClearContent();
+                return;
+            }
+
+            foreach (var path in pictures.OrderBy(_ => Random.Shared.Next()))
+            {
+                cts.Token.ThrowIfCancellationRequested();
+                var bitmap = await Task.Run(() => DecodeImage(path), cts.Token);
+                if (cts.Token.IsCancellationRequested || bitmap is null)
+                {
+                    bitmap?.Dispose();
+                    continue;
+                }
+
+                ApplyImage(path, bitmap);
+                return;
+            }
+
+            ClearContent();
+            LogWrapper.Warn("UI", "背景内容目录中没有可用的图片");
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Warn("UI", $"刷新背景图片失败：{ex.Message}");
+        }
+        finally
+        {
+            if (ReferenceEquals(_imageLoad, cts)) _imageLoad = null;
+            cts.Dispose();
+        }
+    }
+
     /// <summary>停止当前背景并释放图片句柄，供“清空背景内容”删除文件前调用。</summary>
     public void Clear()
     {
+        _imageLoad?.Cancel();
         ClearContent();
     }
 
@@ -95,19 +149,7 @@ public sealed class BackgroundLayer
 
     public void RefreshImage()
     {
-        var pictures = CollectPictures();
-        if (pictures.Count == 0)
-        {
-            ClearContent();
-            return;
-        }
-
-        foreach (var path in pictures.OrderBy(_ => Random.Shared.Next()))
-            if (TryLoadImage(path))
-                return;
-
-        ClearContent();
-        LogWrapper.Warn("UI", "背景内容目录中没有可用的图片");
+        _ = RefreshImageAsync();
     }
 
     public void ApplyPresentation()
@@ -135,6 +177,7 @@ public sealed class BackgroundLayer
 
     public void Remove()
     {
+        _imageLoad?.Cancel();
         ThemeService.ColorModeChanged -= _OnThemeChanged;
         ThemeService.ColorThemeChanged -= _OnThemeChanged;
 
@@ -144,14 +187,24 @@ public sealed class BackgroundLayer
         _legacyImage.Source = null;
     }
 
-    private bool TryLoadImage(string path)
+    private static Bitmap? DecodeImage(string path)
     {
-        if (!File.Exists(path)) return false;
-
-        Bitmap? bitmap = null;
+        if (!File.Exists(path)) return null;
         try
         {
-            bitmap = new Bitmap(path);
+            return new Bitmap(path);
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug(ex, "UI", $"加载背景图片失败：{path}");
+            return null;
+        }
+    }
+
+    private void ApplyImage(string path, Bitmap bitmap)
+    {
+        try
+        {
             _surface.Background = null;
             _imageBrush = null;
             _bitmap?.Dispose();
@@ -161,16 +214,14 @@ public sealed class BackgroundLayer
             _surface.IsVisible = true;
             ApplySuitMode(Config.Preference.Background.WallpaperSuitMode);
             LogWrapper.Info("UI", $"已加载背景图片：{Path.GetFileName(path)}");
-            return true;
         }
         catch (Exception ex)
         {
             _surface.Background = null;
             _imageBrush = null;
             if (ReferenceEquals(_bitmap, bitmap)) _bitmap = null;
-            bitmap?.Dispose();
-            LogWrapper.Debug(ex, "UI", $"加载背景图片失败：{path}");
-            return false;
+            bitmap.Dispose();
+            LogWrapper.Debug(ex, "UI", $"应用背景图片失败：{path}");
         }
     }
 

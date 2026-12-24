@@ -11,7 +11,6 @@
 
     <!-- Application -->
 
-    <sys:String x:Key="Application.Animation.Error.OperationFailed">动画操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Application.Control.Error.OperationFailed">界面控件操作失败。请查看错误详情。</sys:String>
     <sys:String x:Key="Application.Control.Loading.Default">加载中...</sys:String>
     <sys:String x:Key="Application.Control.Loading.Failed">加载失败</sys:String>
@@ -59,7 +58,6 @@
     <sys:String x:Key="Common.Status.Success">成功！</sys:String>
     <sys:String x:Key="Common.Status.TaskSuccess">{0}成功！</sys:String>
 
-
     <!-- Main.Menu -->
 
     <sys:String x:Key="Main.Menu.Minimize">最小化</sys:String>
@@ -85,6 +83,7 @@
     <sys:String x:Key="Common.Action.OpenFolder">打开文件夹</sys:String>
     <sys:String x:Key="Common.Action.Overwrite">覆盖</sys:String>
     <sys:String x:Key="Common.Action.Refresh">刷新</sys:String>
+    <sys:String x:Key="Common.Action.Retry">重试</sys:String>
     <sys:String x:Key="Common.Action.Reset">重置</sys:String>
     <sys:String x:Key="Common.Action.Search">搜索</sys:String>
     <sys:String x:Key="Common.Action.UpdateLog">更新日志</sys:String>
@@ -482,9 +481,9 @@
     <sys:String x:Key="Download.Comp.Detail.FindingApplicableInstance">正在查找适合的游戏实例……</sys:String>
     <sys:String x:Key="Download.Comp.Detail.InputInstanceName">输入实例名称</sys:String>
     <sys:String x:Key="Download.Comp.Detail.InstallWorld">安装世界</sys:String>
-    <sys:String x:Key="Download.Comp.Detail.InstanceFilter">实例筛选：</sys:String>
+    <sys:String x:Key="Download.Comp.Detail.InstanceFilter">版本：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.KnownButton">我知道了</sys:String>
-    <sys:String x:Key="Download.Comp.Detail.LoaderFilter">模组加载器筛选：</sys:String>
+    <sys:String x:Key="Download.Comp.Detail.LoaderFilter">加载器：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.McMod">MC 百科</sys:String>
     <sys:String x:Key="Download.Comp.Detail.ModpackDownload">整合包下载</sys:String>
     <sys:String x:Key="Download.Comp.Detail.NoApplicableInstance">当前 MC 文件夹中没有找到适合此资源文件的实例！</sys:String>
@@ -825,10 +824,10 @@
     <sys:String x:Key="Event.Refresh.Success">已刷新！</sys:String>
     <sys:String x:Key="Event.Safety.ConfirmMessage">即将执行：{0}&#xA;请在确认没有安全隐患后再继续。</sys:String>
     <sys:String x:Key="Event.Safety.ContinueAlways">继续且今后不再要求确认</sys:String>
-    <sys:String x:Key="Event.Safety.DangerousSettingBlocked">自定义主页不能写入高危设置：{0}</sys:String>
+    <sys:String x:Key="Event.Safety.DangerousSettingBlocked">自定义事件不能写入高危设置：{0}</sys:String>
     <sys:String x:Key="Event.Safety.Title">执行确认</sys:String>
-    <sys:String x:Key="Event.Sanitize.UnknownTypeHint">[{0}] 是无法解析的 EventType，已从主页中移除。</sys:String>
-    <sys:String x:Key="Event.Sanitize.UnsupportedTypeHint">[{0}] 是不受支持的原版 PCL EventType，已从主页中移除。</sys:String>
+    <sys:String x:Key="Event.Sanitize.UnknownTypeHint">[{0}] 是无法解析的 EventType，已从页面中移除。</sys:String>
+    <sys:String x:Key="Event.Sanitize.UnsupportedTypeHint">[{0}] 是不受支持的原版 PCL EventType，已从页面中移除。</sys:String>
     <sys:String x:Key="Event.Setting.Written">已写入设置：{0} → {1}</sys:String>
     <sys:String x:Key="Event.Variable.Written">已写入变量：{0} → {1}</sys:String>
 
@@ -902,7 +901,7 @@
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles">如果想将额外的文件自动放到压缩包根目录中，可以将它们的路径写在下方。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles2">必须是完整路径。每行中，若以 \ 结尾则代表是文件夹，不以 \ 结尾则代表是文件。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncher">是否打包正式版 PCL CE，以便没有启动器的玩家安装整合包。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 个性化内容，例如功能隐藏设置、主页、背景音乐和图片等。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 个性化内容，例如功能隐藏设置和背景图片等。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ModifyRules">修改下方的规则以控制需要导出的内容。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth">如果你想要打包上传到 Modrinth，启用此项会生成完全符合 Modrinth 要求的整合包文件。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth2">由于 Modrinth 要求，只能从 CurseForge 下载的资源将无法联网下载，会被直接放入整合包中。</sys:String>
@@ -929,7 +928,7 @@
     <sys:String x:Key="Instance.Export.Option.Launcher">PCL CE 启动器程序</sys:String>
     <sys:String x:Key="Instance.Export.Option.Launcher.Desc">打包 PCL CE，以便没有启动器的玩家安装整合包</sys:String>
     <sys:String x:Key="Instance.Export.Option.LauncherCustom">PCL CE 个性化内容</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隐藏设置、主页、背景音乐和图片等</sys:String>
+    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隐藏设置和背景图片等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps">已绘制的地图</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps.Desc">地图类模组为现有的存档、服务器记录的地图、路标点等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Mod">模组</sys:String>
@@ -1309,7 +1308,6 @@
     <sys:String x:Key="Instance.Resource.Update.SuccessMultiple">已成功更新 {0} 个资源！</sys:String>
     <sys:String x:Key="Instance.Resource.Update.SuccessSingle">已成功更新 {0}！</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Task.DownloadFiles">下载新版资源文件</sys:String>
-    <sys:String x:Key="Instance.Resource.Update.Task.ReplaceFiles">替换旧版资源文件</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Task.Title">资源更新：{0}</sys:String>
     <sys:String x:Key="Instance.Resource.Update.WaitingForUpdate">正在更新资源</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Warning.Confirm">我已了解风险，继续更新</sys:String>
@@ -1449,10 +1447,6 @@
     <sys:String x:Key="Instance.Screenshot.OpenFolder">打开截图文件夹</sys:String>
     <sys:String x:Key="Instance.Screenshot.QuickActions">快捷操作</sys:String>
 
-    <!-- Instance.Server -->
-
-    <!-- Instance.Server.Card -->
-
     <!-- Instance.Setup -->
 
     <sys:String x:Key="Instance.Setup.Error.OperationFailed">实例设置操作失败。请查看错误详情。</sys:String>
@@ -1569,7 +1563,6 @@
     <sys:String x:Key="Launch.Account.Auth.Preset.LittleSkin">预设 - LittleSkin</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Register">注册账号</sys:String>
     <sys:String x:Key="Launch.Account.Auth.SelectServer">选择验证服务器</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.ServerLabel">验证服务器: {0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UseOAuth">»  使用 OAuth 登录</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»  使用密码登录</sys:String>
 
@@ -1618,7 +1611,6 @@
 
     <!-- Launch.Account.Profile -->
 
-    <sys:String x:Key="Launch.Account.Profile.ChangeAuthServerName">更改验证服务器名称</sys:String>
     <sys:String x:Key="Launch.Account.Profile.ChangeUuid">更改 UUID</sys:String>
     <sys:String x:Key="Launch.Account.Profile.CopyUuid">复制 UUID</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Create">新建档案</sys:String>
@@ -1691,22 +1683,6 @@
     <sys:String x:Key="Launch.Home.InstanceSettings">实例设置</sys:String>
     <sys:String x:Key="Launch.Home.SelectInstance">实例选择</sys:String>
     <sys:String x:Key="Launch.Home.VersionList.Loading">正在加载版本列表，请稍候</sys:String>
-
-    <!-- Launch.Homepage -->
-
-    <sys:String x:Key="Launch.Homepage.Error.Download">下载主页失败（{0}）</sys:String>
-    <sys:String x:Key="Launch.Homepage.Error.ExternalFile">读取外部文件失败：{0}</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Message">主页内容编写有误，请根据下列错误信息进行检查：&#xA;{0}</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Retry">重试</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Title">加载主页界面失败</sys:String>
-    <sys:String x:Key="Launch.Homepage.Loading">正在加载主页……</sys:String>
-    <sys:String x:Key="Launch.Homepage.InvalidXaml">主页内容不是有效的 XAML 或 AXAML。</sys:String>
-    <sys:String x:Key="Launch.Homepage.WpfMigrationToast">当前正在使用 WPF 自定义主页，显示可能存在问题。</sys:String>
-    <sys:String x:Key="Launch.Homepage.News.Loading">加载中……</sys:String>
-    <sys:String x:Key="Launch.Homepage.News.ViewDetail">查看详情</sys:String>
-    <sys:String x:Key="Launch.Homepage.Preset.EchoCave.Removed">回声洞 因为只有空壳因此已被移除，请前往设置选择其他预设主页</sys:String>
-    <sys:String x:Key="Launch.Homepage.SlowWarning">主页加载过于缓慢（花费了 {0} 秒），请向主页作者反馈此问题，或暂时停止使用该主页</sys:String>
-    <sys:String x:Key="Launch.Homepage.Task.Download">下载主页</sys:String>
 
     <!-- Launch.Skin -->
 
@@ -1813,16 +1789,6 @@
     <sys:String x:Key="Launch.Status.Trivia">你知道吗</sys:String>
     <sys:String x:Key="Launch.Status.Trivia.Placeholder">这是一段测试用的小提示文本，它应该足够长以让它有两行。</sys:String>
 
-    <!-- Link -->
-
-    <!-- Link.Lobby -->
-
-    <!-- Link.Mod -->
-
-    <!-- Link.Nat -->
-
-    <!-- Link.Nat.Type -->
-
     <!-- LogPage -->
 
     <sys:String x:Key="LogPage.Action.Clear">清空</sys:String>
@@ -1873,12 +1839,8 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">关闭 Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">任务管理</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">重启 PCL CE 以应用软件更新</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">重启 PCL CE 以应用软件更新 ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">功能隐藏设置已暂时关闭！</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Enabled">功能隐藏设置已重新开启！</sys:String>
-    <sys:String x:Key="Main.HomepageReset.Content">由于启动器更新，已重置主页预设。请重新前往 设置 - 个性化 选择预设</sys:String>
-    <sys:String x:Key="Main.HomepageReset.Title">主页预设已重置</sys:String>
     <sys:String x:Key="Main.ShutdownMinecraft.Success">已关闭运行中的 Minecraft！</sys:String>
     <sys:String x:Key="Main.SpecialVersion.CiHint">当前运行的 PCL CE 为 CI 自动构建版本。&#xA;该版本包含最新的漏洞修复、优化和新特性，但性能和稳定性较差，不适合日常使用和制作整合包。&#xA;&#xA;除非社区开发者要求或您自己想要这么做，否则请下载最新稳定版使用。</sys:String>
     <sys:String x:Key="Main.SpecialVersion.DebugHint">当前运行的 PCL CE 为 Debug 版本。&#xA;该版本仅适合开发者调试运行，可能会有严重的性能下降以及各种奇怪的网络问题。&#xA;&#xA;非开发者用户使用该版本造成的一切问题均不被社区支持，相关 issue 可能会被直接关闭。&#xA;除非您是开发者，否则请立即删除该版本，并下载最新稳定版使用。</sys:String>
@@ -1896,9 +1858,6 @@
     <sys:String x:Key="Main.Title.ResourceDownload">资源下载 - {0}</sys:String>
     <sys:String x:Key="Main.Title.SaveManagement">存档管理 - {0}</sys:String>
     <sys:String x:Key="Main.Title.TaskManager">任务管理</sys:String>
-    <sys:String x:Key="Main.UpdateLog.Empty">欢迎使用呀~</sys:String>
-    <sys:String x:Key="Main.UpdateLog.FullChangelog">完整更新日志</sys:String>
-    <sys:String x:Key="Main.UpdateLog.Title">PCL CE 已更新至 {0} {1}</sys:String>
 
     <!-- Main.FileDrag -->
 
@@ -1909,8 +1868,6 @@
     <sys:String x:Key="Main.FileDrag.NoInstance">请先选择一个可用的 Minecraft 实例！</sys:String>
     <sys:String x:Key="Main.FileDrag.FileNotFound">拖入的文件不存在：{0}</sys:String>
     <sys:String x:Key="Main.FileDrag.FileOnly">请拖入一个文件，而非文件夹！</sys:String>
-    <sys:String x:Key="Main.FileDrag.HomepageExists">已存在一个主页文件，是否要将它覆盖？</sys:String>
-    <sys:String x:Key="Main.FileDrag.HomepageLoaded">已加载主页自定义文件！</sys:String>
     <sys:String x:Key="Main.FileDrag.Imported">已导入 {0}</sys:String>
     <sys:String x:Key="Main.FileDrag.OverwriteTitle">覆盖确认</sys:String>
     <sys:String x:Key="Main.FileDrag.SameFileExists">已存在同名文件：{0}</sys:String>
@@ -2294,31 +2251,6 @@
     <sys:String x:Key="Minecraft.Launch.Stage.StartProcess">启动进程</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.WaitWindow">等待游戏窗口出现</sys:String>
 
-    <!-- Music -->
-
-    <sys:String x:Key="Music.Hint.Cleared">背景音乐已清除！</sys:String>
-    <sys:String x:Key="Music.Hint.Playing">正在播放：{0}</sys:String>
-    <sys:String x:Key="Music.Hint.Refreshed">背景音乐已刷新：{0}</sys:String>
-    <sys:String x:Key="Music.Hint.Replaying">重新播放：{0}</sys:String>
-    <sys:String x:Key="Music.ToolTip.Paused.Multiple">已暂停：{0}&#xA;左键恢复播放，右键播放下一曲。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Paused.Single">已暂停：{0}&#xA;左键恢复播放，右键重新从头播放。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Playing.Multiple">正在播放：{0}&#xA;左键暂停，右键播放下一曲。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Playing.Single">正在播放：{0}&#xA;左键暂停，右键重新从头播放。</sys:String>
-
-    <!-- Music.Error -->
-
-    <sys:String x:Key="Music.Error.DeviceBusy">音频设备正被其他程序占用。请关闭占用程序后重启 PCL CE，以恢复音乐功能。</sys:String>
-    <sys:String x:Key="Music.Error.DeviceChanged">音频设备已发生变化。请重启 PCL CE，以恢复音乐功能。</sys:String>
-    <sys:String x:Key="Music.Error.NoAvailable">没有可以播放的音乐！</sys:String>
-    <sys:String x:Key="Music.Error.NotDetected">未检测到可用的背景音乐！</sys:String>
-    <sys:String x:Key="Music.Error.NotStarted">音乐播放尚未开始！</sys:String>
-    <sys:String x:Key="Music.Error.OperationFailed">初始化或刷新背景音乐失败。请查看错误详情。</sys:String>
-    <sys:String x:Key="Music.Error.PlaybackFailed">无法播放 {0}。</sys:String>
-    <sys:String x:Key="Music.Error.PropertyChangeUnsupported">无法播放 {0}：PCL CE 不支持播放过程中变更音频属性的文件。</sys:String>
-    <sys:String x:Key="Music.Error.UnsupportedFormat">无法播放 {0}：PCL CE 可能不支持此格式，请转换为 .wav、.mp3 或 .flac。</sys:String>
-
-    <!-- Region -->
-
     <!-- Select -->
 
     <sys:String x:Key="Select.Error.OperationFailed">实例选择操作失败。请查看错误详情。</sys:String>
@@ -2519,14 +2451,6 @@
     <sys:String x:Key="Setup.About.SpecialThanks.OpenWebsite">打开网站</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.SponsorMirror">赞助镜像源</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Title">特别鸣谢</sys:String>
-
-    <!-- Setup.Feedback -->
-
-    <!-- Setup.Feedback.Status -->
-
-    <!-- Setup.GameLink -->
-
-    <!-- Setup.GameLink.NetworkTest -->
 
     <!-- Setup.GameManage -->
 
@@ -2770,7 +2694,7 @@
     <sys:String x:Key="Setup.Left.Reset.Launch.Message">是否要初始化 游戏-启动 页面的所有设置？该操作不可撤销。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Misc.Message">是否要初始化 启动器-杂项 页面的所有设置？该操作不可撤销。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Title">初始化确认</sys:String>
-    <sys:String x:Key="Setup.Left.Reset.Ui.Message">是否要初始化 启动器-个性化 页面的所有设置？该操作不可撤销。&#xA;（背景图片与音乐、主页等外部文件不会被删除）</sys:String>
+    <sys:String x:Key="Setup.Left.Reset.Ui.Message">是否要初始化 启动器-个性化 页面的所有设置？该操作不可撤销。&#xA;（背景图片等外部文件不会被删除）</sys:String>
 
     <!-- Setup.Left.Item -->
 
@@ -2809,7 +2733,6 @@
 
     <!-- Setup.Misc.Debug -->
 
-    <sys:String x:Key="Setup.Misc.Debug.AnimationSpeed">动画时间</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">添加延迟</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">在各个环节添加随机的延迟，拖慢加载速度，以测试部分功能是否正常运行。&#xA;这会严重影响启动器运行，若无特殊需要不建议开启。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">调试模式</sys:String>
@@ -2878,8 +2801,6 @@
     <sys:String x:Key="Setup.Ui.Error.TitleImageResizeInvalidFormat">调整标题栏图片失败。该图片文件可能并非标准格式。请使用画图打开并重新保存该文件后再试。</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Global">全局</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Global.ToolTip">全局默认字体</sys:String>
-    <sys:String x:Key="Setup.Ui.Font.Motd">MOTD</sys:String>
-    <sys:String x:Key="Setup.Ui.Font.Motd.ToolTip">格式化代码文本字体，用于服务器状态信息等内容</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Title">字体</sys:String>
     <sys:String x:Key="Setup.Ui.ImageFile.Filter">常用图片文件(*.png;*.jpg;*.gif;*.webp)|*.png;*.jpg;*.gif;*.webp</sys:String>
     <sys:String x:Key="Setup.Ui.ImageFile.SelectTitle">选择图片</sys:String>
@@ -2925,7 +2846,7 @@
     <sys:String x:Key="Setup.Ui.Basic.LockWindow">锁定启动器大小</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Opacity">不透明度</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Opacity2">不透明度</sys:String>
-    <sys:String x:Key="Setup.Ui.Basic.ShowTriviaHint">在启动游戏时显示"你知道吗"</sys:String>
+    <sys:String x:Key="Setup.Ui.Basic.ShowTriviaHint">在主页显示“你知道吗”</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Title">基础</sys:String>
 
     <!-- Setup.Ui.FeatureHide -->
@@ -2969,49 +2890,6 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">工具</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">个性化</sys:String>
 
-    <!-- Setup.Ui.Homepage -->
-
-    <sys:String x:Key="Setup.Ui.Homepage.Blank">空白</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.DownloadUrl">下载地址</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.GetMore">获取更多主页</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.GoToMarket">前往主页市场</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.HintReferToModSetup">内容见 ModSetup</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.LocalFile">读取本地文件</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.LocalFile.Hint">从 PCL 文件夹下的 Custom.axaml 或 Custom.xaml 读取主页内容。&#xA;你可以手动编辑该文件，向主页添加文本、图片、常用网站、快捷启动等功能。</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetUpdate">联网更新</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetUpdate.Hint">从指定网址联网获取主页内容。服主也可以用于动态更新服务器公告。&#xA;如果你制作了稳定运行的联网主页，可以点击这条提示投稿，若合格即可加入预设！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetWarning">请谨慎使用陌生人提供的主页，恶意代码可能会造成损害！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.MigrationWarning">PCL CE 已全面迁移至 Avalonia UI，请优先使用 AXAML 格式的主页文件。旧版 WPF XAML 自定义主页的支持有限，不建议继续使用，同时也建议主页作者尽快改用新的 AXAML 格式。</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.PresetLabel">主页预设</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Refresh">刷新主页</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Refresh.Success">已刷新主页！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Title">主页</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Tutorial">查看教程</sys:String>
-
-    <!-- Setup.Ui.Homepage.Preset -->
-
-    <sys:String x:Key="Setup.Ui.Homepage.Preset">预设</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Bangumi">[WPF] Bangumi 番剧主页（作者：wzyaeu）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.DailyModpack">[WPF] 每日整合包推荐（作者：wkea）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.EchoCave">回声洞 (已移除)</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.GitHub">[WPF] PCL GitHub 仪表盘（作者：Deep-Dark-Forest）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Magazine">杂志主页（作者：正源 Neclyon）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McNews">[WPF] Minecraft 新闻（作者：最亮的信标）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McOfficialFeed">Minecraft 官方信息流</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McSkin">[WPF] Minecraft 皮肤推荐（作者：wkea）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McUpdateSummary">[WPF] Minecraft 更新摘要（作者：pynickle，部分由 AI 生成）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.MinecraftKnowledge">[WPF] Minecraft 芝士站（作者：awaEric233）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.ModpackRecommendation">[WPF] 整合包推荐引擎（作者：CHMYGZ）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.NewsToday">[WPF] 今日新闻热点（作者：EYicheng）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenBmclapi">[WPF] OpenBMCLAPI 仪表盘 Lite（作者：Silverteal、Mxmilu666）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenMcim">OpenMCIM 仪表盘（作者：SALTWOOD）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclAnnouncement">[WPF] PCL CE 公告栏</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclManual">[WPF] PCL 新功能说明书（作者：WForst-Breeze）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclMarket">PCL 主页市场（作者：凌云）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclNews">PCL 新闻速报（作者：Joker2184）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.SimpleHomepage">简单主页（作者：MFn233）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Trivia">你知道吗？</sys:String>
-
     <!-- Setup.Ui.Logo -->
 
     <sys:String x:Key="Setup.Ui.Logo.ChangeImage">更改图片</sys:String>
@@ -3023,26 +2901,6 @@
     <sys:String x:Key="Setup.Ui.Logo.Text">文本</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.TextLabel">标题栏文本</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.Title">标题栏</sys:String>
-
-    <!-- Setup.Ui.Music -->
-
-    <sys:String x:Key="Setup.Ui.Music.AutoStart">打开启动器自动开始播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Clear">清空背景音乐</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Clear.Confirm.Message">即将删除背景音乐文件夹中的所有文件。&#xA;此操作不可撤销，是否确定？</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Delete.Success">背景音乐已删除！</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Deleting">正在删除背景音乐……</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">将背景音乐放到该文件夹，PCL CE 将会播放其中的所有音乐</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh">刷新背景音乐</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh.ToolTip">刷新播放列表，并播放列表中的音乐</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh.Unavailable">暂不可用</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Shuffle">随机播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Smtc">接入系统媒体传输控制 (SMTC) 控件</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">启用此选项后，可以使用系统控制中心和快捷键等控制 PCL CE 的媒体播放。&#xA;可以与 Lyricify Lite 或 FluentFlyout 等软件搭配使用。</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.StartInGame">游戏启动后自动开始播放，游戏退出后自动暂停播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.StopInGame">游戏启动后自动暂停播放，游戏退出后自动开始播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Title">背景音乐</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.TitleWithCount">背景音乐（{0} 首）</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Volume">音量</sys:String>
 
     <!-- Setup.Ui.Theme -->
 
@@ -3057,14 +2915,6 @@
     <sys:String x:Key="Setup.Ui.Theme.Light">浅色</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.LightColor">浅色配色</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Title">主题</sys:String>
-
-    <!-- Setup.Update -->
-
-    <!-- Setup.Update.Auto -->
-
-    <!-- Setup.Update.Channel -->
-
-    <!-- Setup.Update.Channel.Dev -->
 
     <!-- Speed -->
 
@@ -3218,8 +3068,6 @@
 
     <sys:String x:Key="Announcement.Service">PCL CE 服务</sys:String>
 
-    <!-- Update.Task -->
-
     <!-- Watcher -->
 
     <sys:String x:Key="Watcher.Crash.AbnormalExit">Minecraft 返回值异常，可能已崩溃</sys:String>
@@ -3271,10 +3119,6 @@
     <sys:String x:Key="Instance.Saves.Delete.ConfirmMessage">你确定要删除存档 {0} 吗？&#xA;该存档将被移至回收站。</sys:String>
     <sys:String x:Key="Instance.Saves.Delete.ConfirmPermanent">你确定要永久删除存档 {0} 吗？&#xA;当前系统或磁盘不支持回收站，删除后无法恢复！</sys:String>
     <sys:String x:Key="Instance.Saves.DeletedPermanent">已永久删除</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Error.Missing">自定义主页文件不存在</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Source">来源</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Title">自定义主页</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Unsupported">暂不支持此主页</sys:String>
     <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">当前账户不支持修改名称</sys:String>
     <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">当前账户不支持更换皮肤</sys:String>
     <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">回收站不可用，将永久删除</sys:String>

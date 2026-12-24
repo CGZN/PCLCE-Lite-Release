@@ -7,11 +7,11 @@ namespace PCL.UI.Controls;
 /// <summary>
 ///     反馈类控件（MyHint / MyToast / MyLoading，AN-3c）共用的动画辅助。
 ///     与按钮族保持同一套判断：控件已加载、存在 TopLevel、页面切换未抑制动画，
-///     且 <c>Config.Debug.AnimationSpeed != 0</c>；关闭动画时调用方直接落到终值。
+///     且 <see cref="AnimationService.Speed" /> &gt; 0；关闭动画时调用方直接落到终值。
 /// </summary>
 internal static class FeedbackAnimation
 {
-    /// <summary>动画总开关，与 <see cref="AnimationService" /> 使用同一份配置。</summary>
+    /// <summary>动画总开关。</summary>
     internal static bool IsEnabled => AnimationService.IsEnabled;
 
     /// <summary>控件当前是否适合播放动画。</summary>

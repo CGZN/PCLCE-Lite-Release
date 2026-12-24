@@ -7,7 +7,7 @@ namespace PCL.UI.Controls;
 /// <summary>
 ///     背景色可平滑过渡的面板。
 ///     主题切换时通过 <c>ColorAnimation</c> 在 300ms 内过渡背景色；
-///     动画关闭（<c>Config.Debug.AnimationSpeed = 0</c>）时直接赋终值。
+///     动画关闭（<see cref="AnimationService.Speed" /> &lt;= 0）时直接赋终值。
 /// </summary>
 public class AnimatedBackgroundGrid : Grid
 {
@@ -73,14 +73,10 @@ public class AnimatedBackgroundGrid : Grid
 
     private void OnBackgroundBrushChanged(SolidColorBrush? brush)
     {
-        if (brush is null)
+        if (brush is null || !IsVisible || !FeedbackAnimation.CanAnimate(this))
         {
-            AnimatableBrush = null;
-            return;
-        }
-
-        if (!IsLoaded || !IsVisible || !FeedbackAnimation.CanAnimate(this))
-        {
+            AnimationService.CancelAnimationByName(AnimationKey);
+            IsAnimating = false;
             AnimatableBrush = brush;
             return;
         }

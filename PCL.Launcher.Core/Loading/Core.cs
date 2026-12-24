@@ -18,8 +18,8 @@ public static partial class Loading
 
     public static void LoaderTaskbarAdd<T>(LoaderCombo<T> loader)
     {
-        LoadingUi.Current?.TaskAdded(loader);
         loaderTaskbar.Add(loader);
+        LoadingUi.Current?.TaskAdded(loader);
         LauncherCommon.Log($"[Taskbar] {loader.name} 已加入任务列表");
     }
 

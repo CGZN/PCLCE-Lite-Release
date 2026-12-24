@@ -11,7 +11,6 @@
 
     <!-- Application -->
 
-    <sys:String x:Key="Application.Animation.Error.OperationFailed">動畫操作失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Application.Control.Error.OperationFailed">介面控制項操作失敗。請檢視錯誤詳情。</sys:String>
     <sys:String x:Key="Application.Control.Loading.Default">載入中……</sys:String>
     <sys:String x:Key="Application.Control.Loading.Failed">載入失敗</sys:String>
@@ -59,7 +58,6 @@
     <sys:String x:Key="Common.Status.Success">成功！</sys:String>
     <sys:String x:Key="Common.Status.TaskSuccess">{0}成功！</sys:String>
 
-
     <!-- Main.Menu -->
 
     <sys:String x:Key="Main.Menu.Minimize">最小化</sys:String>
@@ -85,6 +83,7 @@
     <sys:String x:Key="Common.Action.OpenFolder">開啟資料夾</sys:String>
     <sys:String x:Key="Common.Action.Overwrite">覆蓋</sys:String>
     <sys:String x:Key="Common.Action.Refresh">重新整理</sys:String>
+    <sys:String x:Key="Common.Action.Retry">重試</sys:String>
     <sys:String x:Key="Common.Action.Reset">重設</sys:String>
     <sys:String x:Key="Common.Action.Search">搜尋</sys:String>
     <sys:String x:Key="Common.Action.UpdateLog">更新紀錄</sys:String>
@@ -440,9 +439,9 @@
     <sys:String x:Key="Download.Comp.Detail.FindingApplicableInstance">正在查詢適合的遊戲實例……</sys:String>
     <sys:String x:Key="Download.Comp.Detail.InputInstanceName">輸入實例名稱</sys:String>
     <sys:String x:Key="Download.Comp.Detail.InstallWorld">安裝世界</sys:String>
-    <sys:String x:Key="Download.Comp.Detail.InstanceFilter">實例篩選：</sys:String>
+    <sys:String x:Key="Download.Comp.Detail.InstanceFilter">版本：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.KnownButton">我知道了</sys:String>
-    <sys:String x:Key="Download.Comp.Detail.LoaderFilter">模組載入器篩選：</sys:String>
+    <sys:String x:Key="Download.Comp.Detail.LoaderFilter">載入器：</sys:String>
     <sys:String x:Key="Download.Comp.Detail.McMod">MC 百科</sys:String>
     <sys:String x:Key="Download.Comp.Detail.ModpackDownload">模組包下載</sys:String>
     <sys:String x:Key="Download.Comp.Detail.NoApplicableInstance">目前 Minecraft 資料夾中沒有找到適合此資源檔案的實例！</sys:String>
@@ -786,10 +785,10 @@
     <sys:String x:Key="Event.Refresh.Success">已重新整理！</sys:String>
     <sys:String x:Key="Event.Safety.ConfirmMessage">即將執行：{0}&#xA;請在確認沒有安全隱患後再繼續。</sys:String>
     <sys:String x:Key="Event.Safety.ContinueAlways">繼續且今後不再要求確認</sys:String>
-    <sys:String x:Key="Event.Safety.DangerousSettingBlocked">自訂首頁不能寫入高危設定：{0}</sys:String>
+    <sys:String x:Key="Event.Safety.DangerousSettingBlocked">自訂事件不能寫入高危設定：{0}</sys:String>
     <sys:String x:Key="Event.Safety.Title">執行確認</sys:String>
-    <sys:String x:Key="Event.Sanitize.UnknownTypeHint">[{0}] 是無法解析的 EventType，已從首頁中移除。</sys:String>
-    <sys:String x:Key="Event.Sanitize.UnsupportedTypeHint">[{0}] 是不受支援的原版 PCL EventType，已從首頁中移除。</sys:String>
+    <sys:String x:Key="Event.Sanitize.UnknownTypeHint">[{0}] 是無法解析的 EventType，已從頁面中移除。</sys:String>
+    <sys:String x:Key="Event.Sanitize.UnsupportedTypeHint">[{0}] 是不受支援的原版 PCL EventType，已從頁面中移除。</sys:String>
     <sys:String x:Key="Event.Setting.Written">已寫入設定：{0} → {1}</sys:String>
     <sys:String x:Key="Event.Variable.Written">已寫入變數：{0} → {1}</sys:String>
 
@@ -863,7 +862,7 @@
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles">如果想將額外的檔案自動放到壓縮檔根目錄中，可以將它們的路徑寫在下方。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ExtraFiles2">必須是完整路徑。每行中，若以 \ 結尾則代表是資料夾，不以 \ 結尾則代表是檔案。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncher">是否打包正式版 PCL CE，以便沒有啟動器的玩家安裝模組包。</sys:String>
-    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 個性化內容，例如功能隱藏設定、首頁、背景音樂和圖片等。</sys:String>
+    <sys:String x:Key="Instance.Export.Config.Comment.IncludeLauncherCustom">是否打包 PCL CE 個性化內容，例如功能隱藏設定和背景圖片等。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.ModifyRules">修改下方的規則以控制需要匯出的內容。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth">如果你想要打包上傳到 Modrinth，啟用此項會生成完全符合 Modrinth 要求的模組包檔案。</sys:String>
     <sys:String x:Key="Instance.Export.Config.Comment.Modrinth2">由於 Modrinth 要求，只能從 CurseForge 下載的資源將無法連線下載，會被直接放入模組包中。</sys:String>
@@ -890,7 +889,7 @@
     <sys:String x:Key="Instance.Export.Option.Launcher">PCL CE 啟動器程式</sys:String>
     <sys:String x:Key="Instance.Export.Option.Launcher.Desc">打包 PCL CE，以便沒有啟動器的玩家安裝模組包</sys:String>
     <sys:String x:Key="Instance.Export.Option.LauncherCustom">PCL CE 個性化內容</sys:String>
-    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隱藏設定、首頁、背景音樂和圖片等</sys:String>
+    <sys:String x:Key="Instance.Export.Option.LauncherCustom.Desc">功能隱藏設定和背景圖片等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps">已繪製的地圖</sys:String>
     <sys:String x:Key="Instance.Export.Option.Maps.Desc">地圖類模組為現有的存檔、伺服器紀錄的地圖、路標點等</sys:String>
     <sys:String x:Key="Instance.Export.Option.Mod">模組</sys:String>
@@ -1267,7 +1266,6 @@
     <sys:String x:Key="Instance.Resource.Update.SuccessMultiple">已成功更新 {0} 個資源！</sys:String>
     <sys:String x:Key="Instance.Resource.Update.SuccessSingle">已成功更新 {0}！</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Task.DownloadFiles">下載新版資源檔案</sys:String>
-    <sys:String x:Key="Instance.Resource.Update.Task.ReplaceFiles">取代舊版資源檔案</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Task.Title">資源更新：{0}</sys:String>
     <sys:String x:Key="Instance.Resource.Update.WaitingForUpdate">正在更新資源</sys:String>
     <sys:String x:Key="Instance.Resource.Update.Warning.Confirm">我已了解風險，繼續更新</sys:String>
@@ -1407,10 +1405,6 @@
     <sys:String x:Key="Instance.Screenshot.OpenFolder">開啟截圖資料夾</sys:String>
     <sys:String x:Key="Instance.Screenshot.QuickActions">快捷操作</sys:String>
 
-    <!-- Instance.Server -->
-
-    <!-- Instance.Server.Card -->
-
     <!-- Instance.Setup -->
 
     <sys:String x:Key="Instance.Setup.Error.OperationFailed">實例設定操作失敗。請檢視錯誤詳情。</sys:String>
@@ -1520,7 +1514,6 @@
     <sys:String x:Key="Launch.Account.Auth.Password">密碼</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Preset.LittleSkin">預設 - LittleSkin</sys:String>
     <sys:String x:Key="Launch.Account.Auth.Register">註冊帳戶</sys:String>
-    <sys:String x:Key="Launch.Account.Auth.ServerLabel">驗證伺服器: {0}</sys:String>
     <sys:String x:Key="Launch.Account.Auth.SelectServer">選擇驗證伺服器</sys:String>
     <sys:String x:Key="Launch.Account.Auth.OAuthLogin">開始 OAuth 登入</sys:String>
     <sys:String x:Key="Launch.Account.Auth.UsePassword">»   使用密碼登入</sys:String>
@@ -1571,7 +1564,6 @@
 
     <!-- Launch.Account.Profile -->
 
-    <sys:String x:Key="Launch.Account.Profile.ChangeAuthServerName">更改驗證伺服器名稱</sys:String>
     <sys:String x:Key="Launch.Account.Profile.ChangeUuid">更改 UUID</sys:String>
     <sys:String x:Key="Launch.Account.Profile.CopyUuid">複製 UUID</sys:String>
     <sys:String x:Key="Launch.Account.Profile.Create">建立檔案</sys:String>
@@ -1644,22 +1636,6 @@
     <sys:String x:Key="Launch.Home.InstanceSettings">實例設定</sys:String>
     <sys:String x:Key="Launch.Home.SelectInstance">實例選擇</sys:String>
     <sys:String x:Key="Launch.Home.VersionList.Loading">正在載入版本清單，請稍候</sys:String>
-
-    <!-- Launch.Homepage -->
-
-    <sys:String x:Key="Launch.Homepage.Error.Download">下載首頁失敗（{0}）</sys:String>
-    <sys:String x:Key="Launch.Homepage.Error.ExternalFile">讀取外部檔案失敗：{0}</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Message">首頁內容編寫有誤，請根據下列錯誤資訊進行檢查：&#xA;{0}</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Retry">重試</sys:String>
-    <sys:String x:Key="Launch.Homepage.LoadFailed.Title">載入首頁介面失敗</sys:String>
-    <sys:String x:Key="Launch.Homepage.Loading">正在載入首頁……</sys:String>
-    <sys:String x:Key="Launch.Homepage.InvalidXaml">首頁內容不是有效的 XAML 或 AXAML。</sys:String>
-    <sys:String x:Key="Launch.Homepage.WpfMigrationToast">目前正在使用 WPF 自訂首頁，顯示可能會有問題。</sys:String>
-    <sys:String x:Key="Launch.Homepage.News.Loading">載入中……</sys:String>
-    <sys:String x:Key="Launch.Homepage.News.ViewDetail">檢視詳情</sys:String>
-    <sys:String x:Key="Launch.Homepage.Preset.EchoCave.Removed">回聲洞 因為只有空殼因此已被移除，請前往設定選擇其他預設首頁</sys:String>
-    <sys:String x:Key="Launch.Homepage.SlowWarning">首頁載入過於緩慢（花費了 {0} 秒），請向首頁作者回饋此問題，或暫時停止使用該首頁</sys:String>
-    <sys:String x:Key="Launch.Homepage.Task.Download">下載首頁</sys:String>
 
     <!-- Launch.Skin -->
 
@@ -1763,16 +1739,6 @@
     <sys:String x:Key="Launch.Status.Trivia">你知道嗎</sys:String>
     <sys:String x:Key="Launch.Status.Trivia.Placeholder">這是一段測試用的小提示文字，它應該足夠長以讓它有兩行。</sys:String>
 
-    <!-- Link -->
-
-    <!-- Link.Lobby -->
-
-    <!-- Link.Mod -->
-
-    <!-- Link.Nat -->
-
-    <!-- Link.Nat.Type -->
-
     <!-- LogPage -->
 
     <sys:String x:Key="LogPage.Action.Clear">清空</sys:String>
@@ -1819,8 +1785,6 @@
     <sys:String x:Key="Main.Extra.GiveUp.ToolTip">投降</sys:String>
     <sys:String x:Key="Main.Extra.ShutdownMinecraft.ToolTip">關閉 Minecraft</sys:String>
     <sys:String x:Key="Main.Extra.TaskManager.ToolTip">任務管理</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTip">重啟 PCL CE 以應用軟體更新</sys:String>
-    <sys:String x:Key="Main.Extra.UpdateRestart.ToolTipWithVersion">重啟 PCL CE 以應用軟體更新 ({0} → {1})</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Disabled">功能隱藏設定已暫時關閉！</sys:String>
     <sys:String x:Key="Main.HiddenFeature.Enabled">功能隱藏設定已重新開啟！</sys:String>
     <sys:String x:Key="Main.ShutdownMinecraft.Success">已關閉執行中的 Minecraft！</sys:String>
@@ -1840,11 +1804,6 @@
     <sys:String x:Key="Main.Title.ResourceDownload">資源下載 - {0}</sys:String>
     <sys:String x:Key="Main.Title.SaveManagement">存檔管理 - {0}</sys:String>
     <sys:String x:Key="Main.Title.TaskManager">任務管理</sys:String>
-    <sys:String x:Key="Main.UpdateLog.Empty">歡迎使用呀~</sys:String>
-    <sys:String x:Key="Main.UpdateLog.FullChangelog">完整更新紀錄</sys:String>
-    <sys:String x:Key="Main.UpdateLog.Title">PCL CE 已更新至 {0} {1}</sys:String>
-    <sys:String x:Key="Main.HomepageReset.Title">首頁預設已重設</sys:String>
-    <sys:String x:Key="Main.HomepageReset.Content">由於啟動器更新，已重設首頁預設。請重新前往 設定 - 個性化 選擇預設</sys:String>
 
     <!-- Main.FileDrag -->
 
@@ -1855,8 +1814,6 @@
     <sys:String x:Key="Main.FileDrag.NoInstance">請先選擇一個可用的 Minecraft 執行個體！</sys:String>
     <sys:String x:Key="Main.FileDrag.FileNotFound">拖入的檔案不存在：{0}</sys:String>
     <sys:String x:Key="Main.FileDrag.FileOnly">請拖入一個檔案，而非資料夾！</sys:String>
-    <sys:String x:Key="Main.FileDrag.HomepageExists">已存在一個首頁檔案，是否要將它覆蓋？</sys:String>
-    <sys:String x:Key="Main.FileDrag.HomepageLoaded">已載入首頁自訂檔案！</sys:String>
     <sys:String x:Key="Main.FileDrag.Imported">已匯入 {0}</sys:String>
     <sys:String x:Key="Main.FileDrag.OverwriteTitle">覆蓋確認</sys:String>
     <sys:String x:Key="Main.FileDrag.SameFileExists">已存在同名檔案：{0}</sys:String>
@@ -2240,29 +2197,6 @@
     <sys:String x:Key="Minecraft.Launch.Stage.StartProcess">啟動處理程式</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.WaitWindow">等待遊戲視窗出現</sys:String>
 
-    <!-- Music -->
-
-    <sys:String x:Key="Music.Hint.Cleared">背景音樂已清除！</sys:String>
-    <sys:String x:Key="Music.Hint.Playing">正在播放：{0}</sys:String>
-    <sys:String x:Key="Music.Hint.Refreshed">背景音樂已重新整理：{0}</sys:String>
-    <sys:String x:Key="Music.Hint.Replaying">重新播放：{0}</sys:String>
-    <sys:String x:Key="Music.ToolTip.Paused.Multiple">已暫停：{0}&#xA;左鍵復原播放，右鍵播放下一曲。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Paused.Single">已暫停：{0}&#xA;左鍵復原播放，右鍵重新從頭播放。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Playing.Multiple">正在播放：{0}&#xA;左鍵暫停，右鍵播放下一曲。</sys:String>
-    <sys:String x:Key="Music.ToolTip.Playing.Single">正在播放：{0}&#xA;左鍵暫停，右鍵重新從頭播放。</sys:String>
-
-    <!-- Music.Error -->
-
-    <sys:String x:Key="Music.Error.DeviceBusy">音訊裝置正被其他程式佔用。請關閉佔用程式後重啟 PCL CE，以復原音樂功能。</sys:String>
-    <sys:String x:Key="Music.Error.DeviceChanged">音訊裝置已發生變化。請重啟 PCL CE，以復原音樂功能。</sys:String>
-    <sys:String x:Key="Music.Error.NoAvailable">沒有可以播放的音樂！</sys:String>
-    <sys:String x:Key="Music.Error.NotDetected">未偵測到可用的背景音樂！</sys:String>
-    <sys:String x:Key="Music.Error.NotStarted">音樂播放尚未開始！</sys:String>
-    <sys:String x:Key="Music.Error.OperationFailed">初始化或重新整理背景音樂失敗。請檢視錯誤詳情。</sys:String>
-    <sys:String x:Key="Music.Error.PlaybackFailed">無法播放 {0}。</sys:String>
-    <sys:String x:Key="Music.Error.PropertyChangeUnsupported">無法播放 {0}：PCL CE 不支援播放過程中變更音訊屬性的檔案。</sys:String>
-    <sys:String x:Key="Music.Error.UnsupportedFormat">無法播放 {0}：PCL CE 可能不支援此格式，請轉換為 .wav、.mp3 或 .flac。</sys:String>
-
     <!-- Select -->
 
     <sys:String x:Key="Select.Error.OperationFailed">實例選擇操作失敗。請檢視錯誤詳情。</sys:String>
@@ -2463,14 +2397,6 @@
     <sys:String x:Key="Setup.About.SpecialThanks.OpenWebsite">開啟網站</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.SponsorMirror">贊助鏡像來源</sys:String>
     <sys:String x:Key="Setup.About.SpecialThanks.Title">特別鳴謝</sys:String>
-
-    <!-- Setup.Feedback -->
-
-    <!-- Setup.Feedback.Status -->
-
-    <!-- Setup.GameLink -->
-
-    <!-- Setup.GameLink.NetworkTest -->
 
     <!-- Setup.GameManage -->
 
@@ -2705,7 +2631,7 @@
     <sys:String x:Key="Setup.Left.Reset.Launch.Message">是否要初始化 遊戲-啟動 頁面的所有設定？該操作不可復原。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Misc.Message">是否要初始化 啟動器-雜項 頁面的所有設定？該操作不可復原。</sys:String>
     <sys:String x:Key="Setup.Left.Reset.Title">初始化確認</sys:String>
-    <sys:String x:Key="Setup.Left.Reset.Ui.Message">是否要初始化 啟動器-個性化 頁面的所有設定？該操作不可復原。&#xA;（背景圖片與音樂、首頁等外部檔案不會被刪除）</sys:String>
+    <sys:String x:Key="Setup.Left.Reset.Ui.Message">是否要初始化 啟動器-個性化 頁面的所有設定？該操作不可復原。&#xA;（背景圖片等外部檔案不會被刪除）</sys:String>
 
     <!-- Setup.Left.Item -->
 
@@ -2744,7 +2670,6 @@
 
     <!-- Setup.Misc.Debug -->
 
-    <sys:String x:Key="Setup.Misc.Debug.AnimationSpeed">動畫時間</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay">新增延遲</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Delay.ToolTip">在各個環節新增隨機的延遲，拖慢載入速度，以測試部分功能是否正常執行。&#xA;這會嚴重影響啟動器執行，若無特殊需要不建議開啟。</sys:String>
     <sys:String x:Key="Setup.Misc.Debug.Mode">除錯模式</sys:String>
@@ -2813,8 +2738,6 @@
     <sys:String x:Key="Setup.Ui.Error.TitleImageResizeInvalidFormat">調整標題列圖片失敗。該圖片檔案可能並非標準格式。請使用小畫家開啟並重新儲存該檔案後再試。</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Global">全域</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Global.ToolTip">全域預設字型</sys:String>
-    <sys:String x:Key="Setup.Ui.Font.Motd">MOTD</sys:String>
-    <sys:String x:Key="Setup.Ui.Font.Motd.ToolTip">格式化程式碼文字字型，用於伺服器狀態資訊等內容</sys:String>
     <sys:String x:Key="Setup.Ui.Font.Title">字型</sys:String>
     <sys:String x:Key="Setup.Ui.ImageFile.Filter">常用圖片檔案(*.png;*.jpg;*.gif;*.webp)|*.png;*.jpg;*.gif;*.webp</sys:String>
     <sys:String x:Key="Setup.Ui.ImageFile.SelectTitle">選擇圖片</sys:String>
@@ -2860,7 +2783,7 @@
     <sys:String x:Key="Setup.Ui.Basic.LockWindow">鎖定啟動器大小</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Opacity">不透明度</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Opacity2">不透明度</sys:String>
-    <sys:String x:Key="Setup.Ui.Basic.ShowTriviaHint">在啟動遊戲時顯示"你知道嗎"</sys:String>
+    <sys:String x:Key="Setup.Ui.Basic.ShowTriviaHint">在主頁顯示“你知道嗎”</sys:String>
     <sys:String x:Key="Setup.Ui.Basic.Title">基礎</sys:String>
 
     <!-- Setup.Ui.FeatureHide -->
@@ -2904,49 +2827,6 @@
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Tools">工具</sys:String>
     <sys:String x:Key="Setup.Ui.FeatureHide.Item.Ui">個人化</sys:String>
 
-    <!-- Setup.Ui.Homepage -->
-
-    <sys:String x:Key="Setup.Ui.Homepage.Blank">空白</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.DownloadUrl">下載連結</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.GetMore">取得更多首頁</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.GoToMarket">前往首頁市場</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.HintReferToModSetup">內容見 ModSetup</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.LocalFile">存取本機檔案</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.LocalFile.Hint">從 PCL 資料夾下的 Custom.axaml 或 Custom.xaml 存取首頁內容。&#xA;你可以手動編輯該檔案，向首頁新增文字、圖片、常用網站、快速啟動等功能。</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetUpdate">連線更新</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetUpdate.Hint">從指定網址連網取得首頁內容。伺服器管理員也可以用於動態更新伺服器公告。&#xA;如果你製作了穩定執行的連網首頁，可以點擊這條提示投稿，若合格即可加入預設！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.NetWarning">請謹慎使用陌生人提供的首頁，惡意程式碼可能會造成損害！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.MigrationWarning">PCL CE 已全面遷移至 Avalonia UI，請優先使用 AXAML 格式的首頁文件。舊版 WPF XAML 自訂首頁的支援有限，不建議繼續使用，同時也建議首頁作者盡快改用新的 AXAML 格式。</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.PresetLabel">首頁預設</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Refresh">重新整理首頁</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Refresh.Success">已重新整理首頁！</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Title">首頁</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Tutorial">檢視教學</sys:String>
-
-    <!-- Setup.Ui.Homepage.Preset -->
-
-    <sys:String x:Key="Setup.Ui.Homepage.Preset">預設</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.DailyModpack">[WPF] 每日模組包推薦（作者：wkea）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.EchoCave">回聲洞 (已移除)</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.GitHub">[WPF] PCL GitHub 儀錶板（作者：Deep-Dark-Forest）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Magazine">雜誌首頁（作者：正源 Neclyon）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McNews">[WPF] Minecraft 新聞（作者：Nattiden）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McOfficialFeed">Minecraft 官方資訊流</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McSkin">[WPF] Minecraft 外觀推薦（作者：wkea）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.McUpdateSummary">[WPF] Minecraft 更新摘要（作者：pynickle，部分由 AI 生成）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.NewsToday">[WPF] 今日新聞熱點（作者：EYicheng）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.MinecraftKnowledge">[WPF] Minecraft 芝士站（作者：awaEric233）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.ModpackRecommendation">[WPF] 模組包推薦引擎（作者：CHMYGZ）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Bangumi">[WPF] Bangumi 番劇首頁（作者：wzyaeu）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenBmclapi">[WPF] OpenBMCLAPI 儀錶板 Lite（作者：Silverteal、Mxmilu666）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.OpenMcim">OpenMCIM 儀錶板（作者：SALTWOOD）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclAnnouncement">[WPF] PCL CE 公告</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclManual">[WPF] PCL 新功能說明書（作者：WForst-Breeze）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclMarket">PCL 首頁市場（作者：凌雲）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.PclNews">PCL 新聞速報（作者：Joker2184）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.SimpleHomepage">簡單首頁（作者：MFn233）</sys:String>
-    <sys:String x:Key="Setup.Ui.Homepage.Preset.Trivia">你知道嗎？</sys:String>
-
     <!-- Setup.Ui.Logo -->
 
     <sys:String x:Key="Setup.Ui.Logo.ChangeImage">更改圖片</sys:String>
@@ -2958,26 +2838,6 @@
     <sys:String x:Key="Setup.Ui.Logo.Text">文字</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.TextLabel">標題列文字</sys:String>
     <sys:String x:Key="Setup.Ui.Logo.Title">標題列</sys:String>
-
-    <!-- Setup.Ui.Music -->
-
-    <sys:String x:Key="Setup.Ui.Music.AutoStart">開啟啟動器自動開始播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Clear">清除背景音樂</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Clear.Confirm.Message">即將刪除背景音樂資料夾中的所有檔案。&#xA;此操作不可復原，是否確認？</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Delete.Success">背景音樂已刪除！</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Deleting">正在刪除背景音樂……</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.OpenFolder.ToolTip">將背景音樂放到該資料夾，PCL CE 將會播放其中的所有音樂</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh">重新整理背景音樂</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh.ToolTip">重新整理播放清單，並播放清單中的音樂</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Refresh.Unavailable">暫不可用</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Shuffle">隨機播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Smtc">接入系統媒體傳輸控制 (SMTC) 控制項</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Smtc.ToolTip">啟用此選項後，可以使用系統控制中心和快速鍵等控制 PCL CE 的媒體播放。&#xA;可以與 Lyricify Lite 或 FluentFlyout 等軟體搭配使用。</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.StartInGame">遊戲啟動後自動開始播放，遊戲結束後自動暫停播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.StopInGame">遊戲啟動後自動暫停播放，遊戲結束後自動開始播放</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Title">背景音樂</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.TitleWithCount">背景音樂（ {0} 首）</sys:String>
-    <sys:String x:Key="Setup.Ui.Music.Volume">音量</sys:String>
 
     <!-- Setup.Ui.Theme -->
 
@@ -2992,14 +2852,6 @@
     <sys:String x:Key="Setup.Ui.Theme.Light">淺色</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.LightColor">淺色配色</sys:String>
     <sys:String x:Key="Setup.Ui.Theme.Title">主題</sys:String>
-
-    <!-- Setup.Update -->
-
-    <!-- Setup.Update.Auto -->
-
-    <!-- Setup.Update.Channel -->
-
-    <!-- Setup.Update.Channel.Dev -->
 
     <!-- Speed -->
 
@@ -3152,8 +3004,6 @@
 
     <sys:String x:Key="Announcement.Service">PCL CE 服務</sys:String>
 
-    <!-- Update.Task -->
-
     <!-- Watcher -->
 
     <sys:String x:Key="Watcher.Crash.AbnormalExit">Minecraft 返回值異常，可能已崩潰</sys:String>
@@ -3205,10 +3055,6 @@
     <sys:String x:Key="Instance.Saves.Delete.ConfirmMessage">你確定要刪除存檔 {0} 嗎？&#xA;該存檔將被移至回收站。</sys:String>
     <sys:String x:Key="Instance.Saves.Delete.ConfirmPermanent">你確定要永久刪除存檔 {0} 嗎？&#xA;目前系統或磁碟不支援回收站，刪除後無法復原！</sys:String>
     <sys:String x:Key="Instance.Saves.DeletedPermanent">Permanently deleted</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Error.Missing">Custom homepage file does not exist</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Source">Source</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Title">Custom homepage</sys:String>
-    <sys:String x:Key="PageLaunch.Homepage.Custom.Unsupported">This homepage is not supported yet</sys:String>
     <sys:String x:Key="PageLaunch.Login.ProfileEdit.Unavailable">This account does not support profile name editing</sys:String>
     <sys:String x:Key="PageLaunch.Login.SkinUpload.Unavailable">This account does not support skin changes</sys:String>
     <sys:String x:Key="Select.Instance.Delete.RecycleBinUnavailable">Recycle bin is unavailable; files will be permanently deleted</sys:String>

@@ -10,7 +10,6 @@ using PCL.Core.Utils.Exts;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
 using PCL.Network;
-using PCL.Views.Pages.Homepage;
 using PCL.Views.Shell;
 
 namespace PCL;
@@ -34,8 +33,6 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
     private LaunchButtonAction _launchButtonAction = LaunchButtonAction.Loading;
 
     private Loading.LoaderBase? _launchingStageLoader;
-
-    [ObservableProperty] private bool _shouldShowHint;
 
     [ObservableProperty] private double _showProgress;
 
@@ -70,8 +67,6 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
 
     public string LaunchingDownloadText =>
         LauncherCommon.GetString(NetFacade.NetManager.Speed) + "/s";
-
-    [ObservableProperty] public partial string LaunchingHintText { get; set; } = string.Empty;
 
     public string LaunchingMethodText
     {
@@ -229,14 +224,10 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
         ShowProgress = 0d;
         IsLaunched = false;
         HasLaunchDownloader = false;
-        ShouldShowHint = false;
         IsLaunchingProgressVisible = true;
         _launchingStageLoader = null;
         OnPropertyChanged(nameof(LaunchingNameText));
         OnPropertyChanged(nameof(LaunchingStageText));
-        LaunchingHintText = Config.Preference.ShowLaunchingHint
-            ? HomepageHints.GetRandomHint(true, true)
-            : "";
         RefreshLaunchingMethod();
         RefreshLaunchingTitle();
         GameLaunch.mcLaunchProcess = null;
@@ -305,10 +296,6 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
             HasLaunchDownloader = hasLaunchDownloader;
             OnPropertyChanged(nameof(LaunchingDownloadText));
 
-            var shouldShowHint = isLaunched && Config.Preference.ShowLaunchingHint;
-            if (shouldShowHint && !ShouldShowHint)
-                LaunchingHintText = HomepageHints.GetRandomHint(true, true);
-            ShouldShowHint = shouldShowHint;
             return true;
         }
         catch (Exception ex)

@@ -223,7 +223,14 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
 
                 void PutMethod(StackPanel panel)
                 {
-                    foreach (var instance in (List<McInstance>)panel.Tag!)
+                    var instances = (List<McInstance>)panel.Tag!;
+                    if (instances.Count > 32)
+                    {
+                        panel.Children.Add(VirtualizedRows.Create(instances, CreateInstanceItem));
+                        return;
+                    }
+
+                    foreach (var instance in instances)
                         panel.Children.Add(CreateInstanceItem(instance));
                 }
             }

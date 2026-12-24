@@ -197,36 +197,6 @@
                            FontSize="12.5"
                            Opacity="0"
                            Text="{Binding LaunchingDownloadText}" />
-
-                <Grid x:Name="PanLaunchingHint"
-                      Grid.Row="2"
-                      Grid.RowSpan="2"
-                      Grid.ColumnSpan="5"
-                      Width="260"
-                      Margin="0,16,0,2"
-                      HorizontalAlignment="Center"
-                      IsVisible="False"
-                      Opacity="0">
-                    <Border x:Name="HintBorder"
-                            Margin="0,8,0,0"
-                            BorderThickness="1"
-                            CornerRadius="3"
-                            BorderBrush="{DynamicResource ColorBrushGray1}"
-                            Opacity="0.5" />
-                    <TextBlock HorizontalAlignment="Center"
-                               VerticalAlignment="Top"
-                               FontSize="12.5"
-                               Opacity="0.5"
-                               Text="{loc:Loc Launch.Status.Trivia}" />
-                    <TextBlock x:Name="LabLaunchingHint"
-                               Margin="11,21,11,10"
-                               MaxHeight="54"
-                               HorizontalAlignment="Center"
-                               FontSize="12.5"
-                               Text="{Binding LaunchingHintText}"
-                               TextWrapping="Wrap"
-                               TextTrimming="CharacterEllipsis" />
-                </Grid>
             </Grid>
         </StackPanel>
 

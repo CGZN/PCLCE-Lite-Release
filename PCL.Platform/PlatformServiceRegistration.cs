@@ -29,6 +29,7 @@ public static class PlatformServiceRegistration
         services.AddSingleton<IShellCommandService, WindowsShellCommandService>();
         services.AddSingleton<IProcessEnvironmentService, WindowsProcessEnvironmentService>();
         services.AddSingleton<IMinecraftPlatformRules, WindowsMinecraftPlatformRules>();
+        services.AddSingleton<IPlatformFontProvider, WindowsFontProvider>();
         return services;
     }
 }

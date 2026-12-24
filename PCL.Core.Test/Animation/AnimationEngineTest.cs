@@ -128,15 +128,6 @@ public sealed class AnimationEngineTest
         Assert.AreEqual(AnimationStatus.Completed, result.Status);
     }
 
-    [TestMethod]
-    public void SpeedMappingMatchesLegacyCurve()
-    {
-        Assert.AreEqual(0d, AnimationService.MapSpeedValue(0));
-        Assert.AreEqual(1d, AnimationService.MapSpeedValue(9), 1e-6d);
-        Assert.AreEqual(3d, AnimationService.MapSpeedValue(29), 1e-6d);
-        Assert.AreEqual(200d, AnimationService.MapSpeedValue(30), 1e-6d);
-    }
-
     private static ClrAnimatable<NumberOwner, double> CreateTarget(NumberOwner owner)
     {
         return new ClrAnimatable<NumberOwner, double>(

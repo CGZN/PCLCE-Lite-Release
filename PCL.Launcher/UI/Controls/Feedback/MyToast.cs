@@ -235,8 +235,8 @@ public class MyToast : Border
         Margin = new Thickness(0d, 0d, 16d, 4d);
 
         Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        _targetHeight = Math.Max(DesiredSize.Height, 45d);
-        _targetWidth = Math.Max(DesiredSize.Width, 1d);
+        _targetHeight = Math.Max(DesiredSize.Height - Margin.Top - Margin.Bottom, 45d);
+        _targetWidth = Math.Max(DesiredSize.Width - Margin.Left - Margin.Right, 1d);
 
         AnimationService.CancelAnimationByName(DragReturnKey);
 

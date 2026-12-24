@@ -81,7 +81,7 @@
                                    Height="22"
                                    Margin="-1,0,0,7"
                                    Text="{loc:Loc Setup.Ui.Basic.LockWindow}" />
-                    <ui:MyCheckBox x:Name="CheckShowLaunchingHint"
+                    <ui:MyCheckBox x:Name="CheckShowHomepageTrivia"
                                    Height="22"
                                    Margin="-1,0,0,7"
                                    Text="{loc:Loc Setup.Ui.Basic.ShowTriviaHint}" />
@@ -100,8 +100,6 @@
                     <Grid.RowDefinitions>
                         <RowDefinition SharedSizeGroup="FontSelector"
                                        Height="30" />
-                        <RowDefinition Height="10" />
-                        <RowDefinition SharedSizeGroup="FontSelector" />
                     </Grid.RowDefinitions>
                     <TextBlock Grid.Row="0"
                                VerticalAlignment="Center"
@@ -110,13 +108,6 @@
                                      Grid.Row="0"
                                      Grid.Column="2"
                                      Tooltip="{loc:Loc Setup.Ui.Font.Global.ToolTip}" />
-                    <TextBlock Grid.Row="2"
-                               VerticalAlignment="Center"
-                               Text="{loc:Loc Setup.Ui.Font.Motd}" />
-                    <ui:FontSelector x:Name="ComboUiMotdFont"
-                                     Grid.Row="2"
-                                     Grid.Column="2"
-                                     Tooltip="{loc:Loc Setup.Ui.Font.Motd.ToolTip}" />
                 </Grid>
             </ui:MyCard>
 
@@ -230,88 +221,6 @@
                 </StackPanel>
             </ui:MyCard>
 
-            <ui:MyCard x:Name="CardMusic"
-                       Margin="0,0,0,15"
-                       Title="{Binding MusicTitle}">
-                <StackPanel Margin="25,42,25,20">
-                    <Grid x:Name="PanMusicVolume"
-                          Height="22"
-                          Margin="0,0,0,10"
-                          IsVisible="{Binding MusicVolumeVisible}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Name" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center"
-                                   Margin="0,0,25,0"
-                                   Text="{loc:Loc Setup.Ui.Music.Volume}" />
-                        <ui:MySlider x:Name="SliderMusicVolume"
-                                     Grid.Column="1"
-                                     MaxValue="1000"
-                                     ValueByKey="10"
-                                     Value="{Binding MusicVolume, Mode=TwoWay}" />
-                    </Grid>
-                    <StackPanel x:Name="PanMusicDetail"
-                                Margin="-1,0,0,3"
-                                IsVisible="{Binding MusicDetailVisible}">
-                        <ui:MyCheckBox x:Name="CheckMusicRandom"
-                                       Height="22"
-                                       Margin="0,0,0,5"
-                                       Text="{loc:Loc Setup.Ui.Music.Shuffle}" />
-                        <ui:MyCheckBox x:Name="CheckMusicAuto"
-                                       Height="22"
-                                       Margin="0,0,0,5"
-                                       Text="{loc:Loc Setup.Ui.Music.AutoStart}" />
-                        <ui:MyCheckBox x:Name="CheckMusicStart"
-                                       Height="22"
-                                       Margin="0,0,0,5"
-                                       Text="{loc:Loc Setup.Ui.Music.StartInGame}" />
-                        <ui:MyCheckBox x:Name="CheckMusicStop"
-                                       Height="22"
-                                       Margin="0,0,0,5"
-                                       Text="{loc:Loc Setup.Ui.Music.StopInGame}" />
-                        <ui:MyCheckBox x:Name="CheckMusicSMTC"
-                                       Height="22"
-                                       Margin="0,0,0,5"
-                                       Text="{loc:Loc Setup.Ui.Music.Smtc}"
-                                       ToolTip.Tip="{loc:Loc Setup.Ui.Music.Smtc.ToolTip}" />
-                    </StackPanel>
-                    <Grid Height="35">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Button" />
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Button" />
-                        </Grid.ColumnDefinitions>
-                        <ui:MyButton x:Name="BtnMusicOpen"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     Text="{loc:Loc Common.Action.OpenFolder}"
-                                     ToolTip.Tip="{loc:Loc Setup.Ui.Music.OpenFolder.ToolTip}" />
-                        <ui:MyButton x:Name="BtnMusicRefresh"
-                                     Grid.Column="1"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     Text="{loc:Loc Setup.Ui.Music.Refresh}"
-                                     ToolTip.Tip="{loc:Loc Setup.Ui.Music.Refresh.ToolTip}" />
-                        <ui:MyButton x:Name="BtnMusicClear"
-                                     Grid.Column="2"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     ColorType="Red"
-                                     IsVisible="{Binding MusicClearVisible}"
-                                     IsEnabled="{Binding MusicClearEnabled}"
-                                     Text="{loc:Loc Setup.Ui.Music.Clear}" />
-                    </Grid>
-                </StackPanel>
-            </ui:MyCard>
-
             <ui:MyCard x:Name="CardLogo"
                        Margin="0,0,0,15"
                        Title="{loc:Loc Setup.Ui.Logo.Title}">
@@ -374,128 +283,6 @@
                                      Padding="13,0"
                                      ColorType="Red"
                                      Text="{loc:Loc Setup.Ui.Logo.ClearImage}" />
-                    </Grid>
-                </StackPanel>
-            </ui:MyCard>
-
-            <ui:MyCard x:Name="CardCustom"
-                       Margin="0,0,0,15"
-                       Title="{loc:Loc Setup.Ui.Homepage.Title}">
-                <StackPanel Margin="25,40,25,15">
-                    <Grid Margin="-1,0,0,0"
-                          ColumnDefinitions="*,*,*,*,0.2*">
-                        <ui:MyRadioBox x:Name="RadioCustomType0"
-                                       Grid.Column="0"
-                                       Height="22"
-                                       Text="{loc:Loc Setup.Ui.Homepage.Blank}" />
-                        <ui:MyRadioBox x:Name="RadioCustomType3"
-                                       Grid.Column="1"
-                                       Height="22"
-                                       Text="{loc:Loc Setup.Ui.Homepage.Preset}" />
-                        <ui:MyRadioBox x:Name="RadioCustomType1"
-                                       Grid.Column="2"
-                                       Height="22"
-                                       Text="{loc:Loc Setup.Ui.Homepage.LocalFile}" />
-                        <ui:MyRadioBox x:Name="RadioCustomType2"
-                                       Grid.Column="3"
-                                       Height="22"
-                                       Text="{loc:Loc Setup.Ui.Homepage.NetUpdate}" />
-                    </Grid>
-                    <ui:MyHint x:Name="HintCustomMigrationWarn"
-                               Margin="0,15,0,-4"
-                               Theme="Yellow"
-                               CanClose="True"
-                               IsVisible="False"
-                               Text="{loc:Loc Setup.Ui.Homepage.MigrationWarning}" />
-                    <ui:MyHint x:Name="HintCustom"
-                               Margin="0,15,0,-4"
-                               Theme="Blue"
-                               IsVisible="False" />
-                    <ui:MyHint x:Name="HintCustomWarn"
-                               Margin="0,15,0,6"
-                               Theme="Yellow"
-                               CanClose="True"
-                               IsVisible="False"
-                               RelativeSetup="HintCustomWarn"
-                               Text="{loc:Loc Setup.Ui.Homepage.NetWarning}" />
-                    <Grid x:Name="PanCustomLocal"
-                          Height="35"
-                          Margin="0,10,0,5"
-                          ColumnDefinitions="Auto,Auto,Auto"
-                          IsVisible="False">
-                        <ui:MyButton x:Name="BtnCustomRefresh"
-                                     Grid.Column="0"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     HorizontalAlignment="Left"
-                                     ColorType="Highlight"
-                                     Text="{loc:Loc Setup.Ui.Homepage.Refresh}" />
-                        <ui:MyButton x:Name="BtnCustomTutorial"
-                                     Grid.Column="1"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     HorizontalAlignment="Left"
-                                     Text="{loc:Loc Setup.Ui.Homepage.Tutorial}" />
-                        <ui:MyButton x:Name="BtnCustomFolder"
-                                     Grid.Column="2"
-                                     MinWidth="140"
-                                     Margin="0,0,20,0"
-                                     Padding="13,0"
-                                     HorizontalAlignment="Left"
-                                     Text="{loc:Loc Common.Action.OpenFolder}" />
-                    </Grid>
-                    <Grid x:Name="PanCustomNet"
-                          Margin="0,10,0,5"
-                          IsVisible="False">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Name" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center"
-                                   Margin="0,0,25,0"
-                                   Text="{loc:Loc Setup.Ui.Homepage.DownloadUrl}" />
-                        <ui:MyTextBox x:Name="TextCustomNet"
-                                      Grid.Column="1"
-                                      MaxHeight="28"
-                                      Text="{Binding CustomNetText, Mode=OneWay}" />
-                    </Grid>
-                    <Grid x:Name="PanCustomPreset"
-                          Height="28"
-                          Margin="0,12,10,5"
-                          IsVisible="False">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"
-                                              SharedSizeGroup="Name" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center"
-                                   Margin="0,0,25,0"
-                                   Text="{loc:Loc Setup.Ui.Homepage.PresetLabel}" />
-                        <ui:MyComboBox x:Name="ComboCustomPreset"
-                                       Grid.Column="1"
-                                       HorizontalAlignment="Stretch"
-                                       SelectedIndex="{Binding CustomPresetSelectedIndex, Mode=TwoWay}">
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.Trivia}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.EchoCave}"
-                                               IsVisible="False" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.McNews}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.DailyModpack}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.McSkin}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.OpenBmclapi}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.PclManual}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.Magazine}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.GitHub}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.McUpdateSummary}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.NewsToday}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.MinecraftKnowledge}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.ModpackRecommendation}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.Bangumi}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.PclAnnouncement}" />
-                            <ui:MyComboBoxItem Content="{loc:Loc Setup.Ui.Homepage.Preset.McOfficialFeed}" />
-                        </ui:MyComboBox>
                     </Grid>
                 </StackPanel>
             </ui:MyCard>

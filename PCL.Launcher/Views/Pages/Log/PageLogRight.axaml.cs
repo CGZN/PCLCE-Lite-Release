@@ -125,15 +125,22 @@ public partial class PageLogRight : MyPageRight, IRefreshable
         ScrollToEndIfNeeded();
     }
 
+    private bool _scrollPending;
+
+    private static readonly FontFamily LogFont = new(
+        "Consolas,Menlo,DejaVu Sans Mono,Liberation Mono,monospace");
+
     private void ScrollToEndIfNeeded()
     {
-        if (!ViewModel.AutoScroll)
-            return;
+        if (!ViewModel.AutoScroll || _scrollPending) return;
+        _scrollPending = true;
         Dispatcher.UIThread.Post(() =>
         {
-            if (ViewModel.AutoScroll)
+            _scrollPending = false;
+            if (ViewModel.AutoScroll && IsLoaded)
                 PanBack.ScrollToEnd();
-        });
+        },
+        DispatcherPriority.Loaded);
     }
 
     private SelectableTextBlock CreateLogLine(PageLogLeft.LogLine? line)
@@ -148,9 +155,10 @@ public partial class PageLogRight : MyPageRight, IRefreshable
             {
                 Text = line.Text,
                 TextWrapping = TextWrapping.Wrap,
-                FontFamily = new FontFamily(
-                    "Consolas,Menlo,DejaVu Sans Mono,Liberation Mono,monospace"),
+                FontFamily = LogFont,
                 FontSize = 14d,
+                LineHeight = 17d,
+                ClipToBounds = false,
                 Foreground = GetLevelBrush(line.Level)
             }
         };

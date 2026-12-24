@@ -20,9 +20,6 @@ public static class EventTypeMapper
             "复制文本", "CopyText"
         },
         {
-            "刷新主页", "RefreshHomepage"
-        },
-        {
             "刷新页面", "RefreshPage"
         },
         {

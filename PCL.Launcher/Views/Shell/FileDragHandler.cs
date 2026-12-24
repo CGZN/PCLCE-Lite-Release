@@ -14,7 +14,7 @@ using PCL.Views.Pages.Instance;
 namespace PCL.Views.Shell;
 
 /// <summary>
-/// 主窗口文件拖放：authlib 验证服务器链接、自定义主页 AXAML/XAML、实例资源、存档、整合包和崩溃报告。 页面可通过
+/// 主窗口文件拖放：authlib 验证服务器链接、实例资源、存档、整合包和崩溃报告。 页面可通过
 /// <see cref="FileDropped" /> 抢先接收拖入的文件；未被页面处理的文件由这里按类型路由。
 /// </summary>
 public sealed class FileDragHandler
@@ -32,8 +32,6 @@ public sealed class FileDragHandler
     public static event Func<IReadOnlyList<string>, bool>? FileDropped;
 
     public static event Action<string>? AuthlibServerDropped;
-
-    public static event Action<string>? CustomHomepageDropped;
 
     private static void OnDragOver(object? sender, DragEventArgs e)
     {
@@ -174,11 +172,6 @@ public sealed class FileDragHandler
         }
 
         var extension = Path.GetExtension(paths[0]).ToLowerInvariant();
-        if (extension is ".xaml" or ".axaml")
-        {
-            await LoadCustomHomepage(paths[0]);
-            return;
-        }
 
         foreach (var handler in FileDropped
                      ?.GetInvocationList()
@@ -524,36 +517,6 @@ public sealed class FileDragHandler
         return accepted.Contains(first)
             && paths.All(path =>
                 Path.GetExtension(path).Equals(first, StringComparison.InvariantCultureIgnoreCase));
-    }
-
-    private static async Task LoadCustomHomepage(string path)
-    {
-        var target = Path.Combine(Paths.Data, "Custom.xaml");
-        if (File.Exists(target))
-        {
-            var overwrite = (await DialogService.Instance.ShowAsync(
-                    new TextDialogRequest
-                    {
-                        Title = Lang.Text("Main.FileDrag.OverwriteTitle"),
-                        Content = Lang.Text("Main.FileDrag.HomepageExists"),
-                        Buttons = DialogButtons.OkCancel
-                    })).Button
-                == 1;
-            if (!overwrite) return;
-        }
-
-        try
-        {
-            Directory.CreateDirectory(Paths.Data);
-            File.Copy(path, target, true);
-            Config.Preference.Homepage.Type = 1;
-            HintService.Show(Hints.Success(Lang.Text("Main.FileDrag.HomepageLoaded")));
-            CustomHomepageDropped?.Invoke(target);
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Error(ex, "UI", "导入自定义主页失败");
-        }
     }
 
     private static void InstallModpack(string path, Action? onFailure = null)

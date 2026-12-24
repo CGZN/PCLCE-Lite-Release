@@ -2,6 +2,7 @@
 using PCL.Core.Utils.Exts;
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
@@ -65,20 +66,27 @@ public class HashCache
     public Task<string> GetMurmurHash2Async(string filePath) =>
         _GetHashWithPending(filePath, MurmurHash2Provider.Instance, "MurmurHash2");
 
-    private static readonly ConcurrentDictionary<string, Task<string>> _FileHashComputePending = new();
+    private static readonly ConcurrentDictionary<(string Database, string Path, string Algorithm),
+            Lazy<Task<string>>>
+        _FileHashComputePending = new();
 
-    private Task<string> _GetHashWithPending(string filePath, IHashProvider provider, string algoName)
+    private async Task<string> _GetHashWithPending(string filePath, IHashProvider provider, string algoName)
     {
-        var computeKey = $"{filePath}:{algoName}";
-        return _FileHashComputePending.GetOrAdd(computeKey, key =>
+        var key = (_dbPath, filePath, algoName);
+        var pending = _FileHashComputePending.GetOrAdd(
+            key,
+            _ =>
+                new Lazy<Task<string>>(() => _GetHashAsync(filePath, provider, algoName)));
+        try
         {
-            var computeTask = _GetHashAsync(filePath, provider, algoName);
-            _ = computeTask.ContinueWith(t =>
-            {
-                _FileHashComputePending.TryRemove(computeKey, out _);
-            }, TaskContinuationOptions.ExecuteSynchronously);
-            return computeTask;
-        });
+            return await pending.Value.ConfigureAwait(false);
+        }
+        finally
+        {
+            _FileHashComputePending.TryRemove(
+                new KeyValuePair<(string Database, string Path, string Algorithm),
+                    Lazy<Task<string>>>(key, pending));
+        }
     }
 
     private async Task<string> _GetHashAsync(string filePath, IHashProvider provider, string algoName)
