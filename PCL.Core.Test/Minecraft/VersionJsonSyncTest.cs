@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Linq;
 using System.Text.Json.Nodes;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -114,7 +116,119 @@ public class VersionJsonSyncTest
         StringAssert.Contains(entryChanged, "downloads.artifact.sha1");
         StringAssert.Contains(entryChanged, "rules");
         Assert.IsTrue(changes.Contains("libraries  + com.example:added:2.0"));
-        Assert.IsTrue(changes.Contains("libraries  - com.example:removed:1.0"));
+        Assert.IsFalse(
+            changes.Any(c => c.StartsWith("libraries  - ")),
+            "官方清单之外的本地库条目（加载器库、个人库）应保留，不应报告为删除");
+    }
+
+    [TestMethod]
+    public void BuildUpdated_SyncsOfficialLibrariesAndPreservesLoaderLibraries()
+    {
+        var local = JsonNode.Parse(LocalJson)!.AsObject();
+        local["inheritsFrom"] = "parent";
+        local["mainClass"] = "net.minecraftforge.bootstrap.ForgeBootstrap";
+        var official = JsonNode.Parse(OfficialJson)!.AsObject();
+
+        var updated = VersionJsonSync.BuildUpdated(local, official);
+
+        var libraries = updated["libraries"]!.AsArray();
+        var names = libraries.Select(lib => lib?["name"]?.ToString()).ToList();
+        Assert.IsTrue(names.Contains("org.lwjgl:lwjgl-freetype:3.4.3:natives-linux"));
+        Assert.IsTrue(names.Contains("com.example:added:2.0"), "本地缺少的官方库条目应追加");
+        Assert.IsTrue(names.Contains("com.example:removed:1.0"), "本地额外库条目应保留");
+        Assert.IsFalse(
+            names.Contains("org.lwjgl:lwjgl-freetype:3.3.3:natives-linux"),
+            "已有官方库条目应同步为官方内容");
+        Assert.AreEqual("parent", updated["inheritsFrom"]!.GetValue<string>());
+        Assert.AreEqual(
+            "net.minecraftforge.bootstrap.ForgeBootstrap",
+            updated["mainClass"]!.GetValue<string>());
+        Assert.IsEmpty(VersionJsonSync.Diff(updated, official));
+    }
+
+    [TestMethod]
+    public void ResolveVanillaName_UsesJsonContentInsteadOfCustomInstanceName()
+    {
+        const string instanceName = "26.3 Origin for MCARK";
+        var root = Path.Combine(
+            Path.GetTempPath(),
+            "pcl-version-sync-" + Guid.NewGuid().ToString("N"));
+        var instanceDir = Path.Combine(root, "versions", instanceName);
+        Directory.CreateDirectory(instanceDir);
+        try
+        {
+            var jsonPath = Path.Combine(instanceDir, instanceName + ".json");
+            File.WriteAllText(
+                jsonPath,
+                """
+                {
+                  "id": "26.3 Origin for MCARK",
+                  "type": "release",
+                  "releaseTime": "2026-09-01T12:00:00+00:00",
+                  "time": "2026-09-01T12:00:00+00:00",
+                  "mainClass": "net.minecraft.client.main.Main",
+                  "libraries": [{ "name": "com.example:vanilla-lib:1.0" }]
+                }
+                """);
+            var instance = new McInstance(instanceDir);
+
+            Assert.AreEqual("26.3", VersionJsonSync.ResolveVanillaName(instance));
+            Assert.AreEqual(jsonPath, VersionJsonSync.ResolveLocalPath(instance));
+        }
+        finally
+        {
+            try
+            {
+                if (Directory.Exists(root))
+                    Directory.Delete(root, true);
+            }
+            catch
+            {
+                // 清理失败不影响测试结论
+            }
+        }
+    }
+
+    [TestMethod]
+    public void ResolveVanillaName_DetectsVersionFromLoaderLibraries()
+    {
+        const string instanceName = "我的世界";
+        var root = Path.Combine(
+            Path.GetTempPath(),
+            "pcl-version-sync-" + Guid.NewGuid().ToString("N"));
+        var instanceDir = Path.Combine(root, "versions", instanceName);
+        Directory.CreateDirectory(instanceDir);
+        try
+        {
+            File.WriteAllText(
+                Path.Combine(instanceDir, instanceName + ".json"),
+                """
+                {
+                  "id": "我的世界",
+                  "type": "release",
+                  "releaseTime": "2024-08-08T12:24:45+00:00",
+                  "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
+                  "libraries": [
+                    { "name": "net.minecraftforge:forge:1.20.1-47.2.0" }
+                  ]
+                }
+                """);
+            var instance = new McInstance(instanceDir);
+
+            Assert.AreEqual("1.20.1", VersionJsonSync.ResolveVanillaName(instance));
+        }
+        finally
+        {
+            try
+            {
+                if (Directory.Exists(root))
+                    Directory.Delete(root, true);
+            }
+            catch
+            {
+                // 清理失败不影响测试结论
+            }
+        }
     }
 
     [TestMethod]

@@ -1,8 +1,11 @@
 using System.Text;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Utils;
 using PCL.Network;
+using PCL.Text;
 
 namespace PCL;
 
@@ -80,35 +83,44 @@ public static class VersionJsonSync
 
     private static VersionJsonSyncResult _CheckCore(McInstance instance)
     {
-        var vanillaName = _GetVanillaName(instance);
-        if (string.IsNullOrWhiteSpace(vanillaName))
+        var root = _GetRootInstance(instance);
+        if (root is null)
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
                 Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoVanilla")
             };
 
-        var localPath = _GetLocalPath(vanillaName);
+        var localPath = _GetLocalPath(root);
+        var candidates = _GetVanillaCandidates(root, localPath);
+        if (candidates.Count == 0)
+            return new VersionJsonSyncResult
+            {
+                State = VersionJsonSyncState.Unavailable,
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoVanilla")
+            };
+
         if (localPath is null || !File.Exists(localPath))
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
-                VanillaName = vanillaName,
-                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoLocalJson", vanillaName)
+                VanillaName = candidates[0],
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoLocalJson", candidates[0])
             };
 
         var localJson = (JsonObject)LauncherCommon.GetJson(Files.ReadAllTextOrEmpty(localPath));
-        var versionUrl = _FindVersionUrl(vanillaName);
-        if (versionUrl is null)
+        var manifest = _FetchJson(ManifestUrl);
+        var vanillaName = candidates.FirstOrDefault(candidate => _FindVersionUrl(manifest, candidate) is not null);
+        if (vanillaName is null)
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
-                VanillaName = vanillaName,
+                VanillaName = candidates[0],
                 LocalPath = localPath,
-                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest", vanillaName)
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest", candidates[0])
             };
 
-        var officialJson = _FetchJson(versionUrl);
+        var officialJson = _FetchJson(_FindVersionUrl(manifest, vanillaName)!);
         var versionChanges = Diff(localJson, officialJson);
         LauncherCommon.Log(
             $"[Version] {vanillaName} 版本文件对比完成，差异 {versionChanges.Count} 项",
@@ -128,7 +140,7 @@ public static class VersionJsonSync
             State = VersionJsonSyncState.HasChanges,
             VanillaName = vanillaName,
             Changes = changes,
-            UpdatedJson = _BuildUpdated(localJson, officialJson),
+            UpdatedJson = BuildUpdated(localJson, officialJson),
             LocalPath = localPath
         };
     }
@@ -174,8 +186,41 @@ public static class VersionJsonSync
         }
     }
 
-    /// <summary>沿继承链解析实例对应的最底层原版版本名。</summary>
-    public static string? ResolveVanillaName(McInstance instance) => _GetVanillaName(instance);
+    /// <summary>
+    /// 沿继承链解析实例对应的真实 Minecraft 版本名。优先从版本文件内容与 JAR 中解析，
+    /// 不直接采用玩家可自定义的实例名。
+    /// </summary>
+    public static string? ResolveVanillaName(McInstance instance)
+    {
+        try
+        {
+            var root = _GetRootInstance(instance);
+            if (root is null)
+                return null;
+            var localPath = _GetLocalPath(root);
+            return _GetVanillaCandidates(root, localPath).FirstOrDefault();
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "版本文件同步：解析原版版本名失败", LauncherLogLevel.Debug);
+            return null;
+        }
+    }
+
+    /// <summary>取得实例对应的版本文件在磁盘上的路径（最底层实例自己的版本文件）。</summary>
+    public static string? ResolveLocalPath(McInstance instance)
+    {
+        try
+        {
+            var root = _GetRootInstance(instance);
+            return root is null ? null : _GetLocalPath(root);
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "版本文件同步：定位版本文件失败", LauncherLogLevel.Debug);
+            return null;
+        }
+    }
 
     /// <summary>取得指定原版版本名对应的本地版本文件路径。</summary>
     public static string? GetVanillaJsonPath(string vanillaName) => _GetLocalPath(vanillaName);
@@ -228,21 +273,29 @@ public static class VersionJsonSync
 
     private static VersionJsonSyncResult _CheckFreeTypeCore(McInstance instance)
     {
-        var vanillaName = _GetVanillaName(instance);
-        if (string.IsNullOrWhiteSpace(vanillaName))
+        var root = _GetRootInstance(instance);
+        if (root is null)
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
                 Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoVanilla")
             };
 
-        var localPath = _GetLocalPath(vanillaName);
+        var localPath = _GetLocalPath(root);
+        var candidates = _GetVanillaCandidates(root, localPath);
+        if (candidates.Count == 0)
+            return new VersionJsonSyncResult
+            {
+                State = VersionJsonSyncState.Unavailable,
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoVanilla")
+            };
+
         if (localPath is null || !File.Exists(localPath))
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
-                VanillaName = vanillaName,
-                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoLocalJson", vanillaName)
+                VanillaName = candidates[0],
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NoLocalJson", candidates[0])
             };
 
         var localJson = (JsonObject)LauncherCommon.GetJson(Files.ReadAllTextOrEmpty(localPath));
@@ -251,7 +304,7 @@ public static class VersionJsonSync
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
-                VanillaName = vanillaName,
+                VanillaName = candidates[0],
                 LocalPath = localPath,
                 Reason = Lang.Text("Instance.Overall.FreeTypeUpgrade.Reason.NotInVanilla")
             };
@@ -261,21 +314,22 @@ public static class VersionJsonSync
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.UpToDate,
-                VanillaName = vanillaName,
+                VanillaName = candidates[0],
                 LocalPath = localPath
             };
 
-        var versionUrl = _FindVersionUrl(vanillaName);
-        if (versionUrl is null)
+        var manifest = _FetchJson(ManifestUrl);
+        var vanillaName = candidates.FirstOrDefault(candidate => _FindVersionUrl(manifest, candidate) is not null);
+        if (vanillaName is null)
             return new VersionJsonSyncResult
             {
                 State = VersionJsonSyncState.Unavailable,
-                VanillaName = vanillaName,
+                VanillaName = candidates[0],
                 LocalPath = localPath,
-                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest", vanillaName)
+                Reason = Lang.Text("Instance.Overall.SyncVersionJson.Reason.NotFoundInManifest", candidates[0])
             };
 
-        var officialJson = _FetchJson(versionUrl);
+        var officialJson = _FetchJson(_FindVersionUrl(manifest, vanillaName)!);
         var updatedJson = BuildFreeTypeUpgrade(localJson, officialJson, out var changes);
         if (updatedJson is null || changes.Count == 0)
             return new VersionJsonSyncResult
@@ -420,8 +474,8 @@ public static class VersionJsonSync
         }
     }
 
-    /// <summary>沿继承链找到最底层的原版版本名；最多向上查找 16 层，仍未到达根时返回当前祖先。</summary>
-    private static string? _GetVanillaName(McInstance instance)
+    /// <summary>沿继承链找到最底层实例；最多向上查找 16 层，仍未到达根时返回当前祖先。</summary>
+    private static McInstance? _GetRootInstance(McInstance instance)
     {
         try
         {
@@ -429,18 +483,118 @@ public static class VersionJsonSync
             for (var depth = 0; depth < 16; depth++)
             {
                 var parent = current.InheritInstanceName;
-                if (string.IsNullOrWhiteSpace(parent) || parent == current.Name)
-                    return current.Name;
-                current = new McInstance(parent);
+                if (string.IsNullOrWhiteSpace(parent)
+                    || string.Equals(parent, current.Name, StringComparison.OrdinalIgnoreCase))
+                    return current;
+
+                // 继承实例与当前实例位于同一 Minecraft 文件夹的 versions 目录下，
+                // 直接按当前实例路径定位，避免依赖全局选择的 Minecraft 文件夹
+                var instanceDir = Path.TrimEndingDirectorySeparator(current.PathInstance);
+                var versionsDir = Path.GetDirectoryName(instanceDir);
+                current = new McInstance(
+                    string.IsNullOrEmpty(versionsDir)
+                        ? parent
+                        : Path.Combine(versionsDir, parent));
             }
 
-            return current.Name;
+            return current;
         }
         catch (Exception ex)
         {
-            LauncherCommon.Log(ex, "版本文件同步：解析原版版本名失败", LauncherLogLevel.Debug);
+            LauncherCommon.Log(ex, "版本文件同步：解析继承链失败", LauncherLogLevel.Debug);
             return null;
         }
+    }
+
+    /// <summary>
+    /// 按优先级列出该实例可能对应的 Minecraft 版本号。内容字段与 JAR 版本优先，
+    /// 仅将实例名中形如版本号的部分作为兜底，不直接把整个自定义实例名当作版本号。
+    /// </summary>
+    private static List<string> _GetVanillaCandidates(McInstance root, string? localPath)
+    {
+        var result = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        void Add(string? value)
+        {
+            value = value?.Trim();
+            if (string.IsNullOrWhiteSpace(value))
+                return;
+            if (value.Equals(McInstanceInfo.UnknownVanillaName, StringComparison.OrdinalIgnoreCase)
+                || value.Equals("Old", StringComparison.OrdinalIgnoreCase)
+                || value.Equals("pending", StringComparison.OrdinalIgnoreCase))
+                return;
+            if (seen.Add(value))
+                result.Add(value);
+        }
+
+        JsonObject? json = null;
+        if (!string.IsNullOrWhiteSpace(localPath) && File.Exists(localPath))
+        {
+            try
+            {
+                json = LauncherCommon.GetJson(Files.ReadAllTextOrEmpty(localPath)) as JsonObject;
+            }
+            catch (Exception ex)
+            {
+                LauncherCommon.Log(ex, "版本文件同步：读取版本文件失败", LauncherLogLevel.Debug);
+            }
+        }
+
+        if (json is not null)
+        {
+            Add(json["clientVersion"]?.ToString());
+
+            if (json["patches"] is JsonArray patches)
+                foreach (var patch in patches.OfType<JsonObject>())
+                    if (patch["id"]?.ToString() == "game")
+                        Add(patch["version"]?.ToString());
+
+            if (json["arguments"]?["game"] is JsonArray gameArguments)
+                for (var i = 0; i + 1 < gameArguments.Count; i++)
+                    if (gameArguments[i]?.ToString() == "--fml.mcVersion")
+                        Add(gameArguments[i + 1]?.ToString());
+
+            var libraries = json["libraries"]?.ToString() ?? string.Empty;
+            Add(libraries.RegexSeek(RegexPatterns.ForgeMinecraftVersion));
+            Add(libraries.RegexSeek(RegexPatterns.OptiFineMinecraftVersion));
+            Add(libraries.RegexSeek(RegexPatterns.FabricLikeLibVersion));
+
+            Add(json["jar"]?.ToString());
+            Add((json["downloads"]?.ToString() ?? string.Empty)
+                .RegexSeek(RegexPatterns.MinecraftDownloadUrlVersion));
+        }
+
+        // 实例 JAR 内的 version.json 记录了真正的游戏版本
+        try
+        {
+            Add(root.JsonVersion?["name"]?.ToString());
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "版本文件同步：读取实例 JAR 版本信息失败", LauncherLogLevel.Debug);
+        }
+
+        if (json is not null)
+        {
+            // 仅当 JSON 的 id 未被实例名覆盖时才作为版本来源，避免重命名后的自定义 id 冒充版本号
+            var jsonId = json["id"]?.ToString();
+            if (!string.IsNullOrWhiteSpace(jsonId)
+                && !string.Equals(jsonId, root.Name, StringComparison.OrdinalIgnoreCase))
+                Add(jsonId.RegexSeek(RegexPatterns.MinecraftJsonVersion, RegexOptions.IgnoreCase));
+        }
+
+        // 只把实例名中形如版本号的部分作为候选，不直接把整个自定义实例名当作版本号；
+        // 旧版本（如 b1.7.3）不匹配版本号正则，仅当实例名形如旧版版本号时保留原名
+        var rootName = root.Name ?? string.Empty;
+        var nameVersion = rootName.RegexSeek(RegexPatterns.MinecraftJsonVersion, RegexOptions.IgnoreCase);
+        if (nameVersion is not null
+            && (nameVersion.Equals(rootName, StringComparison.OrdinalIgnoreCase)
+                || Regex.IsMatch(rootName, @"^(?:a|b|c)\d+[.\w-]*$", RegexOptions.IgnoreCase)))
+            Add(rootName);
+        Add(nameVersion);
+
+        return result;
     }
 
     private static string? _GetLocalPath(string vanillaName)
@@ -451,9 +605,29 @@ public static class VersionJsonSync
             : Path.Combine(folder, "versions", vanillaName, vanillaName + ".json");
     }
 
-    private static string? _FindVersionUrl(string versionId)
+    /// <summary>取得最底层实例自己的版本文件路径，兼容目录下仅有单个 JSON 的情形。</summary>
+    private static string? _GetLocalPath(McInstance root)
     {
-        var manifest = _FetchJson(ManifestUrl);
+        try
+        {
+            var instancePath = root.PathInstance;
+            if (string.IsNullOrWhiteSpace(instancePath))
+                return null;
+            var expected = Path.Combine(instancePath, $"{root.Name}.json");
+            if (File.Exists(expected) || !Directory.Exists(instancePath))
+                return expected;
+            var jsonFiles = Directory.GetFiles(instancePath, "*.json");
+            return jsonFiles.Length == 1 ? jsonFiles[0] : expected;
+        }
+        catch (Exception ex)
+        {
+            LauncherCommon.Log(ex, "版本文件同步：定位版本文件失败", LauncherLogLevel.Debug);
+            return null;
+        }
+    }
+
+    private static string? _FindVersionUrl(JsonObject manifest, string versionId)
+    {
         foreach (var node in manifest["versions"]?.AsArray() ?? [])
         {
             if (node?["id"]?.ToString() != versionId)
@@ -619,12 +793,79 @@ public static class VersionJsonSync
     {
         var localEntries = _ParseLibraries(local);
         var officialEntries = _ParseLibraries(official);
+        var matches = _MatchLibraries(localEntries, officialEntries);
+
+        for (var i = 0; i < officialEntries.Count; i++)
+        {
+            var entry = officialEntries[i];
+            var index = matches[i];
+            if (index < 0)
+            {
+                changes.Add($"libraries  + {entry.Name}");
+                continue;
+            }
+
+            var current = localEntries[index];
+
+            if (!string.Equals(current.Version, entry.Version, StringComparison.Ordinal))
+            {
+                changes.Add($"libraries  {entry.Key}  {current.Version} → {entry.Version}");
+                continue;
+            }
+
+            if (JsonNode.DeepEquals(current.Node, entry.Node))
+                continue;
+
+            var paths = new List<string>();
+            _CollectChangedPaths(string.Empty, current.Node, entry.Node, paths);
+            var detail = paths.Count == 0 ? "value" : string.Join(", ", paths.Take(3));
+            if (paths.Count > 3)
+                detail += $", +{paths.Count - 3}";
+            changes.Add($"libraries  {entry.Key}  {entry.Version}  (entry changed: {detail})");
+        }
+    }
+
+    private sealed record LibraryInfo(int Index, string Key, string Version, string Name, JsonObject Node);
+
+    private static List<LibraryInfo> _ParseLibraries(JsonObject json) =>
+        json["libraries"] is JsonArray libraries ? _ParseLibraries(libraries) : [];
+
+    private static List<LibraryInfo> _ParseLibraries(JsonArray libraries)
+    {
+        var result = new List<LibraryInfo>();
+        for (var index = 0; index < libraries.Count; index++)
+        {
+            if (libraries[index] is not JsonObject library)
+                continue;
+            var name = library["name"]?.ToString();
+            if (string.IsNullOrWhiteSpace(name))
+                continue;
+            var parts = name.Split(':');
+            if (parts.Length < 3)
+                continue;
+            var key = parts.Length >= 4
+                ? $"{parts[0]}:{parts[1]}:{parts[3]}"
+                : $"{parts[0]}:{parts[1]}";
+            result.Add(new LibraryInfo(index, key, parts[2], name, library));
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// 同一 group:artifact 可能对应多个条目（例如 1.13.2 起不带 natives 与带 natives 的两个同版本条目），
+    /// 因此不能按 key 建字典覆盖，而是逐条配对：优先匹配内容完全一致的条目，其次匹配同 key 的未使用条目。
+    /// 返回每个官方条目匹配到的本地条目下标，未匹配为 -1。
+    /// </summary>
+    private static int[] _MatchLibraries(List<LibraryInfo> localEntries, List<LibraryInfo> officialEntries)
+    {
+        var matches = new int[officialEntries.Count];
+        Array.Fill(matches, -1);
         var used = new bool[localEntries.Count];
 
-        // 同一 group:artifact 可能对应多个条目（例如 1.13.2 起不带 natives 与带 natives 的两个同版本条目），
-        // 因此不能按 key 建字典覆盖，而是逐条配对：优先匹配内容完全一致的条目，其次匹配同 key 的未使用条目。
-        foreach (var entry in officialEntries)
+        for (var officialIndex = 0; officialIndex < officialEntries.Count; officialIndex++)
         {
+            var entry = officialEntries[officialIndex];
             var index = -1;
             for (var i = 0; i < localEntries.Count; i++)
             {
@@ -647,61 +888,12 @@ public static class VersionJsonSync
                 }
 
             if (index < 0)
-            {
-                changes.Add($"libraries  + {entry.Name}");
                 continue;
-            }
-
             used[index] = true;
-            var current = localEntries[index];
-
-            if (!string.Equals(current.Version, entry.Version, StringComparison.Ordinal))
-            {
-                changes.Add($"libraries  {entry.Key}  {current.Version} → {entry.Version}");
-                continue;
-            }
-
-            if (JsonNode.DeepEquals(current.Node, entry.Node))
-                continue;
-
-            var paths = new List<string>();
-            _CollectChangedPaths(string.Empty, current.Node, entry.Node, paths);
-            var detail = paths.Count == 0 ? "value" : string.Join(", ", paths.Take(3));
-            if (paths.Count > 3)
-                detail += $", +{paths.Count - 3}";
-            changes.Add($"libraries  {entry.Key}  {entry.Version}  (entry changed: {detail})");
+            matches[officialIndex] = index;
         }
 
-        for (var i = 0; i < localEntries.Count; i++)
-            if (!used[i])
-                changes.Add($"libraries  - {localEntries[i].Name}");
-    }
-
-    private sealed record LibraryInfo(string Key, string Version, string Name, JsonObject Node);
-
-    private static List<LibraryInfo> _ParseLibraries(JsonObject json)
-    {
-        var result = new List<LibraryInfo>();
-        if (json["libraries"] is not JsonArray libraries)
-            return result;
-
-        foreach (var node in libraries)
-        {
-            if (node is not JsonObject library)
-                continue;
-            var name = library["name"]?.ToString();
-            if (string.IsNullOrWhiteSpace(name))
-                continue;
-            var parts = name.Split(':');
-            if (parts.Length < 3)
-                continue;
-            var key = parts.Length >= 4
-                ? $"{parts[0]}:{parts[1]}:{parts[3]}"
-                : $"{parts[0]}:{parts[1]}";
-            result.Add(new LibraryInfo(key, parts[2], name, library));
-        }
-
-        return result;
+        return matches;
     }
 
     private static void _CollectChangedPaths(
@@ -735,19 +927,62 @@ public static class VersionJsonSync
         paths.Add(prefix.Length == 0 ? "value" : prefix);
     }
 
-    /// <summary>以本地 JSON 为基底，只替换同步字段，其余内容（加载器、inheritsFrom、个人改动）保持原样。</summary>
-    private static JsonObject _BuildUpdated(JsonObject local, JsonObject official)
+    /// <summary>
+    /// 以本地 JSON 为基底，只替换同步字段，其余内容（加载器、inheritsFrom、个人改动）保持原样。
+    /// <c>libraries</c> 中官方清单已存在的条目同步为官方内容，官方清单之外的加载器库与个人条目原样保留。
+    /// </summary>
+    internal static JsonObject BuildUpdated(JsonObject local, JsonObject official)
     {
         var updated = (JsonObject)local.DeepClone();
         foreach (var key in SyncFields)
         {
+            if (key == "libraries")
+                continue;
             if (official[key] is { } node)
                 updated[key] = node.DeepClone();
             else
                 updated.Remove(key);
         }
 
+        if (official["libraries"] is JsonArray officialLibraries)
+        {
+            updated["libraries"] = local["libraries"] is JsonArray localLibraries
+                ? _MergeLibraries(localLibraries, officialLibraries)
+                : officialLibraries.DeepClone();
+        }
+        else
+        {
+            updated.Remove("libraries");
+        }
+
         return updated;
+    }
+
+    /// <summary>
+    /// 同步库列表：官方条目逐条替换到本地对应位置（保持本地顺序），本地多出的加载器库与个人条目保留，
+    /// 本地缺少的官方条目追加到末尾。
+    /// </summary>
+    private static JsonArray _MergeLibraries(JsonArray localLibraries, JsonArray officialLibraries)
+    {
+        var localEntries = _ParseLibraries(localLibraries);
+        var officialEntries = _ParseLibraries(officialLibraries);
+        var matches = _MatchLibraries(localEntries, officialEntries);
+
+        var result = new JsonArray();
+        foreach (var node in localLibraries)
+            result.Add(node?.DeepClone());
+
+        for (var i = 0; i < officialEntries.Count; i++)
+        {
+            var officialNode = officialEntries[i].Node.DeepClone();
+            var index = matches[i];
+            if (index < 0)
+                result.Add(officialNode);
+            else
+                result[localEntries[index].Index] = officialNode;
+        }
+
+        return result;
     }
 
     private static string _ShortHash(string? hash) =>

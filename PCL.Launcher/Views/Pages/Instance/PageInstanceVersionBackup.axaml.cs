@@ -52,9 +52,7 @@ public partial class PageInstanceVersionBackup : MyPageRight, IRefreshable
         try
         {
             _vanillaName = _instance is null ? null : VersionJsonSync.ResolveVanillaName(_instance);
-            _localPath = string.IsNullOrWhiteSpace(_vanillaName)
-                ? null
-                : VersionJsonSync.GetVanillaJsonPath(_vanillaName);
+            _localPath = _instance is null ? null : VersionJsonSync.ResolveLocalPath(_instance);
             _backups.Clear();
             ComboBackups.Items.Clear();
             ComboBackups.SelectedItem = null;
