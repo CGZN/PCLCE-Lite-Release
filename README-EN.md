@@ -6,7 +6,7 @@
 
 **A personal fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-2.5.4-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.5.5-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -94,7 +94,7 @@ Not for:
 - Download: [Releases](https://github.com/CGZN/PCLCE-Lite-Release/releases). Each release provides a **framework-dependent** package (requires [.NET 10 Desktop Runtime](https://get.dot.net/10)) and a **self-contained portable** package (bundles the runtime).
 - Changelog: [CHANGELOG.md](CHANGELOG.md).
 - Feedback: [this repository's Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues); please do not submit to upstream repositories.
-- Contributing and development: [CONTRIBUTING.md](CONTRIBUTING.md) (development docs link to `docs.pclc.cc`).
+- Development docs: <https://docs.pclc.cc>.
 
 ## License and compliance
 

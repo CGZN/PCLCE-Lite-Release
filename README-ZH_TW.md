@@ -6,7 +6,7 @@
 
 **PCL Community Edition 的個人分支**
 
-![Version](https://img.shields.io/badge/version-2.5.4-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.5.5-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -94,7 +94,7 @@ PCLCE Lite 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.c
 - 下載：[Releases](https://github.com/CGZN/PCLCE-Lite-Release/releases)。每個版本提供**框架相依版**（需要 [.NET 10 Desktop Runtime](https://get.dot.net/10)）與**自帶執行階段可攜版**兩個套件。
 - 更新日誌：[CHANGELOG.md](CHANGELOG.md)。
 - 問題回饋：[本儲存庫 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，請不要提交到上游儲存庫。
-- 貢獻與開發：[CONTRIBUTING.md](CONTRIBUTING.md)（開發文件連結指向 `docs.pclc.cc`）。
+- 開發文件：<https://docs.pclc.cc>。
 
 ## 授權條款與合規
 
