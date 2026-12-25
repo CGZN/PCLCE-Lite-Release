@@ -6,7 +6,7 @@
 
 **A personal fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-2.5.6-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.5.7-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 

@@ -69,9 +69,9 @@
         <!-- 日志与遥测 -->
         <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
         <!-- 身份认证 -->
-        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
-        <!-- 显式覆盖 IdentityModel 传递引入的 10.0.2：修复 GHSA-jhxf-6qff-p2jg / CVE-2026-128145 -->
-        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.26.0" />
+        <!-- 显式覆盖 IdentityModel 传递引入的旧版本：修复 GHSA-jhxf-6qff-p2jg / CVE-2026-128145 -->
+        <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
         <!-- 验证 -->
         <PackageReference Include="FluentValidation" Version="12.2.0" />
     </ItemGroup>
