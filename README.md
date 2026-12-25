@@ -21,7 +21,7 @@
 
 > ⚠️ 这是**第三方个人分支**，不是 PCL 官方或 PCL 社区版官方发布的产物。
 > 遇到问题请提到[本仓库 Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues)，**不要**向 PCL 或 PCL CE 上游仓库反馈。
-> 本分支的功能开发与维护有 **AI 辅助参与**，产出可能存在疏漏或偏差，欢迎通过 Issues 反馈。
+> 本分支的功能开发与维护由 AI 进行，产出可能存在疏漏或偏差，欢迎通过 Issues 反馈。
 
 ## 功能特性概览
 
@@ -40,7 +40,6 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 
 - 移除遥测上报、地区策略模块，以及 Link / EasyTier 联机模块。
 - 移除启动页的社区提示卡、个性化页的快照版推广横幅、语言设置页的「走向国际化」横幅与翻译平台入口。
-- 公告与社区 DoH 服务（含 `doh.pysio.online`）正常使用，不做域名层面的额外限制。
 
 ### 下载与加载器
 
@@ -68,13 +67,10 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - 「版本文件备份」子页列出备份并展示所选备份相对当前文件的差异摘要；恢复前自动把当前文件另存为 `pre-restore` 备份，因此恢复本身可撤销。
 - 实例概览页的 **FreeType 安全升级**：对生效的 `lwjgl-freetype` 低于 3.4 且未被原生库覆盖表替换的实例显示升级卡片；确认后只把最底层原版 JSON 中 `org.lwjgl:lwjgl-freetype` 整组条目替换为官方 JSON 声明的 3.4.x 条目（官方仍只声明 3.3.3 时提示无法升级），写入前生成 `freetype` 备份。
 
-### 界面与品牌
+### 杂项
 
-- 标题栏与关于页显示名称为 `PCLCE Lite`。
-- 软件图标为平涂品牌蓝 `#1171D1` 底色、白色 `PCLCE Lite` 字标（左侧竖排 `PCLCE`、右侧大字 `Lite`）；`icon.png`、`icon.ico`、`icon.icns`、`icon.svg` 与关于页内嵌图标同步更新。
-- 修复实例预设图标不显示的问题，历史配置中的相对路径会自动规范化为打包资源 URI。
 - 关于页的「关于」卡片列出 Plain Craft Launcher 2、PCL Community Edition、PCLCE-65534 与 PCLCE Lite 的相互关系与官网入口，PCLCE Lite 一行显示当前版本；「开发者」卡片列出龙腾猫跃、PCL Community 与 CGZN；「特别鸣谢」列出提供帮助的个人与组织。
-- 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动；本地 `Debug` 构建不显示。
+- 保留 Minecraft 正版购买劝导：`Beta` / `Release` 构建在未检测到微软正版档案时提示支持正版，「下次一定」不阻断启动。
 
 ## 适合谁
 

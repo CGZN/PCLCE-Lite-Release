@@ -21,7 +21,7 @@
 
 > ⚠️ This is a **third-party personal fork**. It is not published by the PCL authors or the PCL CE team.
 > Please report problems to [this repository's Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues), **not** to PCL or PCL CE upstream.
-> Feature development and maintenance of this fork are **AI-assisted**; the output may contain omissions or deviations, and feedback through Issues is welcome.
+> Feature development and maintenance of this fork are carried out by AI; the output may contain omissions or deviations, and feedback through Issues is welcome.
 
 ## Feature overview
 
@@ -40,7 +40,6 @@ The goal of this fork is to **lift restrictions and streamline features**:
 
 - Removed telemetry reporting, the region policy module, and the Link / EasyTier multiplayer modules.
 - Removed the community notice card on the launch page, the snapshot-build promo banner in Personalization, and the "going international" banner plus translation platform entry in Language settings.
-- Announcements and the community DoH service (including `doh.pysio.online`) are used normally; no additional domain-level restrictions are applied.
 
 ### Downloads and loaders
 
@@ -68,13 +67,10 @@ The Manage card on the instance overview page provides **Verify version files**,
 - The "Version file backups" subpage lists backups and shows a diff summary of the selected backup against the current file; before restoring, the current file is automatically saved as a `pre-restore` backup, so restoring itself can be undone.
 - **FreeType security upgrade** on the instance overview page: shown as an upgrade card for instances whose effective `lwjgl-freetype` is below 3.4 and not replaced by the native library override table; on confirmation, only the whole `org.lwjgl:lwjgl-freetype` group in the base vanilla JSON is replaced with the 3.4.x entries declared in the official JSON (if the official JSON still declares only 3.3.3, it reports that upgrade is unavailable), and a `freetype` backup is created before writing.
 
-### Interface and branding
+### Miscellaneous
 
-- The display name in the title bar and About page is `PCLCE Lite`.
-- The icon is a flat brand-blue `#1171D1` square with a white `PCLCE Lite` wordmark (vertical `PCLCE` on the left, large `Lite` on the right); `icon.png`, `icon.ico`, `icon.icns`, `icon.svg`, and the embedded About page icon are updated together.
-- Fixed preset instance icons not showing; relative paths in existing configs are normalized to packaged resource URIs.
 - The About page's "About" card lists Plain Craft Launcher 2, PCL Community Edition, PCLCE-65534, and PCLCE Lite with their relationships and official links, with the current version shown on the PCLCE Lite row; the "Developer" card lists LTCat (龙腾猫跃), PCL Community, and CGZN; "Special thanks" lists individuals and organizations that helped.
-- The Minecraft purchase prompt required by the PCL license is kept: `Beta` / `Release` builds prompt to support the game when no Microsoft profile is detected, and "maybe later" does not block launch; local `Debug` builds do not show it.
+- The Minecraft purchase prompt required by the PCL license is kept: `Beta` / `Release` builds prompt to support the game when no Microsoft profile is detected, and "maybe later" does not block launch.
 
 ## Who is this for
 
