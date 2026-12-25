@@ -32,7 +32,9 @@ The goal of this fork is to **lift restrictions and streamline features**:
 - **Streamlined features**: removed telemetry reporting, the region policy, the multiplayer modules, etc.;
 - **Security hardening**: filled in the launch security protections missing upstream;
 - **Allow customization**: incompatible loaders changed from "blocking" to "advisory only", leaving the choice to the user;
-- **Ongoing maintenance**: continue fixing defects.
+- **Ongoing maintenance**: a limited-maintenance mode — defects of this fork keep being fixed, and upstream defect and security fixes keep being tracked; upstream new features are brought in only after careful evaluation.
+
+This fork is in **limited-maintenance mode**: upstream defect and security fixes are tracked as the main routine, and the fork does not compete with upstream on feature count or animation polish. New upstream features are not merged automatically; they enter only after careful evaluation of their use case, fit with the goals of this fork, and the cost of maintaining them.
 
 ## Differences from upstream
 
