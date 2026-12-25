@@ -21,18 +21,18 @@
 
 > ⚠️ This is a **third-party personal fork**. It is not published by the PCL authors or the PCL CE team.
 > Please report problems to [this repository's Issues](https://github.com/CGZN/PCLCE-Lite-Release/issues), **not** to PCL or PCL CE upstream.
+> Feature development and maintenance of this fork are **AI-assisted**; the output may contain omissions or deviations, and feedback through Issues is welcome.
 
-## What is this
+## Feature overview
 
 PCLCE Lite is maintained by **CGZN**. It is a secondary development based on [PCL Community Edition](https://github.com/PCL-Community/PCL-CE), which in turn derives from [Plain Craft Launcher 2](https://github.com/Meloong-Git/PCL).
 
-The goal of this fork is to "subtract and harden on top of the original, and keep iterating":
+The goal of this fork is to **lift restrictions and streamline features**:
 
-- **Downloads allowed**: removed the restriction that disallowed downloading the game in mainland China;
-- **Subtract**: removed telemetry reporting, the region policy, the Link / EasyTier multiplayer modules, community notice cards, and all kinds of promotional entries;
-- **Harden**: filled in launch security protections missing upstream (legacy Log4j2 mitigation, Minecraft2Shell mitigation, the official `logging` channel, version file verification and backup/restore);
-- **Adjust policy**: loader compatibility changed from "blocking" to "advisory only", leaving the choice to the user;
-- **Active development**: while keeping the above direction, continue fixing defects, syncing upstream security and critical bug fixes, and accepting evaluated new features.
+- **Streamlined features**: removed telemetry reporting, the region policy, the multiplayer modules, etc.;
+- **Security hardening**: filled in the launch security protections missing upstream;
+- **Allow customization**: incompatible loaders changed from "blocking" to "advisory only", leaving the choice to the user;
+- **Ongoing maintenance**: continue fixing defects.
 
 ## Differences from upstream
 
