@@ -14,7 +14,8 @@ using PCL.UI.Controls.Common;
 using Path = Avalonia.Controls.Shapes.Path;
 using SvgIconControl = PCL.UI.Controls.SvgIcon.SvgIcon;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// 列表项：标题 + 副文本 + 标签 + 图标，可切换为单选、复选或纯点击三种交互。 外层只承接页面转场，内层承载悬停/按下缩放，避免两套
@@ -521,7 +522,7 @@ public partial class MyListItem : Grid, IMyRadio
                     back,
                     1d - back.Opacity,
                     time,
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
             animations.Add(
                 new ColorAnimation(
                     back,
@@ -538,13 +539,13 @@ public partial class MyListItem : Grid, IMyRadio
                         back,
                         1d - backScale.ScaleX,
                         (int)Math.Round(time * 1.6d),
-                        ease: new FluentEaseOut()));
+                        ease: new CubicEaseOut()));
                 animations.Add(
                     new ScaleTransformAnimation(
                         PanBackElement,
                         (_isMouseDown ? 0.98d : 1d) - selfScale.ScaleX,
                         (int)Math.Round(time * (_isMouseDown ? 0.9d : 1.2d)),
-                        ease: new FluentEaseOut()));
+                        ease: new CubicEaseOut()));
             }
         }
         else
@@ -562,13 +563,13 @@ public partial class MyListItem : Grid, IMyRadio
                         PanBackElement,
                         1d - selfScale.ScaleX,
                         time * 3,
-                        ease: new FluentEaseOut()));
+                        ease: new CubicEaseOut()));
                 animations.Add(
                     new ScaleTransformAnimation(
                         back,
                         0.996d - backScale.ScaleX,
                         time,
-                        ease: new FluentEaseOut()));
+                        ease: new CubicEaseOut()));
                 animations.Add(new ScaleTransformAnimation(back, -0.246d, 1, after: true));
             }
         }
@@ -1084,7 +1085,7 @@ public partial class MyListItem : Grid, IMyRadio
                         delta => scale.ScaleY = Math.Max(0d, scale.ScaleY + delta),
                         1d - scale.ScaleY,
                         300,
-                        ease: new BackEaseWithPowerOut(EasePower.Weak)));
+                        ease: new BackEaseOut()));
                 animations.Add(
                     new ColorAnimation(
                         this,
@@ -1100,7 +1101,7 @@ public partial class MyListItem : Grid, IMyRadio
                         delta => scale.ScaleY = Math.Max(0d, scale.ScaleY + delta),
                         -scale.ScaleY,
                         120,
-                        ease: new FluentEaseIn(EasePower.Weak)));
+                        ease: new QuadraticEaseIn()));
                 animations.Add(new OpacityAnimation(check, -check.Opacity, 70, 40));
                 animations.Add(
                     new ColorAnimation(this, ForegroundProperty, "ColorBrush1", 120));

@@ -2,21 +2,18 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using PCL.Core.Logging;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>PCL 侧边栏文字按钮：图标可选，显示/隐藏以透明度与缩放过渡， 按下/释放带弹性回弹，悬停与禁用切换底色。</summary>
 public partial class MyExtraTextButton : Grid
 {
     public delegate void ClickEventHandler(object? sender, PointerReleasedEventArgs? e);
-
-    private const int AnimationColorIn = 120;
-    private const int AnimationColorOut = 150;
 
     public static readonly StyledProperty<string> TextProperty =
         AvaloniaProperty.Register<MyExtraTextButton, string>(nameof(Text), string.Empty);
@@ -32,6 +29,7 @@ public partial class MyExtraTextButton : Grid
     /// <summary>动画键使用的唯一编号。</summary>
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
+    private bool _colorReady;
     private bool _isCommandRunning;
     private bool _isLeftMouseHeld;
     private bool _show;
@@ -53,7 +51,6 @@ public partial class MyExtraTextButton : Grid
         {
             AnimationService.CancelAnimationByName(ScaleKey);
             AnimationService.CancelAnimationByName(MainScaleKey);
-            AnimationService.CancelAnimationByName(ColorKey);
         };
         RefreshIconHostVisibility();
         _SyncCornerRadius();
@@ -158,8 +155,6 @@ public partial class MyExtraTextButton : Grid
 
     private string MainScaleKey => ButtonAnimation.Name("MyExtraTextButton MainScale", Uuid);
 
-    private string ColorKey => ButtonAnimation.Name("MyExtraTextButton Color", Uuid);
-
     public event ClickEventHandler? Click;
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -238,13 +233,13 @@ public partial class MyExtraTextButton : Grid
                         0.15d - ButtonAnimation.CurrentScale(this),
                         400,
                         50,
-                        new BackEaseWithPowerOut()),
+                        new BackEaseOut()),
                     new ScaleTransformAnimation(
                         this,
                         0.85d,
                         160,
                         50,
-                        new FluentEaseOut())
+                        new CubicEaseOut())
                 },
                 MainScaleKey);
             return;
@@ -265,7 +260,7 @@ public partial class MyExtraTextButton : Grid
                     this,
                     -ButtonAnimation.CurrentScale(this),
                     100,
-                    ease: new FluentEaseIn(EasePower.Weak))
+                    ease: new QuadraticEaseIn())
             },
             MainScaleKey);
     }
@@ -287,14 +282,19 @@ public partial class MyExtraTextButton : Grid
                 ? "ColorBrush4"
                 : "ColorBrush3";
 
+        var animateNow = animate && AnimationService.IsEnabled && _colorReady;
+        _colorReady = true;
+
+        ButtonAnimation.SetTransitionsEnabled(PanColor, animateNow);
+
         ButtonAnimation.ApplyColor(
             PanColor,
             Border.BackgroundProperty,
             key,
-            null,
-            !IsEffectivelyEnabled || isPointerOver ? AnimationColorIn : AnimationColorOut,
-            animate,
-            ColorKey);
+            null);
+
+        if (!animateNow && AnimationService.IsEnabled)
+            ButtonAnimation.SetTransitionsEnabled(PanColor, true);
     }
 
     private void _OnPointerPressed(object? sender, PointerPressedEventArgs e)

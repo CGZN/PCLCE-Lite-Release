@@ -1,6 +1,7 @@
 using Avalonia.Media;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     资源页与数据包页共用的底部多选操作条，对齐 WPF <c>CardSelect</c>：
@@ -96,19 +97,19 @@ public partial class MyResourceSelectBar : MyCard
                     this,
                     -27d - _transSelect.Y,
                     120,
-                    ease: new FluentEaseOut(EasePower.Weak)),
+                    ease: new QuadraticEaseOut()),
                 new TranslateYAnimation(
                     this,
                     3d,
                     150,
                     120,
-                    new FluentEaseInOut(EasePower.Weak)),
+                    new QuadraticEaseInOut()),
                 new TranslateYAnimation(
                     this,
                     -1d,
                     90,
                     270,
-                    new FluentEaseInOut(EasePower.Weak))
+                    new QuadraticEaseInOut())
             },
             AnimationKey);
     }
@@ -124,7 +125,7 @@ public partial class MyResourceSelectBar : MyCard
                     this,
                     -10d - _transSelect.Y,
                     90,
-                    ease: new FluentEaseIn(EasePower.Weak)),
+                    ease: new QuadraticEaseIn()),
                 new ActionAnimation(() => IsVisible = false, true)
             },
             AnimationKey);

@@ -1,11 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Media;
-using Avalonia.Styling;
 using PCL.Core.Logging;
-using PCL.UI.Controls.Common;
 
 namespace PCL.UI.Controls;
 

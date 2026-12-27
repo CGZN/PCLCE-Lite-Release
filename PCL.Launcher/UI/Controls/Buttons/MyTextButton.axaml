@@ -7,7 +7,13 @@
     </Label.Styles>
     <Grid>
         <TextBlock x:Name="LabText"
-                   VerticalAlignment="Center" />
+                   VerticalAlignment="Center">
+            <TextBlock.Transitions>
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="00:00:00.100" />
+                </Transitions>
+            </TextBlock.Transitions>
+        </TextBlock>
 		<Border x:Name="BorUnderline"
                 Height="0.5"
                 VerticalAlignment="Bottom"

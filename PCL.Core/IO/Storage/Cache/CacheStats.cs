@@ -1,5 +1,4 @@
-﻿using System;
-
+﻿
 namespace PCL.Core.IO.Storage.Cache;
 
 public record CacheStats

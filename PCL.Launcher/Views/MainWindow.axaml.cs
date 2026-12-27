@@ -14,7 +14,8 @@ using PCL.UI;
 using PCL.UI.SystemIntegration;
 using PCL.Views.Shell;
 
-namespace PCL.Views;
+
+using Avalonia.Animation.Easings;namespace PCL.Views;
 
 /// <summary>
 /// 主窗口：承载标题栏、左右页面宿主、背景层、提示与弹窗层，并接管窗口级交互与退出流程。 页面由 <see cref="PageRouter" /> 按
@@ -34,9 +35,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         ApplyWindowIcon();
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
-        Opacity = 0d;
-        IsHitTestVisible = false;
-        PanRoot.Opacity = 0d;
+        Opacity = StartupEffects.WindowTargetOpacity;
 
         _ = new WindowStateStore(this);
         ApplyDebugWindowSize();
@@ -48,13 +47,19 @@ public partial class MainWindow : Window
         var effects = new StartupEffects(this, _titleBar, _background, _extraButtons);
         _ = new FileDragHandler(this);
         _ = new KeyboardHandler(this, PageLeftHost);
-        _ = new ExitFlow(this, effects.FinishWindowAnimation);
+        _ = new ExitFlow(this);
 
         PageRouter.Attach(PageLeftHost, PageRightHost);
         PageRouter.Navigated += OnNavigated;
         PageRouter.PageHostSwapped += OnPageHostSwapped;
         PageRouter.PageChanged += _ => _extraButtons.RefreshAllStates();
         PageLeftHost.SizeChanged += (_, _) => ScheduleLeftWidthUpdate();
+        PageLeftHost.PropertyChanged += (_, e) =>
+        {
+            // 左栏内容被移除时同步收起背景与阴影，不等换页宽度动画，避免残留一条空左栏
+            if (e.Property == Visual.IsVisibleProperty && !PageLeftHost.IsVisible)
+                CollapseLeftBackground();
+        };
         LocalizationService.LanguageChanged += OnLanguageChangedForLeftWidth;
 
         ApplyRoundedWindowClip();
@@ -79,7 +84,6 @@ public partial class MainWindow : Window
         Opened += (_, _) => UpdateLauncherDpi();
         ScalingChanged += (_, _) => UpdateLauncherDpi();
 
-        _titleBar.TabSelecting += effects.FinishWindowAnimation;
         _titleBar.TabSelected += PageRouter.Navigate;
         _titleBar.BackRequested += () => PageRouter.Back();
         _titleBar.HelpRequested += OpenHelp;
@@ -258,6 +262,13 @@ public partial class MainWindow : Window
         return null;
     }
 
+    /// <summary>立即收起左栏背景与阴影：左栏内容消失时同步清零。</summary>
+    private void CollapseLeftBackground()
+    {
+        AnimationService.CancelAnimationByName(LeftWidthAnimationKey);
+        RectLeftBackground.Width = 0d;
+    }
+
     private void AnimateLeftWidth(double target)
     {
         var current = double.IsNaN(RectLeftBackground.Width)
@@ -281,7 +292,7 @@ public partial class MainWindow : Window
                     RectLeftBackground,
                     target - current,
                     180,
-                    ease: new FluentEaseOut(EasePower.ExtraStrong))
+                    ease: new QuinticEaseOut())
             },
             LeftWidthAnimationKey,
             true);

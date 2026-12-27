@@ -71,16 +71,28 @@ public partial class PageSetupLeft : MyPageLeft
         try
         {
             var forceShow = HiddenFeatureState.ForceShow;
-            foreach (var (_, item) in _items)
-                item.IsVisible = true;
-            foreach (var (title, _) in _groups)
-                title.IsVisible = true;
+            foreach (var (sub, item) in _items)
+                item.IsVisible = forceShow || IsSubPageVisible(sub);
+            foreach (var (title, groupKey) in _groups)
+                title.IsVisible = _items.Any(pair =>
+                    string.Equals(
+                        Page.FindSubPage(pair.Sub)?.GroupKey,
+                        groupKey,
+                        StringComparison.Ordinal)
+                    && pair.Item.IsVisible);
             PanItem.IsVisible = forceShow || Page.VisibleSubPageCount() >= 2;
         }
         catch (Exception)
         {
             // ignored
         }
+    }
+
+    /// <summary>子页是否按隐藏配置可见。</summary>
+    private static bool IsSubPageVisible(SubPageId sub)
+    {
+        return Page.FindSubPage(sub) is { } descriptor
+            && PageDescriptor.IsVisible(descriptor);
     }
 
     public static void NotifyHiddenSettingChanged()
@@ -101,7 +113,8 @@ public partial class PageSetupLeft : MyPageLeft
             },
             _pageProvider,
             RefreshPage,
-            resetSub => _ = ResetPageAsync(resetSub));
+            resetSub => _ = ResetPageAsync(resetSub),
+            includeHidden: true);
         _items.Clear();
         _items.AddRange(result.Items);
         _groups.Clear();
@@ -116,7 +129,6 @@ public partial class PageSetupLeft : MyPageLeft
             return;
         }
 
-        BuildItems();
         ApplyHiddenState();
     }
 

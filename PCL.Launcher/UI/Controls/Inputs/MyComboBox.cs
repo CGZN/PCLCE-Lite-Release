@@ -13,7 +13,8 @@ using PCL.Core.App;
 using PCL.Core.UI.Theme;
 using Path = Avalonia.Controls.Shapes.Path;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     下拉框：在 <see cref="ComboBox" /> 模板上补充主题配色、可编辑文本校验与下拉宽度控制。
@@ -153,8 +154,7 @@ public class MyComboBox : ComboBox
                 _dropDownGlyph,
                 target - rotate.Angle,
                 200,
-                ease: new FluentEaseOut(
-                    EasePower.Strong)),
+                ease: new QuarticEaseOut()),
             GlyphKey);
     }
 

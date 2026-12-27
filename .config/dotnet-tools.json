@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnetunused": {
+      "version": "1.4.0",
+      "commands": [
+        "dotnet-unused"
+      ],
+      "rollForward": false
+    }
+  }
+}

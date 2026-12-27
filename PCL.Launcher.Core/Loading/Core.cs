@@ -1,5 +1,4 @@
-﻿using PCL.Core.App.Localization;
-
+﻿
 namespace PCL;
 
 public static partial class Loading

@@ -1,6 +1,5 @@
 ﻿using PCL.Core.App.Localization;
 using System;
-using System.Collections.Generic;
 
 namespace PCL.Core.UI.Dialogs;
 

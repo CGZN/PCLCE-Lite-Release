@@ -1,5 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Animation.Easings;
 using Avalonia.Media;
 
 namespace PCL.UI.Controls;
@@ -60,7 +61,7 @@ internal static class InputAnimation
         int time,
         string name,
         bool animate = true,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         if (animate && InputTheme.TryColor(target, key, out var targetColor) && CanAnimate(target))
         {
@@ -82,7 +83,7 @@ internal static class InputAnimation
         int time,
         string name,
         bool animate = true,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         if (animate && CanAnimate(target))
         {
@@ -100,7 +101,7 @@ internal static class InputAnimation
         NColor targetColor,
         int time,
         string name,
-        IEasing? ease)
+        Easing? ease)
     {
         AnimationService.CancelAnimationByName(name);
         var delta = targetColor - ReadColor(target, property);
@@ -123,7 +124,7 @@ internal static class InputAnimation
         string name,
         bool animate = true,
         int delay = 0,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         if (animate && CanAnimate(target))
         {
@@ -148,7 +149,7 @@ internal static class InputAnimation
         string name,
         bool animate = true,
         int delay = 0,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         if (animate && CanAnimate(target))
         {

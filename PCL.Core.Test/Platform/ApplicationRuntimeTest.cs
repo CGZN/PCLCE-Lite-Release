@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.Platform;
 
@@ -71,44 +70,4 @@ public sealed class ApplicationRuntimeTest
         };
     }
 
-    private sealed class DisposableProxy : ISystemProxyProvider, IDisposable
-    {
-        public int DisposeCount { get; private set; }
-
-        public void Dispose()
-        {
-            DisposeCount++;
-        }
-
-        public IReadOnlyList<SystemProxyEntry> GetSystemProxies()
-        {
-            return [];
-        }
-
-        public event EventHandler? Changed
-        {
-            add { }
-            remove { }
-        }
-    }
-
-    private sealed class DisposableTheme : ISystemThemeProvider, IDisposable
-    {
-        public int DisposeCount { get; private set; }
-
-        public void Dispose()
-        {
-            DisposeCount++;
-        }
-
-        public bool IsAvailable => false;
-
-        public bool IsDarkMode => false;
-
-        public event EventHandler? ThemeChanged
-        {
-            add { }
-            remove { }
-        }
-    }
 }

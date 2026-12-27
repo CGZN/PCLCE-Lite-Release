@@ -6,7 +6,7 @@
 
 **PCL Community Edition 的個人分支**
 
-![Version](https://img.shields.io/badge/version-2.5.7-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-3.2.4-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -32,7 +32,7 @@ PCLCE Lite 由 **CGZN** 維護，基於 [PCL Community Edition](https://github.c
 - **精簡功能**：移除遙測回報、地區策略、連線模組等；
 - **安全加固**：補齊上游缺少的啟動安全防護；
 - **允許自訂**：把不相容的載入器從「阻擋」改為「只提示」，選擇權交還給使用者；
-- **持續維護**：採用受限維護策略——持續修復本分支缺陷，並持續跟進上游的缺陷與安全修補；上游新特性經仔細評估後擇優納入。
+- **持續維護**：3.x 系列承載功能迭代與體驗改進，2.x 停止功能更新（僅保留安全修補）；持續跟進上游的缺陷與安全修補，上游新特性經仔細評估後擇優納入。
 
 ## 與上游的差異
 

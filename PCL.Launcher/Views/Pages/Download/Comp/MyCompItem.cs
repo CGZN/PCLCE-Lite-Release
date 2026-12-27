@@ -5,7 +5,8 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Download;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Download;
 
 public sealed partial class MyCompItem : Grid
 {
@@ -250,13 +251,13 @@ public sealed partial class MyCompItem : Grid
                     RectBack,
                     1d - RectBack.Opacity,
                     time,
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
             animations.Add(
                 new ScaleTransformAnimation(
                     RectBack,
                     (stateNew == "MouseDown" ? 0.996d : 1d) - scale.ScaleX,
                     (int)Math.Round(time * 1.2d),
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
         }
         else
         {
@@ -279,7 +280,7 @@ public sealed partial class MyCompItem : Grid
                     RectBack,
                     0.996d - scale.ScaleX,
                     time,
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
             animations.Add(new ScaleTransformAnimation(RectBack, -0.196d, 1, after: true));
         }
 

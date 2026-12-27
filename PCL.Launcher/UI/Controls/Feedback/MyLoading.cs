@@ -9,7 +9,8 @@ using Avalonia.Threading;
 using PCL.Core.App.Localization;
 using Path = Avalonia.Controls.Shapes.Path;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// 加载状态提示：镐子图标加一行状态文本，可叠加进度值或切换为错误态。 状态由 <see cref="State" />、
@@ -495,18 +496,18 @@ public class MyLoading : Grid
                     -20d - FeedbackAnimation.CurrentAngle(_pathPickaxe),
                     350,
                     250,
-                    new BackEaseWithPowerIn(EasePower.Weak)),
+                    new BackEaseIn()),
                 new RotateTransformAnimation(
                     _pathPickaxe,
                     50d,
                     900,
-                    ease: new FluentEaseOut(),
+                    ease: new CubicEaseOut(),
                     after: true),
                 new RotateTransformAnimation(
                     _pathPickaxe,
                     25d,
                     900,
-                    ease: new ElasticEaseOut(EasePower.Weak)),
+                    ease: new ElasticEaseOut()),
                 new ActionAnimation(() =>
                 {
                     _pathLeft.Opacity = 1d;
@@ -520,23 +521,23 @@ public class MyLoading : Grid
                     _pathLeft,
                     -5d,
                     180,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new YAnimation(
                     _pathLeft,
                     -6d,
                     180,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new OpacityAnimation(_pathRight, -1d, 100, 50),
                 new XAnimation(
                     _pathRight,
                     5d,
                     180,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new YAnimation(
                     _pathRight,
                     -6d,
                     180,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(
                     () =>
                     {
@@ -583,7 +584,7 @@ public class MyLoading : Grid
                 (isError ? 1d : 0.5d) - FeedbackAnimation.CurrentScale(_pathError),
                 isError ? 400 : 200,
                 isError ? 300 + wait : 0,
-                isError ? new BackEaseWithPowerOut() : null)
+                isError ? new BackEaseOut() : null)
         };
 
         foreach (var (targetControl, property) in new (Control Control, AvaloniaProperty Property)[]

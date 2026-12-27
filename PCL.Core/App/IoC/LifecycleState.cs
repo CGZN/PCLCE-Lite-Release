@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Threading;
-using System.Threading.Tasks;
 using PCL.Core.Logging;
 
 namespace PCL.Core.App.IoC;

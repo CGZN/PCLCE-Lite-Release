@@ -15,7 +15,6 @@ public static class PageNavigationListBuilder
     private static void SetActionTip(MyIconButton button, string key)
     {
         button.SetLocalizedValue(ToolTip.TipProperty, key);
-        Tooltip.SetFollowCursor(button, false);
         ToolTip.SetPlacement(button, PlacementMode.Right);
         ToolTip.SetVerticalOffset(button, -1d);
         ToolTip.SetShowDelay(button, 200);
@@ -60,13 +59,14 @@ public static class PageNavigationListBuilder
         Func<SubPageId, Control?>? pageProvider = null,
         Action<SubPageId>? onRefresh = null,
         Action<SubPageId>? onReset = null,
-        Thickness? categoryMargin = null)
+        Thickness? categoryMargin = null,
+        bool includeHidden = false)
     {
         panel.Children.Clear();
 
         var items = new List<(SubPageId, MyListItem)>();
         var groups = new List<(TextBlock, string)>();
-        var visible = page.VisibleSubPages(forceShow);
+        var visible = includeHidden ? page.SubPages : page.VisibleSubPages(forceShow);
         var orderedGroups = page
             .Groups
             .OrderBy(group => group.Order)
@@ -112,7 +112,7 @@ public static class PageNavigationListBuilder
                     SvgIcon = sub.IconKey,
                     LogoScale = sub.LogoScale,
                     Tag = sub.Id,
-                    IsVisible = true
+                    IsVisible = forceShow || PageDescriptor.IsVisible(sub)
                 };
                 item.SetLocalizedValue(MyListItem.TitleProperty, sub.TitleKey);
                 item.Check += (sender, _) =>

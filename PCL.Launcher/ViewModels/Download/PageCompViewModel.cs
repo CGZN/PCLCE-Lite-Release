@@ -288,13 +288,6 @@ public partial class PageCompViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void Retry()
-    {
-        if (Loader is { State: LoadState.Failed })
-            StartLoad(true);
-    }
-
-    [RelayCommand]
     public static async Task InstallModPack()
     {
         await Modpack.ModpackInstall();

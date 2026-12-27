@@ -4,7 +4,6 @@ using Avalonia.Interactivity;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
-using PCL.Core.Platform;
 using PCL.Core.UI.Dialogs;
 using PCL.Navigation;
 using PCL.UI;

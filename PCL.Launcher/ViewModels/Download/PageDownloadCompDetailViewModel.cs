@@ -235,17 +235,6 @@ public partial class PageDownloadCompDetailViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void Retry()
-    {
-        if (Loader is null)
-            return;
-        if (Loader.State == LoadState.Failed)
-            Loader.Start(0, true);
-        else
-            StartLoad();
-    }
-
-    [RelayCommand]
     private void SelectInstanceFilter(CompFilterOption? option)
     {
         SetInstanceFilter(option);

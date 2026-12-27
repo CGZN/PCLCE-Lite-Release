@@ -5,7 +5,8 @@ using Avalonia.Threading;
 using PCL.Navigation;
 using PCL.Views.Pages;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// 页面右栏容器：管理内容页与加载环的显示状态。
@@ -789,16 +790,16 @@ public class MyPageRight : Decorator, IPageView, IPageRightContainer, IDisposabl
                             1d,
                             100,
                             delay,
-                            new FluentEaseOut(EasePower.Weak)));
+                            new QuadraticEaseOut()));
                     aniList.Add(
-                        new TranslateYAnimation(control, 5d, 250, delay, new FluentEaseOut()));
+                        new TranslateYAnimation(control, 5d, 250, delay, new CubicEaseOut()));
                     aniList.Add(
                         new TranslateYAnimation(
                             control,
                             11d,
                             350,
                             delay,
-                            new BackEaseWithPowerOut()));
+                            new BackEaseOut()));
                     delay = Math.Min(delay + 25, MaxStaggerDelay);
                 }
         }

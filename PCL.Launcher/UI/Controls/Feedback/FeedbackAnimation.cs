@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Media;
 
@@ -62,7 +63,7 @@ internal static class FeedbackAnimation
         AvaloniaProperty property,
         NColor target,
         int time,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         return new ColorAnimation(
             control,

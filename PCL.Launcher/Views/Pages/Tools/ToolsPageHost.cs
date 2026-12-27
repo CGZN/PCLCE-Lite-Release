@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Tools;
 
 /// <summary>工具页宿主：左栏常驻一份，右栏按子页描述缓存。</summary>
@@ -33,7 +34,7 @@ public sealed class ToolsPageHost : IPageHost
 
     public string GetTitle(PageRoute stack)
     {
-        var sub = _descriptor.NormalizeSubPage(stack.SubPage);
+        var sub = _descriptor.NormalizeSubPage(stack.SubPage, HiddenFeatureState.ForceShow);
         var descriptor = _descriptor.FindSubPage(sub);
         return descriptor is null ? string.Empty : Lang.Text(descriptor.TitleKey);
     }

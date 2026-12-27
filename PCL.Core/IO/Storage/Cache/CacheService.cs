@@ -2,7 +2,6 @@
 using PCL.Core.App;
 using PCL.Core.IO.Storage.Cache.Model;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;

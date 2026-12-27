@@ -10,7 +10,8 @@ using PCL.Core.Logging;
 using PCL.Core.UI.Dialogs;
 using PCL.UI.Controls;
 
-namespace PCL.UI.Dialogs;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Dialogs;
 
 /// <summary>弹窗卡片：统一的标题、分隔线、正文滚动区、页脚与三按钮行。 子类负责填入正文/页脚，并决定各按钮的确认语义。</summary>
 public abstract class MyMsgDialogBase : UserControl
@@ -191,13 +192,13 @@ public abstract class MyMsgDialogBase : UserControl
                     -_translate.Y,
                     EnterDuration,
                     60,
-                    new BackEaseWithPowerOut(EasePower.Weak)),
+                    new BackEaseOut()),
                 new DoubleAnimation(
                     delta => _rotate.Angle += delta,
                     -_rotate.Angle,
                     EnterDuration,
                     60,
-                    new FluentEaseOut(EasePower.Weak))
+                    new QuadraticEaseOut())
             },
             "MyMsg Enter " + GetHashCode());
     }
@@ -222,13 +223,13 @@ public abstract class MyMsgDialogBase : UserControl
                     ExitOffsetY - _translate.Y,
                     ExitDuration,
                     0,
-                    new FluentEaseOut()),
+                    new CubicEaseOut()),
                 new DoubleAnimation(
                     delta => _rotate.Angle += delta,
                     ExitAngle - _rotate.Angle,
                     ExitDuration,
                     0,
-                    new FluentEaseIn(EasePower.Weak)),
+                    new QuadraticEaseIn()),
                 new ActionAnimation(() => completed?.Invoke(), true)
             },
             "MyMsg Exit " + GetHashCode());

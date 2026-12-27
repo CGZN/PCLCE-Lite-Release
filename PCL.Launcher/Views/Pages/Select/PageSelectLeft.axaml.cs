@@ -10,7 +10,8 @@ using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Common;
 
-namespace PCL.Views.Pages.Select;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Select;
 
 /// <summary>
 /// Minecraft 文件夹选择页左栏：文件夹的排序、拖拽、重命名、增删与切换。 显示名不允许包含 <c>&gt;</c> 与 <c>|</c>（它们是
@@ -450,7 +451,7 @@ public partial class PageSelectLeft : MyPageLeft, IRefreshable
                     delta => MoveGhost(from + (to - from) * (progress += delta)),
                     1d,
                     ReturnDuration,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(
                     () =>
                     {

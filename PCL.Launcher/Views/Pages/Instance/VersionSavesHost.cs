@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Instance;
 
 /// <summary>存档管理页宿主：左栏为存档信息/数据包切换，右栏按子页描述缓存； 导航参数为存档文件夹绝对路径。</summary>
@@ -38,7 +39,7 @@ public sealed class VersionSavesHost(
     public Control GetRight(PageRoute stack)
     {
         ApplySaveFolder(stack);
-        var subType = descriptor.NormalizeSubPage(stack.SubPage);
+        var subType = descriptor.NormalizeSubPage(stack.SubPage, HiddenFeatureState.ForceShow);
         if (_rightPages.TryGetValue(subType, out var cached))
             return cached;
 

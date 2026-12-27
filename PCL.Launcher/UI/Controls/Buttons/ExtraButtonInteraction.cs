@@ -1,7 +1,8 @@
 using System.Windows.Input;
 using Avalonia.Controls;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>两个附加按钮共用的命令、缩放与离场回弹逻辑。</summary>
 internal static class ExtraButtonInteraction
@@ -58,12 +59,12 @@ internal static class ExtraButtonInteraction
                     scaleSurface,
                     targetScale - ButtonAnimation.CurrentScale(scaleSurface),
                     800,
-                    ease: new FluentEaseOut(EasePower.Strong)),
+                    ease: new QuarticEaseOut()),
                 new ScaleTransformAnimation(
                     scaleSurface,
                     reboundScale,
                     reboundDuration,
-                    ease: new FluentEaseOut())
+                    ease: new CubicEaseOut())
             },
             animationKey);
     }
@@ -81,7 +82,7 @@ internal static class ExtraButtonInteraction
                 scaleSurface,
                 1d - ButtonAnimation.CurrentScale(scaleSurface),
                 300,
-                ease: new BackEaseWithPowerOut()),
+                ease: new BackEaseOut()),
             animationKey);
     }
 
@@ -93,23 +94,11 @@ internal static class ExtraButtonInteraction
                     scaleSurface,
                     1d - ButtonAnimation.CurrentScale(scaleSurface),
                     500,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 animationKey);
         else
             ButtonAnimation.SetScale(scaleSurface, 1d);
-    }
-
-    public static void StopAnimations(
-        string scaleKey,
-        string mainScaleKey,
-        string colorKey)
-    {
-        AnimationService.CancelAnimationByName(scaleKey);
-        AnimationService.CancelAnimationByName(mainScaleKey);
-        AnimationService.CancelAnimationByName(colorKey);
-    }
-
-    public static void OnPointerExited(
+    }public static void OnPointerExited(
         Control owner,
         Control scaleSurface,
         string animationKey,

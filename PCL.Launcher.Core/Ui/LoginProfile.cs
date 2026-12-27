@@ -1,6 +1,5 @@
 using PCL.Core.Minecraft.IdentityModel;
 using PCL.Core.Minecraft.IdentityModel.OAuth;
-using PCL.Core.Minecraft.Profile.Authentication;
 
 using PCL.Core.Platform;
 

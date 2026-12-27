@@ -9,6 +9,11 @@
         <Border x:Name="PanBack"
                 CornerRadius="1000"
                 IsHitTestVisible="False">
+            <Border.Transitions>
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="00:00:00.150" />
+                </Transitions>
+            </Border.Transitions>
             <Grid x:Name="IconHost"
                   Margin="5"
                   RenderTransformOrigin="0.5,0.5">
@@ -17,7 +22,13 @@
                 </Grid.RenderTransform>
                 <Path x:Name="Path"
                       Stretch="Uniform"
-                      RenderTransformOrigin="0.5,0.5" />
+                      RenderTransformOrigin="0.5,0.5">
+                    <Path.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Fill" Duration="00:00:00.150" />
+                        </Transitions>
+                    </Path.Transitions>
+                </Path>
                 <svg:SvgIcon x:Name="ShapeSvgIcon"
                              Stretch="Uniform"
                              IsVisible="False"

@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Instance;
 
 /// <summary>实例设置页宿主：左栏为设置子页导航，右栏按子页描述缓存页面。</summary>
@@ -36,7 +37,7 @@ public sealed class InstanceSetupHost(
 
     public Control GetRight(PageRoute stack)
     {
-        var subType = descriptor.NormalizeSubPage(stack.SubPage);
+        var subType = descriptor.NormalizeSubPage(stack.SubPage, HiddenFeatureState.ForceShow);
         if (_rightPages.TryGetValue(subType, out var cached))
             return cached;
 

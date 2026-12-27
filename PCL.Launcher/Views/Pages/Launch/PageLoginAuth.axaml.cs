@@ -1,7 +1,8 @@
 using Avalonia.Controls;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Launch;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Launch;
 
 /// <summary>
 /// 第三方（Authlib-Injector）登录视图：支持密码与 OAuth（Yggdrasil Connect 设备码）两种模式。 内置清单中的服务器直接进入
@@ -102,7 +103,7 @@ public partial class PageLoginAuth : LoginPageBase
             control.Opacity = 0d;
             var targetOpacity = GetModeTargetOpacity(control);
             animations.Add(
-                new OpacityAnimation(control, targetOpacity, 130, 20, new FluentEaseIn()));
+                new OpacityAnimation(control, targetOpacity, 130, 20, new CubicEaseIn()));
         }
 
         AnimationService.Run(animations, "Profile Authentication Mode");

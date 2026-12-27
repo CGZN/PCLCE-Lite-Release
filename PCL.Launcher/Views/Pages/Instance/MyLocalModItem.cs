@@ -6,7 +6,8 @@ using Avalonia.Media;
 using Avalonia.VisualTree;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Instance;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Instance;
 
 /// <summary>
 /// 实例资源列表项，对齐 WPF <c>MyLocalCompItem</c>： 44px 单行、34px
@@ -156,11 +157,6 @@ public partial class MyLocalModItem : Grid
 
     public event Action<MyLocalModItem>? InfoRequested;
 
-    public event Action<MyLocalModItem>? OpenLocationRequested;
-
-    public event Action<MyLocalModItem>? DeleteRequested;
-
-    public event Action<MyLocalModItem>? EnableDisableRequested;
 
     public event Action<MyLocalModItem>? Clicked;
 
@@ -326,13 +322,13 @@ public partial class MyLocalModItem : Grid
                     RectBack,
                     1d - RectBack.Opacity,
                     time,
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
             animations.Add(
                 new ScaleTransformAnimation(
                     RectBack,
                     (stateNew == "MouseDown" ? 0.996d : 1d) - scale.ScaleX,
                     (int)Math.Round(time * 1.2d),
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
         }
         else
         {
@@ -344,7 +340,7 @@ public partial class MyLocalModItem : Grid
                     RectBack,
                     0.996d - scale.ScaleX,
                     time,
-                    ease: new FluentEaseOut()));
+                    ease: new CubicEaseOut()));
             animations.Add(new ScaleTransformAnimation(RectBack, -0.196d, 1, after: true));
         }
 
@@ -438,13 +434,13 @@ public partial class MyLocalModItem : Grid
                     RectCheck,
                     delta * 0.4d,
                     200,
-                    ease: new FluentEaseOut(EasePower.Weak)));
+                    ease: new QuadraticEaseOut()));
             animations.Add(
                 new HeightAnimation(
                     RectCheck,
                     delta * 0.6d,
                     300,
-                    ease: new BackEaseWithPowerOut(EasePower.Weak)));
+                    ease: new BackEaseOut()));
             animations.Add(new OpacityAnimation(RectCheck, 1d - RectCheck.Opacity, 30));
             animations.Add(
                 new ColorAnimation(LabTitle, TextBlock.ForegroundProperty, titleKey, 200));
@@ -456,7 +452,7 @@ public partial class MyLocalModItem : Grid
                     RectCheck,
                     -RectCheck.Height,
                     120,
-                    ease: new FluentEaseIn(EasePower.Weak)));
+                    ease: new QuadraticEaseIn()));
             animations.Add(new OpacityAnimation(RectCheck, -RectCheck.Opacity, 70, 40));
             animations.Add(
                 new ColorAnimation(LabTitle, TextBlock.ForegroundProperty, titleKey, 120));
@@ -492,31 +488,6 @@ public partial class MyLocalModItem : Grid
     private sealed class ItemHost(MyLocalModItem owner) : ILocalModItemHost
     {
         public Comp.CompType CompType => owner.Entry.Comp?.Type ?? Comp.CompType.Mod;
-
-        public void OpenFileLocation(LocalComp.LocalCompFile entry)
-        {
-            owner.OpenLocationRequested?.Invoke(owner);
-        }
-
-        public void ShowInfo(LocalComp.LocalCompFile entry)
-        {
-            owner.InfoRequested?.Invoke(owner);
-        }
-
-        public void Delete(LocalComp.LocalCompFile entry)
-        {
-            owner.DeleteRequested?.Invoke(owner);
-        }
-
-        public void ToggleEnabled(LocalComp.LocalCompFile entry)
-        {
-            owner.EnableDisableRequested?.Invoke(owner);
-        }
-
-        public void EnterFolder(string path)
-        {
-            owner.FolderEntered?.Invoke(owner);
-        }
 
         public void Update(LocalComp.LocalCompFile entry)
         {

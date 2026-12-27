@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
-using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
 
 namespace PCL;
@@ -13,16 +12,6 @@ public interface ILocalModItemHost
 {
     /// <summary>当前页面管理的资源类型。</summary>
     Comp.CompType CompType { get; }
-
-    void OpenFileLocation(LocalComp.LocalCompFile entry);
-
-    void ShowInfo(LocalComp.LocalCompFile entry);
-
-    void Delete(LocalComp.LocalCompFile entry);
-
-    void ToggleEnabled(LocalComp.LocalCompFile entry);
-
-    void EnterFolder(string path);
 
     void Update(LocalComp.LocalCompFile entry);
 
@@ -305,47 +294,6 @@ public partial class MyLocalModItemViewModel : ViewModelBase
             ];
 
         IsTagsVisible = TagKeys.Count > 0;
-    }
-
-    [RelayCommand]
-    private void OpenFileLocation()
-    {
-        if (Entry is not null)
-            Host?.OpenFileLocation(Entry);
-    }
-
-    [RelayCommand]
-    private void ShowInfo()
-    {
-        if (Entry is not null)
-            Host?.ShowInfo(Entry);
-    }
-
-    [RelayCommand]
-    private void Delete()
-    {
-        if (Entry is not null)
-            Host?.Delete(Entry);
-    }
-
-    [RelayCommand]
-    private void ToggleEnabled()
-    {
-        if (Entry is not null)
-            Host?.ToggleEnabled(Entry);
-    }
-
-    [RelayCommand]
-    private void EnterFolder()
-    {
-        if (Entry is { IsFolder: true })
-            Host?.EnterFolder(Entry.ActualPath);
-    }
-
-    [RelayCommand]
-    private void ToggleChecked()
-    {
-        IsChecked = !IsChecked;
     }
 
     [RelayCommand]

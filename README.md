@@ -6,7 +6,7 @@
 
 **PCL Community Edition 的个人分支**
 
-![Version](https://img.shields.io/badge/version-2.5.7-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-3.2.4-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -32,7 +32,7 @@ PCLCE Lite 由 **CGZN** 维护，基于 [PCL Community Edition](https://github.c
 - **精简功能**：移除遥测上报、地区策略、联机模块等；
 - **安全加固**：补齐上游缺失的启动安全防护；
 - **允许自定义**：把不兼容的加载器从「阻断」改为「只提示」，选择权交还给用户；
-- **保持维护**：采用受限维护策略——持续修复本分支缺陷，并持续跟进上游的缺陷与安全修复；上游新特性经仔细评估后择优纳入。
+- **持续维护**：3.x 系列承载功能迭代与体验改进，2.x 停止功能更新（仅保留安全修复）；持续跟进上游的缺陷与安全修复，上游新特性经仔细评估后择优纳入。
 
 ## 与上游的差异
 

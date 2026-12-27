@@ -7,7 +7,8 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using PCL.Core.Logging;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// PCL 侧边栏圆形附加按钮：显示时以缩放与高度动画展开，按下/释放带弹性回弹， 悬停与禁用切换底色；<see cref="Progress" />
@@ -20,10 +21,6 @@ public partial class MyExtraButton : Grid
     public delegate void RightClickEventHandler(object? sender, PointerReleasedEventArgs e);
 
     public delegate bool ShowCheckDelegate();
-
-    // 悬停/离开的配色渐变时长（毫秒）。
-    private const int AnimationColorIn = 120;
-    private const int AnimationColorOut = 150;
 
     public static readonly StyledProperty<ICommand?> CommandProperty =
         AvaloniaProperty.Register<MyExtraButton, ICommand?>(nameof(Command));
@@ -57,6 +54,7 @@ public partial class MyExtraButton : Grid
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
     private readonly RectangleGeometry _rectProgress = new(new Rect(0d, 5d, 40d, 35d));
+    private bool _colorReady;
     private bool _isCommandRunning;
     private bool _isLeftMouseHeld;
     private bool _isRightClickCommandRunning;
@@ -68,6 +66,7 @@ public partial class MyExtraButton : Grid
     {
         InitializeComponent();
 
+        IsTabStop = false;
         Tooltip.Enable();
 
         PanProgress.Clip = _rectProgress;
@@ -146,8 +145,6 @@ public partial class MyExtraButton : Grid
 
     private string MainScaleKey => ButtonAnimation.Name("MyExtraButton MainScale", Uuid);
 
-    private string ColorKey => ButtonAnimation.Name("MyExtraButton Color", Uuid);
-
     public event ClickEventHandler? Click;
 
     public event RightClickEventHandler? RightClick;
@@ -189,14 +186,19 @@ public partial class MyExtraButton : Grid
                 ? "ColorBrush4"
                 : "ColorBrush3";
 
+        var animateNow = AnimationService.IsEnabled && _colorReady;
+        _colorReady = true;
+
+        ButtonAnimation.SetTransitionsEnabled(PanColor, animateNow);
+
         ButtonAnimation.ApplyColor(
             PanColor,
             Border.BackgroundProperty,
             key,
-            null,
-            !IsEffectivelyEnabled || PanClick.IsPointerOver ? AnimationColorIn : AnimationColorOut,
-            true,
-            ColorKey);
+            null);
+
+        if (!animateNow && AnimationService.IsEnabled)
+            ButtonAnimation.SetTransitionsEnabled(PanColor, true);
     }
 
     /// <summary>发出一圈波浪效果提示：插入圆形 Border，放大并淡出后移除。 动画关闭时不产生视觉效果。</summary>
@@ -234,9 +236,7 @@ public partial class MyExtraButton : Grid
                     shape,
                     13d,
                     1000,
-                    ease: new FluentEaseInOut(
-                        EasePower.Strong,
-                        0.3d)),
+                    ease: new QuarticEaseInOut()),
                 new OpacityAnimation(shape, -0.5d, 1000),
                 new ActionAnimation(() => PanScale.Children.Remove(shape), true)
             },
@@ -303,6 +303,7 @@ public partial class MyExtraButton : Grid
         }
 
         IsHitTestVisible = value;
+        IsTabStop = value;
 
         if (value)
         {
@@ -323,18 +324,18 @@ public partial class MyExtraButton : Grid
                         0.3d - ButtonAnimation.CurrentScale(this),
                         500,
                         60,
-                        new FluentEaseOut(EasePower.Weak)),
+                        new QuadraticEaseOut()),
                     new ScaleTransformAnimation(
                         this,
                         0.7d,
                         500,
                         60,
-                        new BackEaseWithPowerOut(EasePower.Weak)),
+                        new BackEaseOut()),
                     new HeightAnimation(
                         this,
                         50d - CurrentHeight(),
                         200,
-                        ease: new FluentEaseOut(EasePower.Weak))
+                        ease: new QuadraticEaseOut())
                 },
                 MainScaleKey);
             return;
@@ -355,13 +356,13 @@ public partial class MyExtraButton : Grid
                     this,
                     -ButtonAnimation.CurrentScale(this),
                     100,
-                    ease: new FluentEaseIn(EasePower.Weak)),
+                    ease: new QuadraticEaseIn()),
                 new HeightAnimation(
                     this,
                     -CurrentHeight(),
                     400,
                     100,
-                    new FluentEaseOut()),
+                    new CubicEaseOut()),
                 new ActionAnimation(
                     () =>
                     {
@@ -396,7 +397,8 @@ public partial class MyExtraButton : Grid
 
     private void _StopAnimations()
     {
-        ExtraButtonInteraction.StopAnimations(ScaleKey, MainScaleKey, ColorKey);
+        AnimationService.CancelAnimationByName(ScaleKey);
+        AnimationService.CancelAnimationByName(MainScaleKey);
     }
 
     private void _OnPointerPressed(object? sender, PointerPressedEventArgs e)

@@ -929,7 +929,9 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
             }
 
             var identifier = McInstallPipeline.GetIdentifier(instance.PathInstance);
-            if (Loading.loaderTaskbar.Any(loader => loader.Identifier == identifier))
+            if (Loading.loaderTaskbar.Any(
+                    loader => loader.Identifier == identifier
+                        && loader.State is LoadState.Waiting or LoadState.Loading))
             {
                 HintService.Show(
                     Hints.Error(Lang.Text("Minecraft.Download.Error.InstanceDownloading")));

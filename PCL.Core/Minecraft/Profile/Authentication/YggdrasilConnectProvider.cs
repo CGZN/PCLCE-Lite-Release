@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Security;
 using System.Text.Json.Serialization;
 using System.Text.Json.Nodes;
@@ -15,7 +14,6 @@ using PCL.Core.Minecraft.IdentityModel;
 using PCL.Core.Minecraft.IdentityModel.Extensions.JsonWebToken;
 using PCL.Core.Minecraft.IdentityModel.Extensions.YggdrasilConnect;
 using PCL.Core.Minecraft.IdentityModel.OAuth;
-using PCL.Core.Minecraft.IdentityModel.Yggdrasil;
 using PCL.Core.Minecraft.Profile.Models;
 using YggdrasilProfile = PCL.Core.Minecraft.IdentityModel.Yggdrasil.Profile;
 

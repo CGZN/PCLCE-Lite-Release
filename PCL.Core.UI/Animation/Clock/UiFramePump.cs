@@ -4,7 +4,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Threading;
 using PCL.Core.Logging;
-using PCL.Core.UI.Animation.Core;
 
 namespace PCL.Core.UI.Animation.Clock;
 

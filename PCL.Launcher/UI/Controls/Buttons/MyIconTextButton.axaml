@@ -2,6 +2,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svg="using:PCL.UI.Controls.SvgIcon"
         x:Class="PCL.UI.Controls.MyIconTextButton">
+    <Border.Transitions>
+        <Transitions>
+            <BrushTransition Property="Background" Duration="00:00:00.100" />
+        </Transitions>
+    </Border.Transitions>
     <Border.Styles>
         <StyleInclude Source="avares://PCL.Launcher/UI/Styles/Controls/MyIconTextButton.axaml" />
     </Border.Styles>
@@ -20,7 +25,13 @@
                 <Path x:Name="ShapeLogo"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch"
-                      Stretch="Uniform" />
+                      Stretch="Uniform">
+                    <Path.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Fill" Duration="00:00:00.100" />
+                        </Transitions>
+                    </Path.Transitions>
+                </Path>
                 <svg:SvgIcon x:Name="ShapeSvgIcon"
                              Stretch="Uniform"
                              IsVisible="False"
@@ -28,7 +39,13 @@
             </Grid>
             <TextBlock x:Name="LabText"
                        Margin="7,0,12,0"
-                       VerticalAlignment="Center" />
+                       VerticalAlignment="Center">
+                <TextBlock.Transitions>
+                    <Transitions>
+                        <BrushTransition Property="Foreground" Duration="00:00:00.100" />
+                    </Transitions>
+                </TextBlock.Transitions>
+            </TextBlock>
         </StackPanel>
         <Border x:Name="FocusRing"
                 Classes="FocusRing"

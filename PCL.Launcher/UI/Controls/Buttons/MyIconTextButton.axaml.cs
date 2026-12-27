@@ -2,7 +2,6 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Media;
@@ -43,6 +42,7 @@ public partial class MyIconTextButton : Border
     /// <summary>动画键使用的唯一编号。</summary>
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
+    private bool _colorReady;
     private bool _hasLegacyLogo;
     private bool _isCommandRunning;
     private bool _isMouseDown;
@@ -64,12 +64,6 @@ public partial class MyIconTextButton : Border
 
         Loaded += (_, _) => RefreshColor(false);
         ActualThemeVariantChanged += (_, _) => RefreshColor(false);
-        Unloaded += (_, _) =>
-        {
-            AnimationService.CancelAnimationByName(BackgroundKey);
-            AnimationService.CancelAnimationByName(ForegroundKey);
-            AnimationService.CancelAnimationByName(IconKey);
-        };
     }
 
     /// <summary>最近一次点击携带的修饰键；键盘和自动化调用为 <see cref="KeyModifiers.None" />。</summary>
@@ -160,12 +154,6 @@ public partial class MyIconTextButton : Border
 
     private bool HasAnyIcon => IsUsingSvgIcon || _hasLegacyLogo;
 
-    private string BackgroundKey => ButtonAnimation.Name("MyIconTextButton Background", Uuid);
-
-    private string ForegroundKey => ButtonAnimation.Name("MyIconTextButton Foreground", Uuid);
-
-    private string IconKey => ButtonAnimation.Name("MyIconTextButton Icon", Uuid);
-
     public event ClickEventHandler? Click;
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -211,34 +199,37 @@ public partial class MyIconTextButton : Border
                     ? "ColorBrushBg1"
                     : "ColorBrushSemiTransparent";
 
-        var time = _isMouseDown ? 70 : IsPointerOver ? 100 : 150;
+        var animateNow = animate && AnimationService.IsEnabled && _colorReady;
+        _colorReady = true;
+
+        ButtonAnimation.SetTransitionsEnabled(this, animateNow);
+        ButtonAnimation.SetTransitionsEnabled(LabText, animateNow);
+        ButtonAnimation.SetTransitionsEnabled(ShapeLogo, animateNow);
 
         ButtonAnimation.ApplyColor(
             this,
             BackgroundProperty,
             background ?? string.Empty,
-            background is null ? (NColor?)new NColor(Colors.Transparent) : null,
-            time,
-            animate,
-            BackgroundKey);
+            background is null ? (NColor?)new NColor(Colors.Transparent) : null);
 
         ButtonAnimation.ApplyColor(
             LabText,
             TextBlock.ForegroundProperty,
             foreground,
-            null,
-            time,
-            animate,
-            ForegroundKey);
+            null);
 
         ButtonAnimation.ApplyColor(
             ShapeLogo,
             Shape.FillProperty,
             foreground,
-            null,
-            time,
-            animate,
-            IconKey);
+            null);
+
+        if (!animateNow && AnimationService.IsEnabled)
+        {
+            ButtonAnimation.SetTransitionsEnabled(this, true);
+            ButtonAnimation.SetTransitionsEnabled(LabText, true);
+            ButtonAnimation.SetTransitionsEnabled(ShapeLogo, true);
+        }
     }
 
     private void _ApplyColorClasses()

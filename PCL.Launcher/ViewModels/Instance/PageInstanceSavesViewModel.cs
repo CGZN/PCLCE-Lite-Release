@@ -337,12 +337,6 @@ public partial class PageInstanceSavesViewModel : ViewModelBase
         }
     }
 
-    [RelayCommand]
-    private async Task DeleteSave(string? folder)
-    {
-        await DeleteSaveAsync(folder);
-    }
-
     public async Task<bool> DeleteSaveAsync(string? folder)
     {
         if (string.IsNullOrEmpty(folder))

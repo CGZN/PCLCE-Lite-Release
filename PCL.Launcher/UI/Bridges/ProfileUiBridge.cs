@@ -3,7 +3,6 @@ using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.IdentityModel;
 using PCL.Core.Minecraft.IdentityModel.OAuth;
 using PCL.Core.Minecraft.Profile;
-using PCL.Core.Minecraft.Profile.Authentication;
 using PCL.Core.Minecraft.Profile.Models;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.Utils;

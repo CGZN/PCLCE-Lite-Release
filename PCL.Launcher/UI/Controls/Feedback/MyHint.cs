@@ -1,10 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Metadata;
 using Avalonia.Threading;
 using PCL.Core.App.Configuration;
 using PCL.Core.UI.Theme;

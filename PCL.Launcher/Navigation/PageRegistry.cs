@@ -8,7 +8,6 @@ public static class PageRegistry
     private static readonly Dictionary<PageId, IPageHost> Hosts = new();
     private static readonly Lock Lock = new();
     private static PageHostFactory? _factory;
-    private static bool _initialized;
 
     /// <summary>由组合根注入页面宿主工厂。必须在首次页面导航之前调用。</summary>
     public static void Initialize(PageHostFactory factory)
@@ -18,7 +17,6 @@ public static class PageRegistry
         {
             _factory = factory;
             Hosts.Clear();
-            _initialized = false;
         }
     }
 
@@ -46,19 +44,6 @@ public static class PageRegistry
     public static MainTab? TabOfPage(PageId page)
     {
         return PageCatalog.TabOfPage(page);
-    }
-
-    private static void EnsureInitializedCore()
-    {
-        if (_initialized) return;
-        _initialized = true;
-
-        foreach (var descriptor in PageCatalog.Pages)
-            if (!Hosts.ContainsKey(descriptor.Id))
-                CreateHostCore(descriptor);
-
-        if (Hosts.Count == 0)
-            LogWrapper.Error("UI", "页面目录中没有可用的页面宿主");
     }
 
     private static IPageHost? CreateHostCore(PageDescriptor descriptor)

@@ -1,13 +1,10 @@
 using System;
-using System.Text;
 using System.Net.Http;
-using System.Text.Json;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using PCL.Core.IO.Net.Http;
-using PCL.Core.Minecraft.IdentityModel;
 
 namespace PCL.Core.Minecraft.IdentityModel.OAuth;
 

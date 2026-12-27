@@ -2,7 +2,6 @@ using System.Diagnostics;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
-using PCL.Core.Minecraft.Profile.Models;
 using PCL.Core.Utils;
 
 namespace PCL;

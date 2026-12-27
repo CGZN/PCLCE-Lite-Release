@@ -1,11 +1,6 @@
-﻿using System;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
-using System.Management;
-using System.Runtime.Versioning;
-using System.Security;
 using System.Security.Principal;
-using PCL.Core.Logging;
 
 namespace PCL.Core.Utils.OS;
 

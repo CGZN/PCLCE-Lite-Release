@@ -1,5 +1,7 @@
 ﻿using Avalonia;
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls.Shapes;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -241,8 +243,8 @@ public partial class MySlider : UserControl
         var time = (int)Math.Round(
             (1d - Math.Pow(1d - deltaProcess, 3d)) * 300d + (_changeByKey ? 100d : 0d));
 
-        IEasing ease = time > 50
-            ? new FluentEaseOut()
+        Easing ease = time > 50
+            ? new CubicEaseOut()
             : new LinearEasing();
 
         var foreWidth = Math.Max(0d, newWidth + (newWidth < 0.5d ? 0d : 0.5d));
@@ -368,7 +370,7 @@ public partial class MySlider : UserControl
             1.3d,
             40,
             ScaleKey,
-            ease: new FluentEaseOut());
+            ease: new CubicEaseOut());
         UpdateValueFromPosition(_lastPointerPosition);
         RefreshPopup();
         StopPopupCloseTimer();
@@ -435,7 +437,7 @@ public partial class MySlider : UserControl
             1d,
             200,
             ScaleKey,
-            ease: new FluentEaseOut());
+            ease: new CubicEaseOut());
         ClosePopup();
         StopPopupCloseTimer();
     }
@@ -513,7 +515,7 @@ public partial class MySlider : UserControl
                 HintBorderElement,
                 1d,
                 PopupFadeInTime,
-                ease: new FluentEaseOut()),
+                ease: new CubicEaseOut()),
             PopupFadeKey);
     }
 
@@ -544,7 +546,7 @@ public partial class MySlider : UserControl
                     HintBorderElement,
                     -HintBorderElement.Opacity,
                     PopupFadeOutTime,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(
                     () =>
                     {
@@ -666,5 +668,18 @@ public partial class MySlider : UserControl
     private void OnActualThemeVariantChanged(object? sender, EventArgs e)
     {
         RefreshColor(false);
+    }
+
+    /// <summary>向无障碍接口暴露滑块的数值区间语义。</summary>
+    protected override AutomationPeer OnCreateAutomationPeer()
+    {
+        return new PclRangeValueAutomationPeer(
+            this,
+            () => Value,
+            () => 0d,
+            () => MaxValue,
+            () => Math.Max(1d, ValueByKey),
+            () => Math.Max(1d, ValueByKey * 10d),
+            value => SetUserValue((int)Math.Round(value), true));
     }
 }

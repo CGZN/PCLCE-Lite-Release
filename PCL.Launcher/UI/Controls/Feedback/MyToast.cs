@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
@@ -259,12 +260,12 @@ public class MyToast : Border
                 new TranslateXAnimation(
                     this,
                     -60d,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new HeightAnimation(
                     this,
                     _targetHeight,
                     150,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new OpacityAnimation(this, 1d, 100)
             },
             ShowKey);
@@ -309,14 +310,14 @@ public class MyToast : Border
                     this,
                     -8d,
                     70,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new TranslateXAnimation(this, 16d, 70, after: true),
                 new TranslateXAnimation(
                     this,
                     -8d,
                     60,
                     after: true,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(RestartHide, true)
             },
             EmphasizeKey);
@@ -358,7 +359,7 @@ public class MyToast : Border
                     this,
                     60d,
                     150,
-                    ease: new FluentEaseIn()),
+                    ease: new CubicEaseIn()),
                 new OpacityAnimation(this, -1d, 100),
                 new ActionAnimation(RemoveSelf, true)
             },
@@ -389,13 +390,13 @@ public class MyToast : Border
                     this,
                     60d,
                     200,
-                    ease: new FluentEaseIn()),
+                    ease: new CubicEaseIn()),
                 new OpacityAnimation(this, -1d, 150),
                 new HeightAnimation(
                     this,
                     -_targetHeight,
                     100,
-                    ease: new FluentEaseOut(),
+                    ease: new CubicEaseOut(),
                     after: true),
                 new ActionAnimation(RemoveSelf, true)
             },
@@ -705,7 +706,7 @@ public class MyToast : Border
                     this,
                     -currentX,
                     ReturnAnimationMs,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new OpacityAnimation(this, 1d - currentOpacity, ReturnAnimationMs)
             },
             DragReturnKey);

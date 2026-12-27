@@ -11,7 +11,8 @@ using PCL.Views.Shell;
 using Rectangle = Avalonia.Controls.Shapes.Rectangle;
 using LaunchPageKind = PCL.PageLaunchLeftViewModel.LaunchPageKind;
 
-namespace PCL.Views.Pages.Launch;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Launch;
 
 /// <summary>
 /// 启动页左栏：实例状态、账号区与启动按钮。 实例与账号状态、启动按钮状态机由 <see cref="PageLaunchLeftViewModel" /> 负责，
@@ -199,7 +200,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                         _panLaunchingInfo,
                         deltaWidth,
                         180,
-                        ease: new FluentEaseOut()),
+                        ease: new CubicEaseOut()),
                     new ActionAnimation(
                         () =>
                         {
@@ -228,7 +229,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                         _panLaunchingInfo,
                         deltaHeight,
                         180,
-                        ease: new FluentEaseOut()),
+                        ease: new CubicEaseOut()),
                     new ActionAnimation(
                         () =>
                         {
@@ -269,7 +270,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                     -_panInput.Opacity,
                     110,
                     preflightDelay,
-                    new FluentEaseIn()),
+                    new CubicEaseIn()),
                 new ScaleTransformAnimation(
                     _panInput,
                     1.2d - GetScale(_panInput).ScaleX,
@@ -285,7 +286,7 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                     1d - GetScale(_panLaunching).ScaleX,
                     500,
                     preflightDelay + 100,
-                    new BackEaseWithPowerOut(EasePower.Weak)),
+                    new BackEaseOut()),
                 new ActionAnimation(
                     () => _panLaunching.IsHitTestVisible = true,
                     preflightDelay + 150)
@@ -313,14 +314,14 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                     _panLaunching,
                     0.8d - GetScale(_panLaunching).ScaleX,
                     150,
-                    ease: new FluentEaseOut(EasePower.Weak)),
+                    ease: new QuadraticEaseOut()),
                 new OpacityAnimation(_panInput, 1d - _panInput.Opacity, 250, 50),
                 new ScaleTransformAnimation(
                     _panInput,
                     1d - GetScale(_panInput).ScaleX,
                     300,
                     50,
-                    new BackEaseWithPowerOut(EasePower.Weak)),
+                    new BackEaseOut()),
                 new ActionAnimation(() => _panInput.IsHitTestVisible = true, 200)
             },
             "Launch State Page",
@@ -361,12 +362,12 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                     columns[0],
                     ViewModel.ShowProgress - columns[0].Width.Value,
                     260,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new GridLengthWidthAnimation(
                     columns[1],
                     1d - ViewModel.ShowProgress - columns[1].Width.Value,
                     260,
-                    ease: new FluentEaseOut())
+                    ease: new CubicEaseOut())
             },
             "Launching Progress");
     }
@@ -459,14 +460,14 @@ public partial class PageLaunchLeft : MyPageLeft, IShellShortcutTarget
                         _panLogin,
                         -_panLogin.Opacity,
                         100,
-                        ease: new FluentEaseOut()),
+                        ease: new CubicEaseOut()),
                     new ActionAnimation(() => SwapLoginPage(pageNew), 100),
                     new OpacityAnimation(
                         _panLogin,
                         1d - _panLogin.Opacity,
                         100,
                         120,
-                        new FluentEaseIn())
+                        new CubicEaseIn())
                 },
                 "FrmLogin PageChange");
             _loginPageCurrent = kind;

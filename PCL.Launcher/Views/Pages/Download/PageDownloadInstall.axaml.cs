@@ -12,7 +12,8 @@ using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Install;
 
-namespace PCL.Views.Pages.Download;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Download;
 
 /// <summary>
 /// 下载安装页：选择 Minecraft 版本后进入配置阶段，通过 <see cref="InstallLoaderSelector" /> 选择 11
@@ -204,7 +205,7 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
                             40d,
                             200,
                             0,
-                            new FluentEaseOut(EasePower.ExtraStrong))
+                            new QuinticEaseOut())
                     },
                     "Install Stage Switch");
             }
@@ -256,7 +257,7 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
                             -40d,
                             200,
                             0,
-                            new FluentEaseOut(EasePower.ExtraStrong))
+                            new QuinticEaseOut())
                     },
                     "Install Stage Switch");
             }

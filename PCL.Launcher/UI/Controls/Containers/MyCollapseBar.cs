@@ -5,7 +5,8 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Path = Avalonia.Controls.Shapes.Path;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     轻量折叠栏：一行可点击标题 + 三角，点击切换内容区显示。
@@ -112,7 +113,7 @@ public class MyCollapseBar : StackPanel
                         _triangle,
                         targetAngle - rotate.Angle,
                         250,
-                        ease: new FluentEaseOut(EasePower.ExtraStrong)),
+                        ease: new QuinticEaseOut()),
                     rotateKey,
                     true);
             }
@@ -200,7 +201,7 @@ public class MyCollapseBar : StackPanel
                     this,
                     HeaderHeight - fullHeight,
                     200,
-                    ease: new FluentEaseOut(EasePower.ExtraStrong)),
+                    ease: new QuinticEaseOut()),
                 new ActionAnimation(
                     () =>
                     {
@@ -238,7 +239,7 @@ public class MyCollapseBar : StackPanel
                     this,
                     fullHeight - HeaderHeight,
                     200,
-                    ease: new FluentEaseOut(EasePower.ExtraStrong)),
+                    ease: new QuinticEaseOut()),
                 new ActionAnimation(
                     () =>
                     {

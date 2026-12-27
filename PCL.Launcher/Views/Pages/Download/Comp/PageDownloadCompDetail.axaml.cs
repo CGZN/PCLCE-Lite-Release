@@ -18,7 +18,8 @@ using PCL.Navigation;
 using PCL.Network.Loaders;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Download;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Download;
 
 public partial class PageDownloadCompDetail : MyPageRight
 {
@@ -400,8 +401,8 @@ public partial class PageDownloadCompDetail : MyPageRight
         AnimationService.Run(
             new List<IAnimation>
             {
-                new OpacityAnimation(PanResults, 1d, 120, ease: new FluentEaseOut(EasePower.Weak)),
-                new TranslateYAnimation(PanResults, 8d, 180, 0, new FluentEaseOut())
+                new OpacityAnimation(PanResults, 1d, 120, ease: new QuadraticEaseOut()),
+                new TranslateYAnimation(PanResults, 8d, 180, 0, new CubicEaseOut())
             },
             FileListAnimationKey);
     }

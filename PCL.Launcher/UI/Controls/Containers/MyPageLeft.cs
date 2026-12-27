@@ -4,7 +4,8 @@ using Avalonia.Media;
 using PCL.Navigation;
 using PCL.Views.Pages;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// 页面左栏容器：为 <see cref="AnimatedControl" /> 中的按钮与列表项生成逐个进入/退出动画； 未设置
@@ -66,7 +67,7 @@ public class MyPageLeft : Grid, IPageView, IPageLeftContainer
                     new ScaleTransformAnimation(
                         this,
                         1d - scale.ScaleX,
-                        ease: new BackEaseWithPowerOut(EasePower.Weak)),
+                        ease: new BackEaseOut()),
                     new OpacityAnimation(this, 1d, 100)
                 },
                 animationKey);
@@ -113,15 +114,15 @@ public class MyPageLeft : Grid, IPageView, IPageLeftContainer
                         element is TextBlock ? 0.6d : 1d,
                         100,
                         delay,
-                        new FluentEaseOut(EasePower.Weak)));
-                aniList.Add(new TranslateXAnimation(element, 5d, 200, delay, new FluentEaseOut()));
+                        new QuadraticEaseOut()));
+                aniList.Add(new TranslateXAnimation(element, 5d, 200, delay, new CubicEaseOut()));
                 aniList.Add(
                     new TranslateXAnimation(
                         element,
                         20d,
                         300,
                         delay,
-                        new BackEaseWithPowerOut(EasePower.Weak)));
+                        new BackEaseOut()));
                 if (element is MyListItem item)
                     aniList.Add(
                         new ActionAnimation(
@@ -162,7 +163,7 @@ public class MyPageLeft : Grid, IPageView, IPageLeftContainer
                         this,
                         0.95d - scale.ScaleX,
                         110,
-                        ease: new FluentEaseIn(EasePower.Weak)),
+                        ease: new QuadraticEaseIn()),
                     new OpacityAnimation(this, -Opacity, 80, 30)
                 },
                 animationKey);

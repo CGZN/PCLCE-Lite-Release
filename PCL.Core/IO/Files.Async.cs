@@ -5,7 +5,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using PCL.Core.Logging;
-using PCL.Core.Platform;
 using PCL.Core.Utils.Codecs;
 
 namespace PCL.Core.IO;

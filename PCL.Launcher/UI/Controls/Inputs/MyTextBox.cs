@@ -10,7 +10,8 @@ using FluentValidation;
 using PCL.Core.Utils.Validate;
 using PCL.UI.Controls.Behaviors;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     带验证的输入文本框。
@@ -342,7 +343,7 @@ public class MyTextBox : TextBox
                     errorText,
                     targetHeight - startHeight,
                     AnimationTimeOfValidate,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(() => errorText.Height = double.NaN, true)
             },
             ErrorLayerKey);
@@ -385,7 +386,7 @@ public class MyTextBox : TextBox
                     errorText,
                     -errorText.Bounds.Height,
                     AnimationTimeOfValidate,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 new ActionAnimation(() => errorText.IsVisible = false, true)
             },
             ErrorLayerKey);

@@ -6,7 +6,7 @@
 
 **A personal fork of PCL Community Edition**
 
-![Version](https://img.shields.io/badge/version-2.5.7-1171D1?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-3.2.4-1171D1?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=dotnet)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D4?style=for-the-badge&logo=windows)
 
@@ -32,7 +32,7 @@ The goal of this fork is to **lift restrictions and streamline features**:
 - **Streamlined features**: removed telemetry reporting, the region policy, the multiplayer modules, etc.;
 - **Security hardening**: filled in the launch security protections missing upstream;
 - **Allow customization**: incompatible loaders changed from "blocking" to "advisory only", leaving the choice to the user;
-- **Ongoing maintenance**: a limited-maintenance mode — defects of this fork keep being fixed, and upstream defect and security fixes keep being tracked; upstream new features are brought in only after careful evaluation.
+- **Ongoing maintenance**: the 3.x line carries feature iterations and experience improvements, while 2.x stops receiving feature updates (security fixes only); upstream defect and security fixes keep being tracked, and upstream new features are brought in only after careful evaluation.
 
 ## Differences from upstream
 

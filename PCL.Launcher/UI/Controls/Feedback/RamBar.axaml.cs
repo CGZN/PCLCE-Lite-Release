@@ -2,7 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 public partial class RamBar : Grid
 {
@@ -104,7 +105,7 @@ public partial class RamBar : Grid
                 column,
                 weight - column.Width.Value,
                 800,
-                ease: new FluentEaseOut(EasePower.Strong));
+                ease: new QuarticEaseOut());
         }
     }
 
@@ -170,12 +171,12 @@ public partial class RamBar : Grid
                         LabRamGame,
                         gameLeft - _game.X,
                         100,
-                        ease: new FluentEaseOut(EasePower.Weak)),
+                        ease: new QuadraticEaseOut()),
                     new TranslateXAnimation(
                         LabRamGameTitle,
                         titleLeft - _title.X,
                         100,
-                        ease: new FluentEaseOut(EasePower.Weak))
+                        ease: new QuadraticEaseOut())
                 },
                 _positionKey);
         }

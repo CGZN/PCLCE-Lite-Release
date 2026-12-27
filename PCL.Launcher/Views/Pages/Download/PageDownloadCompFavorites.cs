@@ -11,7 +11,8 @@ using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Common;
 
-namespace PCL.Views.Pages.Download;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Download;
 
 public sealed partial class PageDownloadCompFavorites : MyPageRight, IPageView, IRefreshable
 {
@@ -287,19 +288,19 @@ public sealed partial class PageDownloadCompFavorites : MyPageRight, IPageView, 
                         CardSelect,
                         -27d - SelectTransform.Y,
                         120,
-                        ease: new FluentEaseOut(EasePower.Weak)),
+                        ease: new QuadraticEaseOut()),
                     new TranslateYAnimation(
                         CardSelect,
                         3d,
                         150,
                         120,
-                        new FluentEaseInOut(EasePower.Weak)),
+                        new QuadraticEaseInOut()),
                     new TranslateYAnimation(
                         CardSelect,
                         -1d,
                         90,
                         270,
-                        new FluentEaseInOut(EasePower.Weak))
+                        new QuadraticEaseInOut())
                 },
                 SelectBarAnimationKey);
             return;
@@ -316,7 +317,7 @@ public sealed partial class PageDownloadCompFavorites : MyPageRight, IPageView, 
                     CardSelect,
                     -10d - SelectTransform.Y,
                     90,
-                    ease: new FluentEaseIn(EasePower.Weak)),
+                    ease: new QuadraticEaseIn()),
                 new ActionAnimation(() => CardSelect.IsVisible = false, true)
             },
             SelectBarAnimationKey);

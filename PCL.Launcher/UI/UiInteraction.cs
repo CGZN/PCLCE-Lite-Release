@@ -13,7 +13,6 @@ using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.Views.Pages.Launch;
 using PCL.Views.Pages.Log;
-using PCL.Views.Pages.Setup;
 using PCL.Views.Shell;
 
 namespace PCL.UI;

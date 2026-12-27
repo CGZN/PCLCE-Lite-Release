@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Setup;
 
 public sealed class PageSetupHost : IPageHost
@@ -33,7 +34,7 @@ public sealed class PageSetupHost : IPageHost
 
     public string GetTitle(PageRoute stack)
     {
-        var subPage = _descriptor.NormalizeSubPage(stack.SubPage);
+        var subPage = _descriptor.NormalizeSubPage(stack.SubPage, HiddenFeatureState.ForceShow);
         var descriptor = _descriptor.FindSubPage(subPage);
         return descriptor is null ? string.Empty : Lang.Text(descriptor.TitleKey);
     }
@@ -53,7 +54,7 @@ public sealed class PageSetupHost : IPageHost
 
     private Control? GetOrCreatePage(SubPageId subPage)
     {
-        subPage = _descriptor.NormalizeSubPage(subPage);
+        subPage = _descriptor.NormalizeSubPage(subPage, HiddenFeatureState.ForceShow);
         if (_rightPages.TryGetValue(subPage, out var cached))
             return cached;
 

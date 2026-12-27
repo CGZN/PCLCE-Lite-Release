@@ -7,11 +7,11 @@ using PCL.Core.App.IoC;
 using PCL.Core.Logging;
 using PCL.Core.UI.Animation.Animatable;
 using PCL.Core.UI.Animation.Clock;
-using PCL.Core.UI.Animation.Easings;
 using PCL.Core.UI.Animation.UIAccessProvider;
 using PCL.Core.UI.Animation.ValueProcessor;
 
-namespace PCL.Core.UI.Animation.Core;
+
+using Avalonia.Animation.Easings;namespace PCL.Core.UI.Animation.Core;
 
 /// <summary>动画服务：在 UI 线程的渲染帧回调里同步计算并写回属性。 没有活动动画时不订阅帧源，避免把合成节拍锁在 60Hz 定时器上。</summary>
 [LifecycleService(LifecycleState.WindowCreating)]
@@ -160,7 +160,7 @@ public sealed class AnimationService : GeneralService
             HasFrom = true,
             To = to,
             Duration = TimeSpan.FromMilliseconds(Math.Max(0d, baseMilliseconds)),
-            Easing = new FluentEaseOut()
+            Easing = new CubicEaseOut()
         };
 
         return animation.RunAsync(EmptyAnimatable.Instance);
@@ -192,8 +192,8 @@ public sealed class AnimationService : GeneralService
 
         var animations = new List<IAnimation>
         {
-            new ScaleTransformAnimation(control, scale - 1d, 200, ease: new FluentEaseIn()),
-            new OpacityAnimation(control, -control.Opacity, 200, ease: new FluentEaseOut())
+            new ScaleTransformAnimation(control, scale - 1d, 200, ease: new CubicEaseIn()),
+            new OpacityAnimation(control, -control.Opacity, 200, ease: new CubicEaseOut())
         };
         if (collapseHeight)
             animations.Add(
@@ -202,7 +202,7 @@ public sealed class AnimationService : GeneralService
                     -control.Bounds.Height,
                     150,
                     100,
-                    new FluentEaseOut()));
+                    new CubicEaseOut()));
         animations.Add(new ActionAnimation(Finish, 0, true));
 
         Run(animations, animationName ?? $"Dispose {Guid.NewGuid()}");

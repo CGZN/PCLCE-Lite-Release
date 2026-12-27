@@ -1,7 +1,6 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Rendering.Composition.Animations;
 using PCL.Core.App;
@@ -17,16 +16,14 @@ internal sealed class ExitFlow
 {
 
     private readonly Window _window;
-    private readonly Action _finishStartupAnimation;
 
     private bool _running;
     private bool _allowClose;
     private bool _shutdownStarted;
 
-    public ExitFlow(Window window, Action finishStartupAnimation)
+    public ExitFlow(Window window)
     {
         _window = window;
-        _finishStartupAnimation = finishStartupAnimation;
         window.Closing += OnClosing;
     }
 
@@ -46,7 +43,6 @@ internal sealed class ExitFlow
                 return;
             }
 
-            _finishStartupAnimation();
             LogWrapper.Info("UI", "收到关闭指令");
             _window.IsHitTestVisible = false;
             await PlayCompositedExitAsync();

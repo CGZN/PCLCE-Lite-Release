@@ -1,11 +1,11 @@
 using System.Reflection;
 using Avalonia;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using PCL.Core.UI.Animation.Animatable;
 using PCL.Core.UI.Animation.Core;
-using PCL.Core.UI.Animation.Easings;
 
 namespace PCL.Core.UI.Animation;
 
@@ -336,7 +336,7 @@ public sealed class OpacityAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Opacity(target);
@@ -356,7 +356,7 @@ public sealed class WidthAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Size(target, true);
@@ -376,7 +376,7 @@ public sealed class HeightAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Size(target, false);
@@ -396,7 +396,7 @@ public sealed class XAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Offset(target, true);
@@ -416,7 +416,7 @@ public sealed class YAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Offset(target, false);
@@ -436,7 +436,7 @@ public sealed class ScaleAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false,
         bool absolute = false)
     {
@@ -457,7 +457,7 @@ public sealed class ScaleTransformAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = target is Visual visual
@@ -479,7 +479,7 @@ public sealed class RotateTransformAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = target is Visual visual
@@ -501,7 +501,7 @@ public sealed class TranslateXAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = target is Visual visual
@@ -523,7 +523,7 @@ public sealed class TranslateYAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = target is Visual visual
@@ -545,7 +545,7 @@ public sealed class GridLengthWidthAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = target is ColumnDefinition column
@@ -568,7 +568,7 @@ public sealed class DoubleAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Property(target, property);
@@ -585,7 +585,7 @@ public sealed class DoubleAnimation : DoubleFromToAnimation
         double value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = AnimationTargets.Callback(action);
@@ -606,7 +606,7 @@ public sealed class ColorAnimation : NColorFromToAnimation
         NColor value,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         Target = new AvaloniaAnimatable(target, property);
@@ -626,7 +626,7 @@ public sealed class ColorAnimation : NColorFromToAnimation
         string resource,
         int time = 400,
         int delay = 0,
-        IEasing? ease = null,
+        Easing? ease = null,
         bool after = false)
     {
         var targetColor = AnimationTargets.ResolveColor(target, resource);

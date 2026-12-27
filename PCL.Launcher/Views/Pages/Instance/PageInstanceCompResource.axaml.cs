@@ -530,13 +530,7 @@ public partial class PageInstanceCompResource
         item.UpdateRequested += item2 => _ = ShowUpdateConfirmAsync(item2);
         item.ChangelogRequested += _ => PageInstanceCompResourceViewModel.ShowUpdateLog(entry);
         item.InfoRequested += _ => ShowEntryInfo(entry);
-        item.OpenLocationRequested += _ =>
-            Basics.OpenPath(
-                entry.IsFolder
-                    ? entry.ActualPath
-                    : Path.GetDirectoryName(entry.path) ?? CurrentLoaderFolder);
-        item.DeleteRequested += _item => _ = ViewModel.DeleteEntryAsync(entry);
-        item.EnableDisableRequested += _ => ViewModel.ToggleEntry(entry);
+
 
         var btnInfo = new MyIconButton
         {

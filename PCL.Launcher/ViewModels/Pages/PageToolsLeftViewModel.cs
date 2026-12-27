@@ -1,9 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using PCL.Core.App;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
-using PCL.Views.Shell;
 
 namespace PCL;
 

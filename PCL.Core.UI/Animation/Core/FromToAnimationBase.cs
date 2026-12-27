@@ -1,7 +1,7 @@
 using System.Diagnostics;
+using Avalonia.Animation.Easings;
 using PCL.Core.Logging;
 using PCL.Core.UI.Animation.Animatable;
-using PCL.Core.UI.Animation.Easings;
 using PCL.Core.UI.Animation.ValueProcessor;
 
 namespace PCL.Core.UI.Animation.Core;
@@ -21,7 +21,7 @@ public class FromToAnimationBase<T> : AnimationBase, IFromToAnimation, IClockSam
     private T? _previousValue;
     private T? _startValue;
 
-    public IEasing Easing { get; set; } = new LinearEasing();
+    public Easing Easing { get; set; } = new LinearEasing();
     public T From { get; set; } = default!;
     public bool HasFrom { get; set; }
     public T? To { get; set; }
@@ -149,7 +149,7 @@ public class FromToAnimationBase<T> : AnimationBase, IFromToAnimation, IClockSam
     protected double SampleEasedProgress()
     {
         if (!_clockArmed)
-            return Easing.Ease(CurrentFrame, TotalFrames);
+            return Easing.Ease(TotalFrames <= 1 ? 1d : (double)CurrentFrame / (TotalFrames - 1));
 
         if (IsClockFinished)
             return Easing.Ease(1d);

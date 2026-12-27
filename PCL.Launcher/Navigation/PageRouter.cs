@@ -162,12 +162,8 @@ public static class PageRouter
             var left = host.GetLeft(route);
             var right = host.GetRight(route);
 
-            if (left is null && _leftHost is not null)
-            {
-                _leftHost.Content = null;
-                _leftHost.IsVisible = false;
-            }
-
+            // 左栏不在此提前清空：出栈页面在换页完成前保持原布局，左栏随换页一起收起，
+            // 避免左栏内容先消失、背景条却残留到换页之后。
             _MountPages(left, right, route);
 
             _hasNavigated = true;

@@ -40,7 +40,7 @@ public partial class PageToolsLeft : MyPageLeft
 
     public void Select(SubPageId subPage)
     {
-        ViewModel.Select(Page.NormalizeSubPage(subPage));
+        ViewModel.Select(Page.NormalizeSubPage(subPage, HiddenFeatureState.ForceShow));
         _isSynchronizing = true;
         try
         {

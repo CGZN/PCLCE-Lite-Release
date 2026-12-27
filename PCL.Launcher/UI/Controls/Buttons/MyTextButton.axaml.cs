@@ -2,7 +2,6 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using PCL.Core.Logging;
 
@@ -34,6 +33,7 @@ public partial class MyTextButton : Label
     /// <summary>动画键使用的唯一编号。</summary>
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
+    private bool _colorReady;
     private bool _isCommandRunning;
 
     public bool isMouseDown;
@@ -58,14 +58,8 @@ public partial class MyTextButton : Label
 
         Loaded += (_, _) => RefreshColor(false);
         ActualThemeVariantChanged += (_, _) => RefreshColor(false);
-        Unloaded += (_, _) =>
-        {
-            AnimationService.CancelAnimationByName(ColorKey);
-            AnimationService.CancelAnimationByName(TextKey);
-        };
+        Unloaded += (_, _) => AnimationService.CancelAnimationByName(TextKey);
     }
-
-    private string ColorKey => ButtonAnimation.Name("MyTextButton Color", Uuid);
 
     private string TextKey => ButtonAnimation.Name("MyTextButton Text", Uuid);
 
@@ -132,22 +126,27 @@ public partial class MyTextButton : Label
             return;
 
         var normalKey = IsSecondary ? "ColorBrushGray2" : "ColorBrush1";
-        var (key, time) = !IsEffectivelyEnabled
-            ? (normalKey, 200)
+        var key = !IsEffectivelyEnabled
+            ? normalKey
             : isMouseDown
-                ? ("ColorBrush4", 30)
+                ? "ColorBrush4"
                 : IsPointerOver
-                    ? ("ColorBrush3", 100)
-                    : (normalKey, 200);
+                    ? "ColorBrush3"
+                    : normalKey;
+
+        var animateNow = animate && AnimationService.IsEnabled && _colorReady;
+        _colorReady = true;
+
+        ButtonAnimation.SetTransitionsEnabled(LabText, animateNow);
 
         ButtonAnimation.ApplyColor(
             LabText,
             TextBlock.ForegroundProperty,
             key,
-            null,
-            time,
-            animate,
-            ColorKey);
+            null);
+
+        if (!animateNow && AnimationService.IsEnabled)
+            ButtonAnimation.SetTransitionsEnabled(LabText, true);
     }
 
     private void _OnPointerPressed(object? sender, PointerPressedEventArgs e)

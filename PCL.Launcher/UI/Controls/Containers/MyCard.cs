@@ -14,7 +14,8 @@ using PCL.Core.Logging;
 using PCL.UI.Controls.Common;
 using Path = Avalonia.Controls.Shapes.Path;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 /// 卡片容器：阴影层 + 圆角背景层 + 标题/折叠箭头层，用户内容直接加入 <see cref="Panel.Children" />。
@@ -317,7 +318,7 @@ public class MyCard : Grid
                     this,
                     delta,
                     150,
-                    ease: new FluentEaseOut(EasePower.ExtraStrong)));
+                    ease: new QuinticEaseOut()));
         }
         else
         {
@@ -561,7 +562,7 @@ public class MyCard : Grid
                         _mainSwap,
                         targetAngle - rotate.Angle,
                         250,
-                        ease: new FluentEaseOut(EasePower.ExtraStrong)),
+                        ease: new QuinticEaseOut()),
                     SwapAnimationKey,
                     true);
             }

@@ -1,8 +1,8 @@
 ﻿using System.Windows.Input;
 using Avalonia;
+using Avalonia.Animation.Easings;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
@@ -24,11 +24,6 @@ public partial class MyButton : Border
         Highlight = 1,
         Red = 2
     }
-
-    /// <summary>悬停/离开时的配色渐变时长（毫秒）。</summary>
-    private const int AnimationColorIn = 100;
-
-    private const int AnimationColorOut = 200;
 
     public static readonly StyledProperty<string> TextProperty =
         AvaloniaProperty.Register<MyButton, string>(nameof(Text), string.Empty);
@@ -54,6 +49,7 @@ public partial class MyButton : Border
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
     private ColorState _colorType = ColorState.Normal;
+    private bool _colorReady;
     private bool _isCommandRunning;
     private bool _isMouseDown;
 
@@ -140,10 +136,6 @@ public partial class MyButton : Border
 
     private string ScaleKey => ButtonAnimation.Name("MyButton Scale", Uuid);
 
-    private string BackgroundKey => ButtonAnimation.Name("MyButton Background", Uuid);
-
-    private string BorderKey => ButtonAnimation.Name("MyButton Border", Uuid);
-
     /// <summary>最近一次鼠标或键盘触发时的修饰键；键盘/自动化触发时 Click 参数为 null。</summary>
     public KeyModifiers LastClickKeyModifiers { get; private set; }
 
@@ -197,24 +189,17 @@ public partial class MyButton : Border
         try
         {
             var (background, border) = GetColorKeys();
-            var time = IsPointerOver ? AnimationColorIn : AnimationColorOut;
 
-            ButtonAnimation.ApplyColor(
-                PanFore,
-                BackgroundProperty,
-                background,
-                null,
-                _isMouseDown ? 30 : time,
-                animate,
-                BackgroundKey);
-            ButtonAnimation.ApplyColor(
-                PanFore,
-                BorderBrushProperty,
-                border,
-                null,
-                time,
-                animate,
-                BorderKey);
+            var animateNow = animate && AnimationService.IsEnabled && _colorReady;
+            _colorReady = true;
+
+            ButtonAnimation.SetTransitionsEnabled(PanFore, animateNow);
+
+            ButtonAnimation.ApplyColor(PanFore, BackgroundProperty, background, null);
+            ButtonAnimation.ApplyColor(PanFore, BorderBrushProperty, border, null);
+
+            if (!animateNow && AnimationService.IsEnabled)
+                ButtonAnimation.SetTransitionsEnabled(PanFore, true);
         }
         catch (Exception ex)
         {
@@ -226,15 +211,13 @@ public partial class MyButton : Border
         double target,
         int time,
         int delay = 0,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         ButtonAnimation.AnimateScale(PanFore, target, time, ScaleKey, delay, ease);
     }
 
     private void _StopAnimations()
     {
-        AnimationService.CancelAnimationByName(BackgroundKey);
-        AnimationService.CancelAnimationByName(BorderKey);
         AnimationService.CancelAnimationByName(ScaleKey);
     }
 
@@ -256,13 +239,12 @@ public partial class MyButton : Border
                         PanFore,
                         0.955d - ButtonAnimation.CurrentScale(PanFore),
                         80,
-                        ease: new FluentEaseOut(
-                            EasePower.ExtraStrong)),
+                        ease: new QuinticEaseOut()),
                     new ScaleTransformAnimation(
                         PanFore,
                         -0.01d,
                         700,
-                        ease: new FluentEaseOut())
+                        ease: new CubicEaseOut())
                 },
                 ScaleKey);
         else
@@ -276,7 +258,7 @@ public partial class MyButton : Border
 
         _isMouseDown = false;
         Classes.Set("pressed", false);
-        _AnimateScale(1d, 300, 10, new FluentEaseOut());
+        _AnimateScale(1d, 300, 10, new CubicEaseOut());
         RefreshColor(true);
 
         PerformClick(e.KeyModifiers);
@@ -301,7 +283,7 @@ public partial class MyButton : Border
         _AnimateScale(
             1d,
             800,
-            ease: new FluentEaseOut(EasePower.Strong));
+            ease: new QuarticEaseOut());
         RefreshColor(true);
     }
 

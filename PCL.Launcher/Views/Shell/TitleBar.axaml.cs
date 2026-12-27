@@ -11,7 +11,8 @@ using PCL.Core.UI.Theme;
 using PCL.Navigation;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Shell;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Shell;
 
 /// <summary>自绘标题栏：左侧 Logo 与四个主入口，二级页面显示返回键与标题，右侧为窗口按钮。Logo 模式、自定义文本与左右布局由配置与主题驱动，文本全部走本地化。</summary>
 public partial class TitleBar : UserControl
@@ -240,9 +241,9 @@ public partial class TitleBar : UserControl
                         main,
                         12d - mainX,
                         150,
-                        ease: new FluentEaseIn(EasePower.Weak)),
+                        ease: new QuadraticEaseIn()),
                     new OpacityAnimation(inner, 1d - inner.Opacity, 150, 200),
-                    new TranslateXAnimation(inner, -innerX, 350, 200, new BackEaseWithPowerOut()),
+                    new TranslateXAnimation(inner, -innerX, 350, 200, new BackEaseOut()),
                     new ActionAnimation(() => main.IsVisible = false, true)
                 },
                 TitleLayerAnimationKey);
@@ -256,14 +257,14 @@ public partial class TitleBar : UserControl
             new List<IAnimation>
             {
                 new OpacityAnimation(inner, -inner.Opacity, 150),
-                new TranslateXAnimation(inner, -18d - innerCurrentX, 150, ease: new FluentEaseIn()),
+                new TranslateXAnimation(inner, -18d - innerCurrentX, 150, ease: new CubicEaseIn()),
                 new OpacityAnimation(main, 1d - main.Opacity, 150, 200),
                 new TranslateXAnimation(
                     main,
                     -mainX,
                     350,
                     200,
-                    new BackEaseWithPowerOut(EasePower.Weak)),
+                    new BackEaseOut()),
                 new ActionAnimation(() => inner.IsVisible = false, true)
             },
             TitleLayerAnimationKey);

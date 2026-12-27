@@ -1,6 +1,4 @@
-﻿using System.IO;
-using System.Net;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using PCL.Core.App.Localization;

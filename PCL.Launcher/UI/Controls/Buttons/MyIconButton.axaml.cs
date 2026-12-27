@@ -9,13 +9,14 @@ using Avalonia.Media;
 using PCL.Core.Logging;
 using PCL.Core.UI.Theme;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     PCL 圆形图标按钮：内层 <c>PanBack</c> 承载图标与缩放，图标可以是旧版 Path
 ///     数据（<see cref="Logo" />）或 SVG 图标（<see cref="SvgIcon" />）。
-///     图标填充与 White 主题的悬停底色由 新动画引擎 插值，其余主题的
-///     底色保持透明；Custom 主题按 <see cref="Foreground" /> 计算透明度。
+///     图标填充与 White 主题的悬停底色由控件模板声明的原生 <c>Transitions</c> 过渡，
+///     其余主题的底色保持透明；Custom 主题按 <see cref="Foreground" /> 计算透明度。
 ///     从父容器移除时由 <see cref="AniDispose" /> 先缩放收起再移除。
 /// </summary>
 public partial class MyIconButton : Border
@@ -31,9 +32,6 @@ public partial class MyIconButton : Border
         Custom
     }
 
-    private const int AnimationColorIn = 120;
-    private const int AnimationColorOut = 150;
-
     public static readonly StyledProperty<ICommand?> CommandProperty =
         AvaloniaProperty.Register<MyIconButton, ICommand?>(nameof(Command));
 
@@ -47,6 +45,7 @@ public partial class MyIconButton : Border
 
     public readonly int Uuid = Interlocked.Increment(ref _uuidSeed);
 
+    private bool _colorReady;
     private bool _isCommandRunning;
     private bool _isMouseDown;
     private double _logoScale = 1d;
@@ -85,8 +84,6 @@ public partial class MyIconButton : Border
         Unloaded += (_, _) =>
         {
             AnimationService.CancelAnimationByName(ScaleKey);
-            AnimationService.CancelAnimationByName(FillKey);
-            AnimationService.CancelAnimationByName(BackgroundKey);
             AnimationService.CancelAnimationByName(DisposeKey);
         };
     }
@@ -178,10 +175,6 @@ public partial class MyIconButton : Border
 
     private string ScaleKey => ButtonAnimation.Name("MyIconButton Scale", Uuid);
 
-    private string FillKey => ButtonAnimation.Name("MyIconButton Fill", Uuid);
-
-    private string BackgroundKey => ButtonAnimation.Name("MyIconButton Background", Uuid);
-
     private string DisposeKey => ButtonAnimation.Name("MyIconButton Dispose", Uuid);
 
     public KeyModifiers LastClickKeyModifiers { get; private set; }
@@ -229,58 +222,66 @@ public partial class MyIconButton : Border
 
     /// <summary>
     ///     刷新当前主题下的图标颜色与 White 主题的悬停底色。
-    ///     非 Custom 主题在主题色之间做 120/150ms 的颜色过渡，Custom 主题按 Foreground 计算透明度；
+    ///     颜色过渡由控件模板声明的原生 <c>Transitions</c> 负责；
     ///     <paramref name="animate" /> 为 false（加载、主题切换）时直接赋终值。
     /// </summary>
     public void RefreshAnim(bool animate = true)
     {
         try
         {
-            var time = IsPointerOver ? AnimationColorIn : AnimationColorOut;
-            RefreshBackground(animate, time);
+            var animateNow = animate && AnimationService.IsEnabled && _colorReady;
+            _colorReady = true;
 
-            if (_theme == Themes.Custom)
+            ButtonAnimation.SetTransitionsEnabled(PanBack, animateNow);
+            ButtonAnimation.SetTransitionsEnabled(Path, animateNow);
+
+            RefreshBackground();
+            RefreshIconColor();
+
+            if (!animateNow && AnimationService.IsEnabled)
             {
-                var baseColor = Foreground is ISolidColorBrush brush ? brush.Color : Colors.Gray;
-                var alpha = IsPointerOver ? 255d : 160d;
-                ButtonAnimation.ApplyColor(
-                    Path,
-                    Shape.FillProperty,
-                    string.Empty,
-                    new NColor(alpha, baseColor),
-                    time,
-                    animate,
-                    FillKey);
-                return;
+                ButtonAnimation.SetTransitionsEnabled(PanBack, true);
+                ButtonAnimation.SetTransitionsEnabled(Path, true);
             }
-
-            var (key, literal) = _theme switch
-            {
-                Themes.White => (string.Empty, new NColor(234d, 242d, 254d)),
-                Themes.Black => (string.Empty, ThemeService.IsDarkMode
-                    ? new NColor(255d, 255d, 255d, IsPointerOver ? 230d : 160d)
-                    : new NColor(0d, 0d, 0d, IsPointerOver ? 230d : 160d)),
-                Themes.Red => IsPointerOver
-                    ? ("ColorBrushRedLight", null)
-                    : ("ColorBrushRedLight", AlphaThemeColor("ColorBrushRedLight", 160d)),
-                _ => IsPointerOver
-                    ? ("ColorBrush2", null)
-                    : ("ColorBrush4", null)
-            };
-
-            ButtonAnimation.ApplyColor(
-                Path,
-                Shape.FillProperty,
-                key,
-                literal,
-                time,
-                animate,
-                FillKey);
         }
         catch (Exception ex)
         {
             LogWrapper.Debug(ex, "MyIconButton", "刷新图标按钮颜色出错");
         }
+    }
+
+    /// <summary>
+    ///     刷新图标填充色；Custom 主题按 <see cref="Foreground" /> 计算透明度。
+    /// </summary>
+    private void RefreshIconColor()
+    {
+        if (_theme == Themes.Custom)
+        {
+            var baseColor = Foreground is ISolidColorBrush brush ? brush.Color : Colors.Gray;
+            var alpha = IsPointerOver ? 255d : 160d;
+            ButtonAnimation.ApplyColor(
+                Path,
+                Shape.FillProperty,
+                string.Empty,
+                new NColor(alpha, baseColor));
+            return;
+        }
+
+        var (key, literal) = _theme switch
+        {
+            Themes.White => (string.Empty, new NColor(234d, 242d, 254d)),
+            Themes.Black => (string.Empty, ThemeService.IsDarkMode
+                ? new NColor(255d, 255d, 255d, IsPointerOver ? 230d : 160d)
+                : new NColor(0d, 0d, 0d, IsPointerOver ? 230d : 160d)),
+            Themes.Red => IsPointerOver
+                ? ("ColorBrushRedLight", null)
+                : ("ColorBrushRedLight", AlphaThemeColor("ColorBrushRedLight", 160d)),
+            _ => IsPointerOver
+                ? ("ColorBrush2", null)
+                : ("ColorBrush4", null)
+        };
+
+        ButtonAnimation.ApplyColor(Path, Shape.FillProperty, key, literal);
     }
 
     private NColor? AlphaThemeColor(string key, double alpha)
@@ -293,7 +294,7 @@ public partial class MyIconButton : Border
     ///     White 主题在悬停时给内层 <c>PanBack</c> 铺半透明白底，离开时淡出到透明；
     ///     其余主题始终保持透明底色。
     /// </summary>
-    private void RefreshBackground(bool animate, int time)
+    private void RefreshBackground()
     {
         if (_theme == Themes.White && IsPointerOver)
         {
@@ -301,10 +302,7 @@ public partial class MyIconButton : Border
                 PanBack,
                 BackgroundProperty,
                 string.Empty,
-                new NColor(255d, 255d, 255d, 50d),
-                time,
-                animate,
-                BackgroundKey);
+                new NColor(255d, 255d, 255d, 50d));
             return;
         }
 
@@ -312,10 +310,7 @@ public partial class MyIconButton : Border
             PanBack,
             BackgroundProperty,
             string.Empty,
-            new NColor(255d, 255d, 255d, 0d),
-            time,
-            animate,
-            BackgroundKey);
+            new NColor(255d, 255d, 255d, 0d));
     }
 
     private void _OnPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -331,7 +326,7 @@ public partial class MyIconButton : Border
                 new ScaleTransformAnimation(
                     PanBack,
                     0.8d - ButtonAnimation.CurrentScale(PanBack),
-                    ease: new FluentEaseOut(EasePower.Strong)),
+                    ease: new QuarticEaseOut()),
                 ScaleKey);
         else
             ButtonAnimation.SetScale(PanBack, 0.8d);
@@ -352,13 +347,12 @@ public partial class MyIconButton : Border
                         PanBack,
                         1.05d - ButtonAnimation.CurrentScale(PanBack),
                         250,
-                        ease: new BackEaseWithPowerOut(EasePower.Weak)),
+                        ease: new BackEaseOut()),
                     new ScaleTransformAnimation(
                         PanBack,
                         -0.05d,
                         250,
-                        ease: new FluentEaseOut(
-                            EasePower.Strong))
+                        ease: new QuarticEaseOut())
                 },
                 ScaleKey);
         else
@@ -390,7 +384,7 @@ public partial class MyIconButton : Border
                     PanBack,
                     1d - ButtonAnimation.CurrentScale(PanBack),
                     250,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 ScaleKey);
         else
             ButtonAnimation.SetScale(PanBack, 1d);
@@ -427,7 +421,7 @@ public partial class MyIconButton : Border
     private bool _isDisposing;
 
     /// <summary>
-    ///     收起按钮并从父容器移除：整体缩放增量 −1.5（200 ms，<c>FluentEaseIn</c>）后移除或隐藏，不做淡出。
+    ///     收起按钮并从父容器移除：整体缩放增量 −1.5（200 ms，<c>CubicEaseIn</c>）后移除或隐藏，不做淡出。
     ///     已不可交互、动画关闭或控件未加载时立即收尾。
     /// </summary>
     /// <param name="removeFromChildren">为 <see langword="true" /> 时从父容器移除，否则仅隐藏。</param>
@@ -462,7 +456,7 @@ public partial class MyIconButton : Border
                     this,
                     -1.5d - transform.ScaleX,
                     200,
-                    ease: new FluentEaseIn()),
+                    ease: new CubicEaseIn()),
                 new ActionAnimation(Finish, true)
             },
             DisposeKey);

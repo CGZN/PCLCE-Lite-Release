@@ -5,6 +5,7 @@ using PCL.Navigation;
 using PCL.UI.Controls;
 using PCL.UI.Controls.Navigation;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Download;
 
 /// <summary>下载页左栏：按页面描述生成「Minecraft 本体 / 社区资源 / 安装包」分组与子页。</summary>
@@ -60,7 +61,7 @@ public partial class PageDownloadLeft : MyPageLeft, IPageView, IRefreshable
 
     public void Select(SubPageId subPage)
     {
-        _current = Page.NormalizeSubPage(subPage);
+        _current = Page.NormalizeSubPage(subPage, HiddenFeatureState.ForceShow);
         _isSynchronizing = true;
         try
         {

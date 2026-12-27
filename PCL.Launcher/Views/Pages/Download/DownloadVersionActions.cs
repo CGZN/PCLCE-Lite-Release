@@ -1,9 +1,7 @@
 using System.Text.Json.Nodes;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
-using PCL.Core.IO;
 using PCL.Core.Minecraft;
-using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Core.UI.Hints;
 using PCL.Network;
@@ -138,6 +136,8 @@ internal static class DownloadVersionActions
 
     private static bool IsTaskRunning(string identifier)
     {
-        return Loading.loaderTaskbar.Any(loader => loader.Identifier == identifier);
+        return Loading.loaderTaskbar.Any(
+            loader => loader.Identifier == identifier
+                && loader.State is LoadState.Waiting or LoadState.Loading);
     }
 }

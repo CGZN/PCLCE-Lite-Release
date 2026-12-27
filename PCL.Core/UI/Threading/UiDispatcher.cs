@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Threading.Tasks;
 using PCL.Core.App.IoC;
 using PCL.Core.Platform;
 

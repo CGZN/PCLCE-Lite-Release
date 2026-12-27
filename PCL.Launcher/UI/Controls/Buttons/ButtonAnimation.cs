@@ -1,6 +1,10 @@
+using System.Runtime.CompilerServices;
 using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Media;
+using AvaloniaAnimatable = Avalonia.Animation.Animatable;
 
 namespace PCL.UI.Controls;
 
@@ -15,6 +19,11 @@ internal static class ButtonAnimation
 {
     /// <summary>动画总开关。</summary>
     internal static bool IsEnabled => AnimationService.IsEnabled;
+
+    /// <summary>
+    ///     各控件在自身模板中声明的原生过渡；停用过渡前先记录，便于恢复。
+    /// </summary>
+    private static readonly ConditionalWeakTable<Control, Transitions> _declaredTransitions = new();
 
     /// <summary>控件当前是否适合播放动画。</summary>
     internal static bool CanAnimate(Control control)
@@ -46,30 +55,14 @@ internal static class ButtonAnimation
         };
     }
 
-    /// <summary>读取控件当前颜色，非纯色画刷按透明处理。</summary>
-    internal static NColor ColorOf(AvaloniaObject target, AvaloniaProperty property)
-    {
-        return target.GetValue(property) switch
-        {
-            ISolidColorBrush brush => new NColor(brush.Color),
-            Color color => new NColor(color),
-            NColor color => color,
-            _ => new NColor(0d, 0d, 0d, 0d)
-        };
-    }
-
     /// <summary>
-    ///     把颜色动画到目标值；<paramref name="animate" /> 为 <c>false</c> 或资源缺失时直接赋终值。
+    ///     写入颜色的终值；过渡由控件模板声明的原生 <c>Transitions</c> 负责。
     /// </summary>
     internal static void ApplyColor(
         Control control,
         AvaloniaProperty property,
         string key,
-        NColor? literal,
-        int time,
-        bool animate,
-        string name,
-        IEasing? ease = null)
+        NColor? literal)
     {
         var target = literal ?? ThemeColor(control, key);
         if (target is null)
@@ -78,16 +71,30 @@ internal static class ButtonAnimation
             return;
         }
 
-        if (animate && CanAnimate(control))
+        control.SetValue(property, new SolidColorBrush((Color)target));
+    }
+
+    /// <summary>
+    ///     启用或停用控件上的原生过渡：<paramref name="enabled" /> 为 <c>true</c> 时恢复模板声明的过渡，
+    ///     为 <c>false</c> 时用空集合覆盖，保证「关动画即无过渡」。
+    /// </summary>
+    internal static void SetTransitionsEnabled(Control control, bool enabled)
+    {
+        if (enabled)
         {
-            var delta = target.Value - ColorOf(control, property);
-            AnimationService.Run(
-                new ColorAnimation(control, property, delta, time, ease: ease),
-                name);
+            control.ClearValue(AvaloniaAnimatable.TransitionsProperty);
+            if (_declaredTransitions.TryGetValue(control, out var declared))
+                control.Transitions = declared;
             return;
         }
 
-        control.SetValue(property, new SolidColorBrush((Color)target));
+        if (!_declaredTransitions.TryGetValue(control, out var current))
+        {
+            current = control.GetValue(AvaloniaAnimatable.TransitionsProperty) ?? new Transitions();
+            _declaredTransitions.AddOrUpdate(control, current);
+        }
+
+        control.Transitions = new Transitions();
     }
 
     /// <summary>读取控件当前的缩放比例（非 <see cref="ScaleTransform" /> 时按 1 处理）。</summary>
@@ -117,7 +124,7 @@ internal static class ButtonAnimation
         int time,
         string name,
         int delay = 0,
-        IEasing? ease = null)
+        Easing? ease = null)
     {
         if (!CanAnimate(control))
         {

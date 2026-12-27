@@ -4,13 +4,13 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Animation.Easings;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.UI.Animation;
 using PCL.Core.UI.Animation.Animatable;
 using PCL.Core.UI.Animation.Core;
-using PCL.Core.UI.Animation.Easings;
 using PCL.Core.UI.Animation.UIAccessProvider;
 
 namespace PCL.Core.Test.Animation;
@@ -231,9 +231,9 @@ public sealed class AnimationEngineTest
     }
 
     [TestMethod]
-    public void LegacyFluentEasingKeepsEndpointAndPowerCurve()
+    public void NativeQuadraticEaseOutKeepsEndpointAndPowerCurve()
     {
-        var ease = new FluentEaseOut(EasePower.Weak);
+        var ease = new QuadraticEaseOut();
 
         Assert.AreEqual(0d, ease.Ease(0d), 1e-6d);
         Assert.AreEqual(1d, ease.Ease(1d), 1e-6d);
@@ -265,14 +265,14 @@ public sealed class AnimationEngineTest
     }
 
     [TestMethod]
-    public void ElasticEaseOutMatchesLegacyCurve()
+    public void NativeElasticEaseOutMatchesAvaloniaCurve()
     {
-        var ease = new ElasticEaseOut(EasePower.Weak);
+        var ease = new ElasticEaseOut();
 
         Assert.AreEqual(0d, ease.Ease(0d), 1e-6d);
-        Assert.AreEqual(0.6122377311846043d, ease.Ease(0.25d), 1e-6d);
-        Assert.AreEqual(1.3927820463649314d, ease.Ease(0.5d), 1e-6d);
-        Assert.AreEqual(0.9329678868688169d, ease.Ease(0.75d), 1e-6d);
+        Assert.AreEqual(0.932350487481725d, ease.Ease(0.25d), 1e-6d);
+        Assert.AreEqual(1.02209708691208d, ease.Ease(0.5d), 1e-6d);
+        Assert.AreEqual(1.00510376158155d, ease.Ease(0.75d), 1e-6d);
         Assert.AreEqual(1d, ease.Ease(1d), 1e-6d);
     }
 

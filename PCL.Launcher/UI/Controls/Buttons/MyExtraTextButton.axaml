@@ -23,7 +23,13 @@
             <ScaleTransform />
         </Grid.RenderTransform>
         <Border x:Name="PanColor"
-                BoxShadow="0 0 10 0 #33000000" />
+                BoxShadow="0 0 10 0 #33000000">
+            <Border.Transitions>
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="00:00:00.150" />
+                </Transitions>
+            </Border.Transitions>
+        </Border>
         <StackPanel Orientation="Horizontal"
                     Margin="20,0">
             <Grid x:Name="IconHost"

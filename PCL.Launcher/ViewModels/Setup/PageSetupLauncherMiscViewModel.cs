@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
-using PCL.Core.App.Essentials;
 using PCL.Core.App.Localization;
 using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;

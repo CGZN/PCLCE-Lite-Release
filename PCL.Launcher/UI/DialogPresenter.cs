@@ -10,7 +10,8 @@ using Avalonia.Threading;
 using PCL.Core.UI.Dialogs;
 using PCL.UI.Dialogs;
 
-namespace PCL.UI;
+
+using Avalonia.Animation.Easings;namespace PCL.UI;
 
 /// <summary>
 /// 把 Core 的弹窗状态按类型渲染为对应弹窗控件，并在主窗口的遮罩层中呈现： 遮罩与弹窗一起淡入，关闭时先淡出再移除视图并释放遮罩。
@@ -466,7 +467,7 @@ public sealed class DialogPresenter : IDialogPresenter
                     Border.BackgroundProperty,
                     target - current,
                     duration,
-                    ease: new FluentEaseOut())
+                    ease: new CubicEaseOut())
             },
             MaskAnimationKey);
     }

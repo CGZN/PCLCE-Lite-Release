@@ -6,7 +6,8 @@ using Avalonia.Input;
 using Avalonia.Media;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Download;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Download;
 
 /// <summary>
 ///     下载安装页与实例修改页的加载器卡片：固定卡片几何与头部结构，卡片标题、状态图标、清空按钮和
@@ -157,7 +158,7 @@ public partial class InstallLoaderCard : UserControl
                         HeaderGrid,
                         -transform.Y,
                         150,
-                        ease: new FluentEaseOut()),
+                        ease: new CubicEaseOut()),
                     new OpacityAnimation(HeaderGrid, 1d - HeaderGrid.Opacity, 60)
                 }
                 : new List<IAnimation>

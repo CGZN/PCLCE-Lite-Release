@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
 using Humanizer;
 using PCL.Core.App.IoC;
-using PCL.Core.IO;
 using PCL.Core.Platform;
 
 namespace PCL.Core.App.Localization;

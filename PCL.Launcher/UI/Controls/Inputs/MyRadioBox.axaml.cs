@@ -2,14 +2,14 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Controls.Shapes;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
 using PCL.UI.Controls.Common;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     单选方块：文本 + 圆环 + 圆点，同一父容器内互斥选中。
@@ -277,8 +277,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
         _mouseDowned = true;
         Focus();
         AnimateBackground(AnimationTimeOfPress, true);
-        if (!Checked)
-            AnimateBorderPress();
+        AnimateBorderPress();
     }
 
     private void Radiobox_MouseEnter(object? sender, PointerEventArgs e)
@@ -292,8 +291,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
         {
             _mouseDowned = false;
             AnimateBackground(AnimationTimeOfPress, true);
-            if (!Checked)
-                RestoreBorderScale();
+            RestoreBorderScale();
         }
 
         AnimateColors(AnimationTimeOfMouseOut);
@@ -364,14 +362,14 @@ public partial class MyRadioBox : UserControl, IMyRadio
                     ShapeBorderElement,
                     10d - ShapeBorderElement.Width,
                     AnimationTimeOfCheck,
-                    ease: new FluentEaseOut(EasePower.Weak),
+                    ease: new QuadraticEaseOut(),
                     absolute: true),
                 new ScaleAnimation(
                     ShapeBorderElement,
                     8d,
                     AnimationTimeOfCheck * 2,
                     (int)Math.Round(AnimationTimeOfCheck * 0.6d),
-                    new BackEaseWithPowerOut(),
+                    new BackEaseOut(),
                     absolute: true),
                 new ActionAnimation(SetTerminalShapes, true)
             },
@@ -384,7 +382,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
                     ShapeDotElement,
                     9d - ShapeDotElement.Width,
                     (int)Math.Round(AnimationTimeOfCheck * 2.6d),
-                    ease: new BackEaseWithPowerOut(EasePower.Weak),
+                    ease: new BackEaseOut(),
                     absolute: true),
                 new OpacityAnimation(
                     ShapeDotElement,
@@ -405,7 +403,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
                     ShapeBorderElement,
                     18d - ShapeBorderElement.Width,
                     AnimationTimeOfCheck,
-                    ease: new FluentEaseOut(),
+                    ease: new CubicEaseOut(),
                     absolute: true),
                 new ActionAnimation(SetTerminalShapes, true)
             },
@@ -418,7 +416,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
                     ShapeDotElement,
                     -ShapeDotElement.Width,
                     AnimationTimeOfCheck,
-                    ease: new FluentEaseIn(),
+                    ease: new CubicEaseIn(),
                     absolute: true),
                 new OpacityAnimation(
                     ShapeDotElement,
@@ -444,7 +442,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
                 ShapeBorderElement,
                 16.5d - ShapeBorderElement.Width,
                 1000,
-                ease: new FluentEaseOut(EasePower.Strong),
+                ease: new QuarticEaseOut(),
                 absolute: true),
             BorderKey);
     }
@@ -463,7 +461,7 @@ public partial class MyRadioBox : UserControl, IMyRadio
             new ScaleAnimation(
                 ShapeBorderElement,
                 18d - ShapeBorderElement.Width,
-                ease: new FluentEaseOut(EasePower.Strong),
+                ease: new QuarticEaseOut(),
                 absolute: true),
             BorderKey);
     }

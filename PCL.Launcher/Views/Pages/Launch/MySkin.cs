@@ -8,7 +8,8 @@ using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Launch;
+
+using Avalonia.Animation.Easings;namespace PCL.Views.Pages.Launch;
 
 /// <summary>
 /// 皮肤头像控件：按皮肤文件裁出脸部（底层）与帽子层（顶层）并叠放显示，带随悬停加深的阴影。 纹理地址、加载状态与菜单命令由
@@ -64,7 +65,6 @@ public sealed class MySkin : Grid
                 Mode = BindingMode.OneWay
             });
 
-        Tooltip.SetFollowCursor(this, false);
         ToolTip.SetPlacement(this, PlacementMode.Center);
         ToolTip.SetHorizontalOffset(this, 2d);
         ToolTip.SetVerticalOffset(this, -50d);
@@ -108,7 +108,7 @@ public sealed class MySkin : Grid
                     this,
                     1d - GetScale().ScaleX,
                     60,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 "Skin Scale");
         };
         PointerPressed += (_, _) =>
@@ -119,7 +119,7 @@ public sealed class MySkin : Grid
                     this,
                     0.9d - GetScale().ScaleX,
                     60,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 "Skin Scale");
         };
         PointerReleased += (_, _) =>
@@ -129,7 +129,7 @@ public sealed class MySkin : Grid
                     this,
                     1d - GetScale().ScaleX,
                     60,
-                    ease: new FluentEaseOut()),
+                    ease: new CubicEaseOut()),
                 "Skin Scale");
             if (!_isMouseDown) return;
             _isMouseDown = false;

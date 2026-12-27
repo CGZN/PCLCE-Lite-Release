@@ -2,13 +2,13 @@
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
 using PCL.UI.Controls.Common;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     可三态复选框：文本 + 方框 + 勾选/半选形状。
@@ -363,14 +363,14 @@ public partial class MyCheckBox : UserControl
                     ShapeBorderElement,
                     12d - ShapeBorderElement.Width,
                     AnimationTimeOfCheck,
-                    ease: new FluentEaseOut(),
+                    ease: new CubicEaseOut(),
                     absolute: true),
                 new ScaleAnimation(
                     ShapeBorderElement,
                     6d,
                     AnimationTimeOfCheck * 2,
                     (int)Math.Round(AnimationTimeOfCheck * 0.7d),
-                    new BackEaseWithPowerOut(),
+                    new BackEaseOut(),
                     absolute: true)
             },
             BackgroundScaleKey);
@@ -384,7 +384,7 @@ public partial class MyCheckBox : UserControl
                 1d - InputAnimation.CurrentScale(ShapeCheckElement),
                 AnimationTimeOfCheck * 2,
                 (int)Math.Round(AnimationTimeOfCheck * 0.7d),
-                new BackEaseWithPowerOut(EasePower.Weak)),
+                new BackEaseOut()),
             CheckScaleKey);
     }
 
@@ -395,7 +395,7 @@ public partial class MyCheckBox : UserControl
                 ShapeCheckElement,
                 -InputAnimation.CurrentScale(ShapeCheckElement),
                 (int)Math.Round(AnimationTimeOfCheck * 0.9d),
-                ease: new FluentEaseIn(EasePower.Weak)),
+                ease: new QuadraticEaseIn()),
             CheckScaleKey);
     }
 
@@ -407,7 +407,7 @@ public partial class MyCheckBox : UserControl
                 1d - InputAnimation.CurrentScale(ShapeIndeterminateElement),
                 AnimationTimeOfCheck * 2,
                 (int)Math.Round(AnimationTimeOfCheck * 0.7d),
-                new BackEaseWithPowerOut(EasePower.Weak)),
+                new BackEaseOut()),
             IndeterminateScaleKey);
     }
 
@@ -418,7 +418,7 @@ public partial class MyCheckBox : UserControl
                 ShapeIndeterminateElement,
                 -InputAnimation.CurrentScale(ShapeIndeterminateElement),
                 (int)Math.Round(AnimationTimeOfCheck * 0.9d),
-                ease: new FluentEaseIn(EasePower.Weak)),
+                ease: new QuadraticEaseIn()),
             IndeterminateScaleKey);
     }
 
@@ -439,7 +439,7 @@ public partial class MyCheckBox : UserControl
                 ShapeBorderElement,
                 16.5d - ShapeBorderElement.Width,
                 1000,
-                ease: new FluentEaseOut(EasePower.Strong),
+                ease: new QuarticEaseOut(),
                 absolute: true)
         };
         if (Checked == true)
@@ -448,7 +448,7 @@ public partial class MyCheckBox : UserControl
                     ShapeCheckElement,
                     0.9d - InputAnimation.CurrentScale(ShapeCheckElement),
                     1000,
-                    ease: new FluentEaseOut(EasePower.Strong)));
+                    ease: new QuarticEaseOut()));
 
         AnimationService.Run(animations, PressScaleKey);
     }
@@ -470,7 +470,7 @@ public partial class MyCheckBox : UserControl
             new ScaleAnimation(
                 ShapeBorderElement,
                 18d - ShapeBorderElement.Width,
-                ease: new FluentEaseOut(EasePower.Strong),
+                ease: new QuarticEaseOut(),
                 absolute: true)
         };
         if (Checked == true)
@@ -479,7 +479,7 @@ public partial class MyCheckBox : UserControl
                     ShapeCheckElement,
                     1d - InputAnimation.CurrentScale(ShapeCheckElement),
                     500,
-                    ease: new FluentEaseOut(EasePower.Strong)));
+                    ease: new QuarticEaseOut()));
 
         AnimationService.Run(animations, PressScaleKey);
     }

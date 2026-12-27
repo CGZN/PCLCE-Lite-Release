@@ -9,7 +9,6 @@ using ICSharpCode.SharpZipLib.GZip;
 using ICSharpCode.SharpZipLib.Tar;
 using ICSharpCode.SharpZipLib.Zip;
 using PCL.Core.Logging;
-using PCL.Core.UI;
 using PCL.Core.Utils.Exts;
 
 namespace PCL.Core.IO;

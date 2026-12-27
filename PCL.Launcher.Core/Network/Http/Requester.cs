@@ -1,5 +1,4 @@
 ﻿using System.Net.Http.Headers;
-using System.Net.NetworkInformation;
 using System.Text;
 using PCL.Core.IO.Net;
 using PCL.Core.IO.Net.Http;

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Management;
 using System.Runtime.InteropServices;
-using PCL.Core.App;
 using PCL.Core.Logging;
 using PCL.Core.Utils.Exts;
 using PCL.Core.Utils.Hash;

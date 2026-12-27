@@ -1,4 +1,3 @@
-using PCL.Core.App;
 using PCL.Core.IO.Net.Http;
 using PCL.Core.Utils;
 using PCL.Network;

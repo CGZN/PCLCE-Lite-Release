@@ -7,7 +7,8 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using PCL.Views.Shell;
 
-namespace PCL.UI.Controls;
+
+using Avalonia.Animation.Easings;namespace PCL.UI.Controls;
 
 /// <summary>
 ///     PCL 滚动容器。滚轮按 300 ms 减速动画改变垂直偏移，<see cref="DeltaMult" /> 为倍率；
@@ -97,7 +98,7 @@ public class MyScrollViewer : ScrollViewer
                 target,
                 WheelAnimationTime,
                 0,
-                new FluentEaseOut((EasePower)6)));
+                new QuinticEaseOut()));
     }
 
     private void OnPreviewPointerWheel(object? sender, PointerWheelEventArgs e)
@@ -105,11 +106,19 @@ public class MyScrollViewer : ScrollViewer
         if (e.Delta.Y == 0d || Extent.Height - Viewport.Height <= 0d)
             return;
 
-        // 下拉框展开、多行文本框、复选框中不抢滚轮
+        // 下拉框展开、多行文本框、复选框中不抢滚轮；下拉项位于弹出的列表里时同样不抢
+        var comboBoxItem = e.Source as ComboBoxItem
+            ?? (e.Source as Visual)?.FindAncestorOfType<ComboBoxItem>();
+
         if (e.Source is ComboBox { IsDropDownOpen: true }
-            or ComboBoxItem
             or CheckBox
-            or TextBox { AcceptsReturn: true })
+            or TextBox { AcceptsReturn: true }
+            || e.Source is Visual wheelSource
+            && wheelSource.GetVisualAncestors().Any(ancestor =>
+                ancestor is ComboBox { IsDropDownOpen: true }
+                or CheckBox)
+            || comboBoxItem is not null
+            && !ReferenceEquals(comboBoxItem.FindAncestorOfType<MyScrollViewer>(), this))
             return;
 
         // 内层 ScrollViewer 优先

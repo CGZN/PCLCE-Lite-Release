@@ -3,6 +3,7 @@ using PCL.Core.Utils.Caching;
 using PCL.Navigation;
 using PCL.UI.Controls;
 
+using PCL.Views.Shell;
 namespace PCL.Views.Pages.Download;
 
 public sealed class PageDownloadHost : IPageHost
@@ -50,7 +51,7 @@ public sealed class PageDownloadHost : IPageHost
 
     public Control? GetLeft(PageRoute stack)
     {
-        var sub = _descriptor.NormalizeSubPage(stack.SubPage);
+        var sub = _descriptor.NormalizeSubPage(stack.SubPage, HiddenFeatureState.ForceShow);
         _left.Select(sub);
         return _left;
     }
