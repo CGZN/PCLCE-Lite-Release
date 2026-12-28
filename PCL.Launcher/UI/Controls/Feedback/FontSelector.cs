@@ -30,8 +30,12 @@ public class FontSelector : ContentControl
     private readonly MyComboBox _comboFont;
     private bool _isInitializing;
     private bool _isListeningLanguageChanged;
+    private bool _isRestoringSelection;
     private string? _pendingFontTag;
     private LocalizationFontProfile? _previewProfile;
+
+    // 当前生效的字体标签：只有用户主动选择才会改变，程序性赋值与列表重建都不改写它。
+    private string _currentTag = string.Empty;
 
     public FontSelector()
     {
@@ -65,10 +69,7 @@ public class FontSelector : ContentControl
 
     public string SelectedFontTag
     {
-        get =>
-            _comboFont.SelectedItem is not CustomFontProperties selectedFont
-                ? string.Empty
-                : selectedFont.Tag;
+        get => _currentTag;
         set
         {
             var tag = value ?? string.Empty;
@@ -80,12 +81,24 @@ public class FontSelector : ContentControl
             }
 
             _isInitializing = true;
-            var targetSelection = CustomFontCollection.FirstOrDefault(item => item.Tag == tag);
-            if (targetSelection is null)
-                _comboFont.SelectedIndex = 0;
-            else
-                _comboFont.SelectedItem = targetSelection;
-            _isInitializing = false;
+            try
+            {
+                var targetSelection = CustomFontCollection.FirstOrDefault(item => item.Tag == tag);
+                if (targetSelection is null)
+                {
+                    _comboFont.SelectedIndex = 0;
+                    _currentTag = (_comboFont.SelectedItem as CustomFontProperties)?.Tag ?? string.Empty;
+                }
+                else
+                {
+                    _comboFont.SelectedItem = targetSelection;
+                    _currentTag = tag;
+                }
+            }
+            finally
+            {
+                _isInitializing = false;
+            }
         }
     }
 
@@ -244,12 +257,48 @@ public class FontSelector : ContentControl
         }
 
         _isInitializing = false;
+
+        // 列表重建后下拉框可能停在旧下标上，回写既定字体，避免显示与配置不一致。
+        RestoreSelection(_currentTag);
     }
 
     private void ComboFont_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        if (!_isInitializing)
-            SelectionChanged?.Invoke(this, e);
+        // 任何选择变更都会消费掉用户操作标记，避免标记残留到之后的程序性变更。
+        var userInitiated = _comboFont.ConsumeUserSelection();
+        if (_isInitializing || _isRestoringSelection)
+            return;
+
+        if (!userInitiated)
+        {
+            // 列表重建、默认值回填等程序性变更不得改写配置，并把下拉框恢复到既定字体。
+            RestoreSelection(_currentTag);
+            return;
+        }
+
+        _currentTag = (_comboFont.SelectedItem as CustomFontProperties)?.Tag ?? string.Empty;
+        SelectionChanged?.Invoke(this, e);
+    }
+
+    /// <summary>把下拉框恢复到指定字体，用于抵消程序性选择带来的漂移。</summary>
+    private void RestoreSelection(string tag)
+    {
+        if (string.Equals(tag, (_comboFont.SelectedItem as CustomFontProperties)?.Tag, StringComparison.Ordinal))
+            return;
+
+        var target = CustomFontCollection.FirstOrDefault(item => item.Tag == tag);
+        if (target is null)
+            return;
+
+        _isRestoringSelection = true;
+        try
+        {
+            _comboFont.SelectedItem = target;
+        }
+        finally
+        {
+            _isRestoringSelection = false;
+        }
     }
 
     private CustomFontProperties? GetDefaultFont()

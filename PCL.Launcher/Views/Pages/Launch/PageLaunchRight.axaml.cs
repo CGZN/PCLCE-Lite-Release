@@ -133,7 +133,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
 
         if (_triviaCard is null)
         {
-            _triviaCard = new LaunchTriviaCard(key => FindResource(key) as IBrush);
+            _triviaCard = new LaunchTriviaCard();
             _panCustom.Children.Clear();
             _panCustom.Children.Add(_triviaCard);
             return;

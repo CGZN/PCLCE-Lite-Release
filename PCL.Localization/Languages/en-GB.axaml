@@ -2047,7 +2047,7 @@
 
     <sys:String x:Key="Minecraft.Launch.Cancelled">Launch cancelled!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">Pardon my rejection</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL CE has launched the game {0} times for you!&#xA;If PCL CE has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years whilst staying free and ad-free!</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCLCE Lite has launched the game {0} times for you!&#xA;If PCLCE Lite has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years whilst staying free and ad-free!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">Support!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Title">{0} launches!</sys:String>
     <sys:String x:Key="Minecraft.Launch.ExportScript.Cancelled">Exporting launch script cancelled!</sys:String>
@@ -2903,7 +2903,7 @@
     <sys:String x:Key="Tools.Test.Dependency.MissingMessage">Required dependency '{0}' is missing.&#xA;&#xA;Click OK to open Microsoft Store.</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Title">Dependency check</sys:String>
     <sys:String x:Key="Tools.Test.Error.OperationFailed">A test utility operation failed. See the details below.</sys:String>
-    <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL CE has launched games for you {0} times.</sys:String>
+    <sys:String x:Key="Tools.Test.LaunchCount.Message">Launched {0} games for you.</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Title">View launch count</sys:String>
     <sys:String x:Key="Tools.Test.Title">Utilities</sys:String>
 

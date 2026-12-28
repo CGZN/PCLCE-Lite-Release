@@ -246,6 +246,13 @@ public partial class MainWindow : Window
         const double band = 8d;
         var width = Bounds.Width;
         var height = Bounds.Height;
+
+        // 指针可能落在窗口客户区之外：下拉层弹出到窗口下缘之外时，
+        // 其事件仍会沿逻辑树冒泡到窗口。这类位置不是窗口边缘，
+        // 判定为边缘会误显缩放光标，并吞掉下拉层的点击。
+        if (point.X < 0 || point.Y < 0 || point.X > width || point.Y > height)
+            return null;
+
         var left = point.X <= band;
         var right = point.X >= width - band;
         var top = point.Y <= band;

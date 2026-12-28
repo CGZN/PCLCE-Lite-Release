@@ -50,6 +50,9 @@ public class MyComboBox : ComboBox
     // 最近一次输入来自键盘还是指针，用于决定下拉列表展开时的高亮来源。
     private bool _lastInputFromKeyboard;
 
+    // 用户操作标记：只有用户主动选择才算有效选择，程序性赋值不得对外通知。
+    private bool _userSelectionPending;
+
     private Popup? _popup;
     private Control? _popupContent;
     private TopLevel? _popupOpacitySource;
@@ -402,7 +405,34 @@ public class MyComboBox : ComboBox
                     break;
             }
 
+        // 收起状态下方向键会直接改选相邻项，回车与空格用于确认弹层中的高亮项，
+        // 这些都属于用户主动选择；展开状态下的方向键只移动高亮，不改选。
+        var mayChangeSelection = e.Key is Key.Up or Key.Down
+            ? !IsDropDownOpen
+            : e.Key is Key.Enter or Key.Space;
+        var selectedIndexBefore = SelectedIndex;
+        if (mayChangeSelection)
+            MarkUserSelection();
+
         base.OnKeyDown(e);
+
+        // 没有真的发生选择变更就撤销标记，避免之后的程序性变更被误判为用户选择。
+        if (mayChangeSelection && SelectedIndex == selectedIndexBefore)
+            ClearUserSelection();
+    }
+
+    /// <summary>标记下一次选择变更来自用户操作。</summary>
+    internal void MarkUserSelection() => _userSelectionPending = true;
+
+    /// <summary>清除用户操作标记。</summary>
+    internal void ClearUserSelection() => _userSelectionPending = false;
+
+    /// <summary>读取并清除用户操作标记。</summary>
+    internal bool ConsumeUserSelection()
+    {
+        var pending = _userSelectionPending;
+        _userSelectionPending = false;
+        return pending;
     }
 
     /// <summary>
@@ -544,7 +574,12 @@ public class MyComboBox : ComboBox
             Properties.PointerUpdateKind: PointerUpdateKind.RightButtonPressed
             or PointerUpdateKind.RightButtonReleased
         };
-        return !isRightButton && base.UpdateSelectionFromEvent(container, eventArgs);
+        if (isRightButton)
+            return base.UpdateSelectionFromEvent(container, eventArgs);
+
+        // 指针点击列表项与弹层内的键盘确认都走这里，属于用户主动选择。
+        MarkUserSelection();
+        return base.UpdateSelectionFromEvent(container, eventArgs);
     }
 
     // 容器

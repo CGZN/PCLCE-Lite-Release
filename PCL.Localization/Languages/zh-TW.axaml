@@ -2047,7 +2047,7 @@
 
     <sys:String x:Key="Minecraft.Launch.Cancelled">已取消啟動！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">但是我拒絕</sys:String>
-    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL CE 已經為你啟動了 {0} 次遊戲啦！&#xA;如果 PCL CE 還算好用的話，也許可以考慮贊助一下 PCL 原作者……&#xA;如果沒有大家的支援，PCL 很難在免費、無任何廣告的情況下維持數年的更新（磕頭）……！</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Donate.Message">PCLCE Lite 已經為你啟動了 {0} 次遊戲啦！&#xA;如果 PCLCE Lite 還算好用的話，也許可以考慮贊助一下 PCL 原作者……&#xA;如果沒有大家的支援，PCL 很難在免費、無任何廣告的情況下維持數年的更新（磕頭）……！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">支援一下！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Title">{0} 次啟動！</sys:String>
     <sys:String x:Key="Minecraft.Launch.ExportScript.Cancelled">已取消匯出啟動指令碼！</sys:String>
@@ -2903,7 +2903,7 @@
     <sys:String x:Key="Tools.Test.Dependency.MissingMessage">目前系統環境缺失軟體執行所需依賴"{0}"&#xA;&#xA;點擊確定開啟微軟應用商店安裝</sys:String>
     <sys:String x:Key="Tools.Test.Dependency.Title">依賴檢查</sys:String>
     <sys:String x:Key="Tools.Test.Error.OperationFailed">測試工具操作失敗。請檢視錯誤詳情。</sys:String>
-    <sys:String x:Key="Tools.Test.LaunchCount.Message">PCL CE 已經為你啟動了 {0} 次遊戲了。</sys:String>
+    <sys:String x:Key="Tools.Test.LaunchCount.Message">已為你啟動遊戲 {0} 次。</sys:String>
     <sys:String x:Key="Tools.Test.LaunchCount.Title">檢視啟動計數</sys:String>
     <sys:String x:Key="Tools.Test.Title">百寶箱</sys:String>
 

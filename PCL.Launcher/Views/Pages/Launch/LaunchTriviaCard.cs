@@ -14,7 +14,7 @@ public sealed class LaunchTriviaCard : MyCard
 
     private readonly TextBlock _body;
 
-    public LaunchTriviaCard(Func<string, IBrush?> resolveBrush)
+    public LaunchTriviaCard()
     {
         Margin = new Thickness(0, 0, 0, 15);
         LocalizedText.Bind(this, TitleProperty, () => Lang.Text("Launch.Status.Trivia"));
@@ -37,9 +37,11 @@ public sealed class LaunchTriviaCard : MyCard
             FontSize = HintFontSize,
             IsHitTestVisible = false,
             TextWrapping = TextWrapping.Wrap,
-            Text = TriviaHints.GetRandomText(),
-            Foreground = resolveBrush("ColorBrush1")
+            Text = TriviaHints.GetRandomText()
         };
+
+        // 主题切换会替换资源里的画刷实例，必须动态引用，否则颜色停留在创建时的取值。
+        ContainerTheme.BindDynamic(_body, TextBlock.ForegroundProperty, "ColorBrush1");
 
         Children.Add(refreshButton);
         Children.Add(_body);
