@@ -112,9 +112,13 @@ internal static class LaunchFonts
         IEnumerable<string> families = GetFallbacks(profile);
         if (!string.IsNullOrEmpty(custom))
         {
+            // Avalonia 的复合字体链要求解析出的族名包含请求的族名，
+            // 本地化族名（如「仿宋」）与其规范名（FangSong）不一致时链首会被丢弃，
+            // 中文字体因此永远不生效，只能落到默认字体上。
+            var canonical = ResolveCanonicalName(custom);
             if (Application.Current is not null)
-                SourceHanMetrics.Prepare(custom);
-            families = families.Prepend(custom).Distinct(StringComparer.OrdinalIgnoreCase);
+                SourceHanMetrics.Prepare(canonical);
+            families = families.Prepend(canonical).Distinct(StringComparer.OrdinalIgnoreCase);
         }
         else if (profile != LocalizationFontProfile.Other)
         {
@@ -133,6 +137,46 @@ internal static class LaunchFonts
         {
             LogWrapper.Debug("UI", $"无法加载字体 {chain}：{ex.Message}");
             return FontFamily.Default;
+        }
+    }
+
+    /// <summary>
+    ///     把系统字体的本地化族名解析为规范族名（如「仿宋」→「FangSong」）。
+    ///     规范名无法解析时返回原名，交由调用方按原逻辑处理。
+    /// </summary>
+    private static string ResolveCanonicalName(string name)
+    {
+        try
+        {
+            var fonts = FontManager.Current.SystemFonts;
+            if (!fonts.TryGetGlyphTypeface(
+                    name,
+                    FontStyle.Normal,
+                    FontWeight.Normal,
+                    FontStretch.Normal,
+                    out var glyphTypeface))
+                return name;
+
+            var canonical = glyphTypeface.FamilyName;
+            if (string.IsNullOrWhiteSpace(canonical)
+                || string.Equals(canonical, name, StringComparison.Ordinal))
+                return name;
+
+            // 规范名必须能被系统字体集合解析，否则沿用原名。
+            if (!fonts.TryGetGlyphTypeface(
+                    canonical,
+                    FontStyle.Normal,
+                    FontWeight.Normal,
+                    FontStretch.Normal,
+                    out _))
+                return name;
+
+            return canonical;
+        }
+        catch (Exception ex)
+        {
+            LogWrapper.Debug("UI", $"解析字体的规范族名失败 {name}：{ex.Message}");
+            return name;
         }
     }
 
