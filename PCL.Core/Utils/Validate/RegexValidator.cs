@@ -1,21 +1,21 @@
 using System.Text.RegularExpressions;
 using FluentValidation;
-using FluentValidation.Results;
 using PCL.Core.App.Localization;
 
 namespace PCL.Core.Utils.Validate;
 
-public class RegexValidator(
-    string pattern = "",
-    string? errorMessage = null) : AbstractValidator<string>
+public class RegexValidator : AbstractValidator<string>
 {
-    public RegexValidator() : this(string.Empty)
+    public RegexValidator(string pattern = "", string? errorMessage = null)
     {
+        Pattern = pattern;
+        ErrorMessage = errorMessage;
+        _BuildRules();
     }
 
-    public string Pattern { get; set; } = pattern;
+    public string Pattern { get; set; }
 
-    public string? ErrorMessage { get; set; } = errorMessage;
+    public string? ErrorMessage { get; set; }
     public string ErrorKey { get; set; } = "";
 
     private void _BuildRules()
@@ -25,11 +25,5 @@ public class RegexValidator(
             .WithMessage(_ => string.IsNullOrEmpty(ErrorKey)
                 ? ErrorMessage ?? Lang.Text("Common.Validate.RegexFailed")
                 : Lang.Text(ErrorKey));
-    }
-
-    protected override bool PreValidate(ValidationContext<string> context, ValidationResult result)
-    {
-        _BuildRules();
-        return base.PreValidate(context, result);
     }
 }

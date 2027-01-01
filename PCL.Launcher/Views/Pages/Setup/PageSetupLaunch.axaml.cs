@@ -40,14 +40,15 @@ public partial class PageSetupLaunch : MyPageRight, ISetupResetPage
         SliderRamInitialCustom.getHintText = new Func<object, object>(value =>
             $"{Lang.Number(PageSetupLaunchViewModel.GetRamFromTick(Convert.ToInt32(value)), "N1")} GiB");
 
-        TextArgumentInfo.ValidateRules.Add(new BlacklistValidator(["\"", "\u201c", "\u201d"]));
+        TextArgumentInfo.TextValidator = static text =>
+            BlacklistValidator.GetFirstError(text, ["\"", "\u201c", "\u201d"]);
         TextArgumentInfo.ValidatedTextChanged += (_, _) =>
         {
             if (!_syncing)
                 ViewModel.TypeInfoText = TextArgumentInfo.Text ?? string.Empty;
         };
-        TextArgumentWindowWidth.ValidateRules.Add(new IntValidator(9999, 1));
-        TextArgumentWindowHeight.ValidateRules.Add(new IntValidator(9999, 1));
+        TextArgumentWindowWidth.TextValidator = TextArgumentWindowHeight.TextValidator =
+            static text => IntValidator.GetFirstError(text, 9999, 1);
 
         RadioRamType0.Check += (_, _) => WriteRamType(0);
         RadioRamType1.Check += (_, _) => WriteRamType(1);

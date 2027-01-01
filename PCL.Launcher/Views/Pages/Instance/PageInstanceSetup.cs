@@ -158,7 +158,8 @@ public partial class PageInstanceSetup : MyPageRight
             if (_syncing) return;
             ViewModel.SetInfo(_textInfo.Text ?? string.Empty);
         };
-        _textInfo.ValidateRules.Add(new BlacklistValidator(["\"", "“", "”"]));
+        _textInfo.TextValidator = static text =>
+            BlacklistValidator.GetFirstError(text, ["\"", "“", "”"]);
         _comboJava.DropDownOpened += (_, _) => RefreshJavaCombo();
         _comboJava.SelectionChanged += (_, _) =>
         {
@@ -177,13 +178,9 @@ public partial class PageInstanceSetup : MyPageRight
             if (user && !_syncing) SaveMemoryValues();
         };
 
-        _textAuthServer.ValidateRules.Add(new HttpValidator());
+        _textAuthServer.TextValidator = static text => HttpValidator.GetFirstError(text);
         _textAuthServer.LostFocus += (_, _) => NormalizeAuthServer();
-        _textAuthRegister.ValidateRules.Add(
-            new HttpValidator
-            {
-                AllowsNullOrEmpty = true
-            });
+        _textAuthRegister.TextValidator = static text => HttpValidator.GetFirstError(text, true);
         _textAuthRegister.TextChanged += (_, _) =>
         {
             if (_syncing) return;

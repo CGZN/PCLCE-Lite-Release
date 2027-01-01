@@ -6,7 +6,7 @@ namespace PCL;
 /// </summary>
 public static class CompLocalUpdateRegistry
 {
-    private static readonly HashSet<string> Updating = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly Dictionary<string, int> Updating = new(StringComparer.OrdinalIgnoreCase);
     private static readonly Lock Lock = new();
 
     public static void Begin(string compPath)
@@ -14,7 +14,8 @@ public static class CompLocalUpdateRegistry
         if (string.IsNullOrEmpty(compPath)) return;
         lock (Lock)
         {
-            Updating.Add(Normalize(compPath));
+            var path = Normalize(compPath);
+            Updating[path] = Updating.GetValueOrDefault(path) + 1;
         }
     }
 
@@ -23,7 +24,27 @@ public static class CompLocalUpdateRegistry
         if (string.IsNullOrEmpty(compPath)) return;
         lock (Lock)
         {
-            Updating.Remove(Normalize(compPath));
+            var path = Normalize(compPath);
+            if (Updating.TryGetValue(path, out var count) && count > 1)
+                Updating[path] = count - 1;
+            else
+                Updating.Remove(path);
+        }
+    }
+
+    /// <summary>
+    /// 在占用登记下执行一次批量更新，无论更新是否抛异常都会释放占用。
+    /// </summary>
+    public static async Task RunBatchAsync(string folder, Action changeFiles)
+    {
+        Begin(folder);
+        try
+        {
+            await Task.Run(changeFiles).ConfigureAwait(false);
+        }
+        finally
+        {
+            End(folder);
         }
     }
 
@@ -32,7 +53,7 @@ public static class CompLocalUpdateRegistry
         if (string.IsNullOrEmpty(compPath)) return false;
         lock (Lock)
         {
-            return Updating.Contains(Normalize(compPath));
+            return Updating.ContainsKey(Normalize(compPath));
         }
     }
 

@@ -27,5 +27,8 @@ public class IntValidatorTest
             }
         }
         Assert.AreEqual(expected, result.IsValid);
+        Assert.AreEqual(
+            expected ? null : result.Errors[0].ErrorMessage,
+            IntValidator.GetFirstError(input, 100, 0));
     }
 }

@@ -27,6 +27,8 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
     private readonly bool _uiBuilt;
     private readonly PageDownloadInstallViewModel _vm = new();
     private bool _instanceNameEdited;
+    private Task? _nameLookup;
+    private (string? Folder, string BaseName)? _nameSource;
     private bool _startingInstall;
     private bool _updatingInstanceName;
     private JsonObject? _version;
@@ -218,6 +220,8 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
 
         PanContent?.Margin = new Thickness(25d, 10d, 25d, 25d);
         _instanceNameEdited = false;
+        _nameLookup = null;
+        _nameSource = null;
         _version = null;
         _versionIcon = $"{LauncherPaths.ImageRoot}Icons/NoIcon.png";
         _vm.VersionName = "";
@@ -298,47 +302,67 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
 
     private void SetDefaultInstanceName()
     {
-        var name = BuildDefaultInstanceName();
+        var folder = GameFolders.mcFolderSelected;
+        var baseName = BuildDefaultInstanceName();
+        var source = (Folder: folder, BaseName: baseName);
+
+        // 同一游戏目录与基础名只扫描一次，避免每次切换加载器都重复遍历版本目录
+        if (_nameSource == source)
+            return;
+        _nameSource = source;
+
+        _ = SetDefaultInstanceNameAsync(folder, baseName);
+    }
+
+    private async Task SetDefaultInstanceNameAsync(string? folder, string baseName)
+    {
+        var initialText = TextInstanceName.Text;
+        var lookup = Task.Run(() => McInstanceNames.GetAvailableName(folder, baseName));
+        _nameLookup = lookup;
         try
         {
-            var folder = GameFolders.mcFolderSelected;
-            if (!string.IsNullOrEmpty(folder))
+            var name = await lookup;
+            if (_nameLookup != lookup) return;
+
+            // 用户已改名时保留用户输入，不用生成的名称覆盖
+            if (!_instanceNameEdited && TextInstanceName.Text == initialText)
             {
-                var versionsFolder = Path.Combine(folder, "versions");
-                var index = 2;
-                while (Directory.Exists(Path.Combine(versionsFolder, name)))
+                _updatingInstanceName = true;
+                try
                 {
-                    name = $"{BuildDefaultInstanceName()} ({index})";
-                    index++;
+                    _vm.InstanceName = name;
+                    TextInstanceName.Text = name;
+                }
+                finally
+                {
+                    _updatingInstanceName = false;
                 }
             }
+
+            // 校验规则依赖所选游戏目录，需在名称就位后更新，避免用旧文本产生错误提示
+            TextInstanceName.ValidateRules =
+            [
+                new FolderNameValidator(
+                    string.IsNullOrEmpty(folder)
+                        ? null
+                        : Path.Combine(folder, "versions"),
+                    ignoreSameNameInParentFolder: true)
+            ];
+            TextInstanceName.Validate();
+            UpdateLocation();
         }
         catch (Exception ex)
         {
             LauncherCommon.Log(ex, "生成默认实例名称失败");
         }
-
-        _updatingInstanceName = true;
-        try
-        {
-            _vm.InstanceName = name;
-            TextInstanceName.Text = name;
-        }
         finally
         {
-            _updatingInstanceName = false;
+            if (_nameLookup == lookup)
+            {
+                _nameLookup = null;
+                UpdateLocation();
+            }
         }
-
-        TextInstanceName.ValidateRules =
-        [
-            new FolderNameValidator(
-                string.IsNullOrEmpty(GameFolders.mcFolderSelected)
-                    ? null
-                    : Path.Combine(GameFolders.mcFolderSelected, "versions"),
-                ignoreSameNameInParentFolder: true)
-        ];
-        TextInstanceName.Validate();
-        UpdateLocation();
     }
 
     private string BuildDefaultInstanceName()
@@ -392,7 +416,9 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
             }
 
             _vm.HasNoFolder = false;
-            var canStart = _version is not null && TextInstanceName.IsValidated;
+            var canStart = _version is not null
+                           && _nameLookup is null
+                           && TextInstanceName.IsValidated;
             _vm.CanStartInstall = canStart;
             BtnStart.IsEnabled = canStart;
         }
@@ -416,7 +442,7 @@ public partial class PageDownloadInstall : MyPageRight, IPageView, IRefreshable
 
     private async Task StartInstallAsync()
     {
-        if (_startingInstall)
+        if (_startingInstall || _nameLookup is not null)
             return;
         _startingInstall = true;
         try

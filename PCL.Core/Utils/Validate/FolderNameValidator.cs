@@ -1,27 +1,30 @@
 using System;
 using System.IO;
 using FluentValidation;
-using FluentValidation.Results;
 using PCL.Core.App.Localization;
 using PCL.Core.Utils.Exts;
 
 namespace PCL.Core.Utils.Validate;
 
-public class FolderNameValidator(
-    string? parentFolder = null,
-    bool useMinecraftCharCheck = true,
-    bool ignoreCase = true,
-    bool ignoreSameNameInParentFolder = false)
-    : FileSystemValidator
+public class FolderNameValidator : FileSystemValidator
 {
-    public FolderNameValidator() : this(null)
+    public FolderNameValidator(
+        string? parentFolder = null,
+        bool useMinecraftCharCheck = true,
+        bool ignoreCase = true,
+        bool ignoreSameNameInParentFolder = false)
     {
+        UseMinecraftCharCheck = useMinecraftCharCheck;
+        IgnoreCase = ignoreCase;
+        IgnoreSameNameInParentFolder = ignoreSameNameInParentFolder;
+        ParentFolder = parentFolder;
+        _BuildRules();
     }
 
-    public bool UseMinecraftCharCheck { get; set; } = useMinecraftCharCheck;
-    public bool IgnoreCase { get; set; } = ignoreCase;
-    public bool IgnoreSameNameInParentFolder { get; set; } = ignoreSameNameInParentFolder;
-    public string? ParentFolder { get; set; } = parentFolder;
+    public bool UseMinecraftCharCheck { get; set; }
+    public bool IgnoreCase { get; set; }
+    public bool IgnoreSameNameInParentFolder { get; set; }
+    public string? ParentFolder { get; set; }
 
     private void _BuildRules()
     {
@@ -67,11 +70,5 @@ public class FolderNameValidator(
                 return true;
             })
             .WithMessage(_ => Lang.Text("Common.Validate.FolderName.Duplicate"));
-    }
-
-    protected override bool PreValidate(ValidationContext<string> context, ValidationResult result)
-    {
-        _BuildRules();
-        return base.PreValidate(context, result);
     }
 }

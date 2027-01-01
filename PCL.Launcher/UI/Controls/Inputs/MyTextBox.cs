@@ -173,6 +173,12 @@ public class MyTextBox : TextBox
     }
 
     /// <summary>
+    ///     额外的文本校验器：返回非空字符串即视为校验失败。
+    ///     优先于 <see cref="ValidateRules" />，用于只提示首个错误的轻量校验。
+    /// </summary>
+    internal Func<string, string?>? TextValidator { get; set; }
+
+    /// <summary>
     ///     输入验证状态改变。
     /// </summary>
     public event ValidateChangedEventHandler? ValidateChanged;
@@ -269,6 +275,10 @@ public class MyTextBox : TextBox
 
     private bool NeedsDeferredValidation()
     {
+        if (TextValidator is { } validate
+            && (validate == FileNameValidator.GetFirstError
+                || validate == FolderPathValidator.GetFirstError))
+            return true;
         foreach (var rule in ValidateRules)
             if (rule is FileSystemValidator)
                 return true;
@@ -282,16 +292,19 @@ public class MyTextBox : TextBox
 
     private string GetValidateResult()
     {
-        var stringResult = string.Empty;
+        var text = Text ?? string.Empty;
 
-        // 执行输入验证
+        // 额外校验器优先
+        if (TextValidator?.Invoke(text) is { Length: > 0 } error) return error;
+
+        // 执行输入验证：首个失败的规则即返回，不再被后续规则覆盖
         foreach (var rule in ValidateRules)
         {
-            var result = rule.Validate(Text ?? string.Empty);
-            stringResult = result.IsValid ? "" : result.Errors[0].ErrorMessage;
+            var result = rule.Validate(text);
+            if (!result.IsValid) return result.Errors[0].ErrorMessage;
         }
 
-        return stringResult;
+        return string.Empty;
     }
 
     private void UpdateErrorLayer(bool animate)

@@ -34,9 +34,9 @@ public partial class PageToolsTest : MyPageRight
         DataContext = ViewModel;
         RenderOptions.SetBitmapInterpolationMode(ImgHead, BitmapInterpolationMode.None);
 
-        TextDownloadUrl.ValidateRules.Add(new HttpAndUncValidator());
-        TextDownloadFolder.ValidateRules.Add(new FolderPathValidator());
-        TextDownloadName.ValidateRules.Add(new FileNameValidator());
+        TextDownloadUrl.TextValidator = HttpAndUncValidator.GetFirstError;
+        TextDownloadFolder.TextValidator = FolderPathValidator.GetFirstError;
+        TextDownloadName.TextValidator = FileNameValidator.GetFirstError;
         TextAchievementItem.ValidateRules.Add(
             new RegexValidator("^[a-z0-9_]+$")
             {
@@ -441,7 +441,7 @@ public partial class PageToolsTest : MyPageRight
             var uuid = LauncherCommon.GetUuid();
             var savePath = Path.Combine(folder, fileName);
             Loading.LoaderBase loader;
-            if ((await new HttpValidator().ValidateAsync(url)).IsValid)
+            if (HttpValidator.GetFirstError(url) is null)
                 loader = new LoaderDownload(
                     Lang.Text("Tools.Test.CustomDownload.LoaderName", fileName),
                     [new DownloadFile([url], savePath, null, true, userAgent)]);
