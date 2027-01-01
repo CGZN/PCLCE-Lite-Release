@@ -6,6 +6,7 @@ using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Platform;
 using PCL.Core.Utils;
+using PCL.Core.Utils.Codecs;
 using PCL.Core.Utils.Secret;
 
 namespace PCL;
@@ -476,6 +477,8 @@ public static partial class GameLaunch
         startInfo.UseShellExecute = false;
         startInfo.RedirectStandardOutput = true;
         startInfo.RedirectStandardError = true;
+        startInfo.StandardOutputEncoding = Encodings.AutoDetect;
+        startInfo.StandardErrorEncoding = Encodings.AutoDetect;
         startInfo.CreateNoWindow = noJavaw;
         startInfo.Arguments = _mcLaunchArgument;
         return startInfo;

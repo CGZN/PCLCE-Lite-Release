@@ -16,10 +16,10 @@
         <Platforms>AnyCPU;x64;ARM64</Platforms>
         <PlatformTarget>$(Platform)</PlatformTarget>
         <NoWarn>$(NoWarn);CS9113</NoWarn>
-        <Version>3.2.20</Version>
-        <AssemblyVersion>3.2.20</AssemblyVersion>
-        <FileVersion>3.2.20</FileVersion>
-        <InformationalVersion>3.2.20</InformationalVersion>
+        <Version>3.2.21</Version>
+        <AssemblyVersion>3.2.21</AssemblyVersion>
+        <FileVersion>3.2.21</FileVersion>
+        <InformationalVersion>3.2.21</InformationalVersion>
         <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
         <ApplicationIcon>Assets/Images/icon.ico</ApplicationIcon>
         <ApplicationManifest>app.manifest</ApplicationManifest>
