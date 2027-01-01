@@ -343,6 +343,10 @@ public abstract class MyMsgDialogBase : UserControl
         Dialog.Close(DialogResult.Cancel);
     }
 
+    /// <summary>ESC 触发的按钮序号：最后一个可见按钮。</summary>
+    internal static int ResolveEscapeButtonIndex(bool thirdVisible, bool secondVisible)
+        => thirdVisible ? 3 : secondVisible ? 2 : 1;
+
     private void OnDialogKeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Handled || e.KeyModifiers != KeyModifiers.None) return;
@@ -361,6 +365,6 @@ public abstract class MyMsgDialogBase : UserControl
         if (e.Key != Key.Escape) return;
         e.Handled = true;
         if (Dialog.IsClosed) return;
-        HandleButton(_buttons[2].IsVisible ? 3 : _buttons[1].IsVisible ? 2 : 1);
+        HandleButton(ResolveEscapeButtonIndex(_buttons[2].IsVisible, _buttons[1].IsVisible));
     }
 }

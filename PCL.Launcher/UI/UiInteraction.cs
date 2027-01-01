@@ -84,6 +84,10 @@ internal static class UiInteraction
         return DialogService.Instance.ShowBlockingOnWorkerThread(request).Button;
     }
 
+    /// <summary>以已构建的请求弹出模态消息框，返回被点击按钮的序号。</summary>
+    internal static int MessageBlockingOnWorkerThread(TextDialogRequest request)
+        => DialogService.Instance.ShowBlockingOnWorkerThread(request).Button;
+
     internal static void MessageNotification(
         string text,
         string? title,
