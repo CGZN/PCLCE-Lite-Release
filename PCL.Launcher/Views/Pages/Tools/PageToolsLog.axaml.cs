@@ -4,21 +4,21 @@ using PCL.Core.App.Localization;
 using PCL.Navigation;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Setup;
+namespace PCL.Views.Pages.Tools;
 
 /// <summary>日志设置页：列出日志文件、导出当前/全部日志、打开日志目录与清理非活动日志。</summary>
-public partial class PageSetupLog : MyPageRight
+public partial class PageToolsLog : MyPageRight
 {
     private bool _loaded;
     private bool _refreshed;
 
-    public PageSetupLog()
+    public PageToolsLog()
     {
         InitializeComponent();
         PanScroll = PanBack;
         DataContext = ViewModel;
 
-        BtnOpenDir.Click += (_, _) => PageSetupLogViewModel.OpenLogDirectory();
+        BtnOpenDir.Click += (_, _) => PageToolsLogViewModel.OpenLogDirectory();
         BtnExport.Click += (_, _) => _ = ExportCurrentAsync();
         BtnExportAll.Click += (_, _) => _ = ExportAllAsync();
         BtnClear.Click += (_, _) => _ = CleanAsync();
@@ -32,7 +32,7 @@ public partial class PageSetupLog : MyPageRight
         Unloaded += (_, _) => _refreshed = false;
     }
 
-    public PageSetupLogViewModel ViewModel { get; } = new();
+    public PageToolsLogViewModel ViewModel { get; } = new();
 
     public override void OnNavigatedTo(PageParameter? parameter)
     {

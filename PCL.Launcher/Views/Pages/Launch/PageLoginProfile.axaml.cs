@@ -86,7 +86,7 @@ public partial class PageLoginProfile : LoginPageBase
                     {
                         using var stream = isAsset ? AssetLoader.Open(new Uri(address)) : File.OpenRead(address);
                         using var skin = new Bitmap(stream);
-                        using var head = PageToolsTestViewModel.CreateHeadBitmap(skin, 64);
+                        using var head = PageToolsExtraViewModel.CreateHeadBitmap(skin, 64);
                         head.Save(temp, PngBitmapEncoderOptions.Default);
                     });
             }

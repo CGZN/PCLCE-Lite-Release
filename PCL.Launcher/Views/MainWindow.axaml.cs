@@ -35,7 +35,9 @@ public partial class MainWindow : Window
         InitializeComponent();
         ApplyWindowIcon();
         TransparencyLevelHint = [WindowTransparencyLevel.Transparent];
-        Opacity = StartupEffects.WindowTargetOpacity;
+        Opacity = 0d;
+        IsHitTestVisible = false;
+        PanRoot.Opacity = 0d;
 
         _ = new WindowStateStore(this);
         ApplyDebugWindowSize();
@@ -47,7 +49,7 @@ public partial class MainWindow : Window
         var effects = new StartupEffects(this, _titleBar, _background, _extraButtons);
         _ = new FileDragHandler(this);
         _ = new KeyboardHandler(this, PageLeftHost);
-        _ = new ExitFlow(this);
+        _ = new ExitFlow(this, effects.FinishWindowAnimation);
 
         PageRouter.Attach(PageLeftHost, PageRightHost);
         PageRouter.Navigated += OnNavigated;
@@ -84,6 +86,7 @@ public partial class MainWindow : Window
         Opened += (_, _) => UpdateLauncherDpi();
         ScalingChanged += (_, _) => UpdateLauncherDpi();
 
+        _titleBar.TabSelecting += effects.FinishWindowAnimation;
         _titleBar.TabSelected += PageRouter.Navigate;
         _titleBar.BackRequested += () => PageRouter.Back();
         _titleBar.HelpRequested += OpenHelp;

@@ -452,16 +452,17 @@ public partial class PageSetupUI : MyPageRight, ISetupResetPage
                 new HideCheckDefinition(
                     "UiHiddenSetupLauncherLanguage",
                     "Setup.Ui.FeatureHide.Item.Language"),
-                new HideCheckDefinition("UiHiddenLauncherMisc", "Setup.Ui.FeatureHide.Item.Misc"),
-                new HideCheckDefinition("UiHiddenSetupAbout", "Setup.Ui.FeatureHide.Item.About"),
-                new HideCheckDefinition("UiHiddenSetupLog", "Setup.Ui.FeatureHide.Item.Log")
+                new HideCheckDefinition("UiHiddenLauncherMisc", "Setup.Ui.FeatureHide.Item.Misc")
             ]);
 
         AddHideGroup(
             "Setup.Ui.FeatureHide.SubTools",
             false,
             [
-                new HideCheckDefinition("UiHiddenToolsTest", "Setup.Ui.FeatureHide.Item.Toolbox")
+                new HideCheckDefinition("UiHiddenToolsTest", "Setup.Ui.FeatureHide.Item.Toolbox"),
+                new HideCheckDefinition("UiHiddenToolsExtra", "Setup.Ui.FeatureHide.Item.Extra"),
+                new HideCheckDefinition("UiHiddenSetupAbout", "Setup.Ui.FeatureHide.Item.About"),
+                new HideCheckDefinition("UiHiddenSetupLog", "Setup.Ui.FeatureHide.Item.Log")
             ]);
 
         AddHideGroup(

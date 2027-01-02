@@ -12,8 +12,8 @@ using PCL.Core.ViewModel;
 
 namespace PCL;
 
-/// <summary>设置页面中「日志」页的视图模型。</summary>
-public class PageSetupLogViewModel : ViewModelBase
+/// <summary>工具页面中「查看日志」页的视图模型。</summary>
+public class PageToolsLogViewModel : ViewModelBase
 {
     public IReadOnlyList<SetupLogEntry> Entries { get; private set; } = [];
 

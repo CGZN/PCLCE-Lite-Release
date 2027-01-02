@@ -8,14 +8,14 @@ using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.UI.Controls;
 
-namespace PCL.Views.Pages.Setup;
+namespace PCL.Views.Pages.Tools;
 
-public partial class PageSetupAbout : MyPageRight
+public partial class PageToolsAbout : MyPageRight
 {
     private bool _contributorsLoaded;
     private bool _loaded;
 
-    public PageSetupAbout()
+    public PageToolsAbout()
     {
         InitializeComponent();
         PanScroll = PanBack;
@@ -53,7 +53,7 @@ public partial class PageSetupAbout : MyPageRight
         };
     }
 
-    public PageSetupAboutViewModel ViewModel { get; } = new();
+    public PageToolsAboutViewModel ViewModel { get; } = new();
 
     public override void OnNavigatedTo(PageParameter? parameter)
     {
@@ -86,7 +86,7 @@ public partial class PageSetupAbout : MyPageRight
     private void ImgPCLCommunity_PointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        PageSetupAboutViewModel.RotateCommunityLogo(sender);
+        PageToolsAboutViewModel.RotateCommunityLogo(sender);
     }
 
     #endregion

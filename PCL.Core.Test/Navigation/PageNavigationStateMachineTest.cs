@@ -22,12 +22,12 @@ public sealed class PageNavigationStateMachineTest
         var state = new PageNavigationStateMachine();
 
         state.Navigate(
-            new PageRoute(PageIds.Setup, SubPageIds.SetupLog),
+            new PageRoute(PageIds.Tools, SubPageIds.ToolsLog),
             true,
-            MainTab.Setup);
+            MainTab.Tools);
 
-        Assert.AreEqual(PageIds.Setup, state.Current.Page);
-        Assert.AreEqual(SubPageIds.SetupLog, state.Current.SubPage);
+        Assert.AreEqual(PageIds.Tools, state.Current.Page);
+        Assert.AreEqual(SubPageIds.ToolsLog, state.Current.SubPage);
         Assert.IsTrue(state.CanGoBack);
         Assert.HasCount(1, state.BackStack);
         Assert.AreEqual(PageIds.Launch, state.BackStack[0].Page);
@@ -38,9 +38,9 @@ public sealed class PageNavigationStateMachineTest
     {
         var state = new PageNavigationStateMachine();
         state.Navigate(
-            new PageRoute(PageIds.Setup, SubPageIds.SetupLog),
+            new PageRoute(PageIds.Tools, SubPageIds.ToolsLog),
             true,
-            MainTab.Setup);
+            MainTab.Tools);
 
         state.Navigate(new PageRoute(PageIds.Download), false, MainTab.Download);
 
@@ -54,9 +54,9 @@ public sealed class PageNavigationStateMachineTest
     {
         var state = new PageNavigationStateMachine();
         state.Navigate(
-            new PageRoute(PageIds.Setup, SubPageIds.SetupLog),
+            new PageRoute(PageIds.Tools, SubPageIds.ToolsLog),
             true,
-            MainTab.Setup);
+            MainTab.Tools);
 
         var canGoBack = state.Back(out var target);
 

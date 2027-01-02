@@ -84,10 +84,10 @@ public partial class PageToolsLeft : MyPageLeft
                 ViewModel.Select(sub);
                 PageSelected?.Invoke(sub);
             },
-            onRefresh: _ =>
+            onRefresh: sub =>
             {
-                Select(SubPageIds.ToolsTest);
-                PageSelected?.Invoke(SubPageIds.ToolsTest);
+                Select(sub);
+                PageSelected?.Invoke(sub);
             });
         _items.Clear();
         _items.AddRange(result.Items);

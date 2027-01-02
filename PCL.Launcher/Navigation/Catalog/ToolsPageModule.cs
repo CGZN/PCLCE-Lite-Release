@@ -15,22 +15,49 @@ public sealed class ToolsPageModule : IPageModule
             SubPageIds.ToolsTest,
             "Tools.Left.Utilities.Title",
             "lucide/tool-case",
-            "utilities",
+            null,
             0,
             (sp, _) => ActivatorUtilities.CreateInstance<PageToolsTest>(sp),
-            () => !Config.Preference.Hide.ToolsTest)
+            () => !Config.Preference.Hide.ToolsTest),
+        Sub(
+            PageIds.Tools,
+            SubPageIds.ToolsExtra,
+            "Tools.Left.Extra.Title",
+            "lucide/puzzle",
+            null,
+            1,
+            (sp, _) => ActivatorUtilities.CreateInstance<PageToolsExtra>(sp),
+            () => !Config.Preference.Hide.ToolsExtra),
+        Sub(
+            PageIds.Tools,
+            SubPageIds.ToolsAbout,
+            "Tools.Left.Item.About",
+            "lucide/info",
+            null,
+            2,
+            (sp, _) => ActivatorUtilities.CreateInstance<PageToolsAbout>(sp),
+            () => !Config.Preference.Hide.ToolsAbout),
+        Sub(
+            PageIds.Tools,
+            SubPageIds.ToolsLog,
+            "Tools.Left.Item.Log",
+            "lucide/scroll-text",
+            null,
+            3,
+            (sp, _) => ActivatorUtilities.CreateInstance<PageToolsLog>(sp),
+            () => !Config.Preference.Hide.ToolsLog)
     ];
 
     public IReadOnlyList<PageDescriptor> Pages { get; } =
     [
         new(
             PageIds.Tools,
-            "Tools.Left.Utilities.Title",
+            "Main.Tab.Tools",
             "lucide/wrench",
             MainTab.Tools,
             150d,
             SubPageIds.ToolsTest,
-            [new PageGroupDescriptor("utilities", "Tools.Left.Utilities", 0)],
+            [],
             ToolsSubPages,
             (sp, descriptor) => ActivatorUtilities.CreateInstance<ToolsPageHost>(sp, descriptor))
     ];

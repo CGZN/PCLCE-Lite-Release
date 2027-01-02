@@ -65,7 +65,7 @@ public sealed class EventUiBridge : IEventUi
 
     public void StartCustomDownload(string url, string savePath, string? fileName)
     {
-        _ = PageToolsTest.StartCustomDownloadAsync(url, fileName, savePath);
+        _ = PageToolsExtra.StartCustomDownloadAsync(url, fileName, savePath);
     }
 
     public void OpenHelp(string location)

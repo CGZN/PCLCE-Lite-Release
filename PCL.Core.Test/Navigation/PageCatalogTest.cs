@@ -11,7 +11,7 @@ public sealed class PageCatalogTest
     public void CatalogShouldContainAllFeaturePages()
     {
         Assert.HasCount(11, PageCatalog.Pages);
-        Assert.AreEqual(39, PageCatalog.Pages.Sum(page => page.SubPages.Count));
+        Assert.AreEqual(40, PageCatalog.Pages.Sum(page => page.SubPages.Count));
     }
 
     [TestMethod]
@@ -42,7 +42,7 @@ public sealed class PageCatalogTest
     public void SetupSubPagesShouldHaveUniqueIdsAndOrders()
     {
         var setup = PageCatalog.RequirePage(PageIds.Setup);
-        Assert.HasCount(8, setup.SubPages);
+        Assert.HasCount(6, setup.SubPages);
         Assert.HasCount(
             setup.SubPages.Count,
             setup
@@ -64,6 +64,17 @@ public sealed class PageCatalogTest
     }
 
     [TestMethod]
+    public void ToolsSubPagesShouldExposeToolboxExtrasAboutAndLog()
+    {
+        var tools = PageCatalog.RequirePage(PageIds.Tools);
+        Assert.HasCount(4, tools.SubPages);
+        Assert.IsEmpty(tools.Groups);
+        Assert.AreEqual(SubPageIds.ToolsTest, tools.DefaultSubPage);
+        foreach (var sub in tools.SubPages)
+            Assert.IsTrue(string.IsNullOrEmpty(sub.GroupKey));
+    }
+
+    [TestMethod]
     public void DefaultSubPageShouldResolve()
     {
         foreach (
@@ -80,8 +91,8 @@ public sealed class PageCatalogTest
     {
         Assert.IsTrue(PageCatalog.TryParsePage("setup", out var page));
         Assert.AreEqual(PageIds.Setup, page);
-        Assert.IsTrue(PageCatalog.TryParseSubPage(PageIds.Setup, "SetupLog", out var subPage));
-        Assert.AreEqual(SubPageIds.SetupLog, subPage);
+        Assert.IsTrue(PageCatalog.TryParseSubPage(PageIds.Tools, "ToolsLog", out var subPage));
+        Assert.AreEqual(SubPageIds.ToolsLog, subPage);
         Assert.IsFalse(PageCatalog.TryParsePage("not-a-page", out _));
         Assert.IsFalse(PageCatalog.TryParseSubPage(PageIds.Setup, "not-a-page", out _));
     }

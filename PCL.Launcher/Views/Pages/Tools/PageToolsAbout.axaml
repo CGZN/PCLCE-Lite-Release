@@ -4,9 +4,9 @@
                 xmlns:core="using:PCL.Core.App"
                 xmlns:ui="using:PCL.UI.Controls"
                 xmlns:loc="using:PCL.Core.UI"
-                x:DataType="vm:PageSetupAboutViewModel"
+                x:DataType="vm:PageToolsAboutViewModel"
                 x:CompileBindings="True"
-                x:Class="PCL.Views.Pages.Setup.PageSetupAbout">
+                x:Class="PCL.Views.Pages.Tools.PageToolsAbout">
     <ui:MyScrollViewer x:Name="PanBack"
                        HorizontalScrollBarVisibility="Disabled"
                        VerticalScrollBarVisibility="Auto">

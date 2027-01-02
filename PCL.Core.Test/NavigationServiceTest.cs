@@ -10,10 +10,10 @@ public sealed class NavigationServiceTest
     public void PageLocationComparesPageAndSubPage()
     {
         Assert.AreEqual(
-            new PageLocation(PageIds.Setup, SubPageIds.SetupLog),
-            new PageLocation(PageIds.Setup, SubPageIds.SetupLog));
+            new PageLocation(PageIds.Tools, SubPageIds.ToolsLog),
+            new PageLocation(PageIds.Tools, SubPageIds.ToolsLog));
         Assert.AreNotEqual(
-            new PageLocation(PageIds.Setup, SubPageIds.SetupLog),
+            new PageLocation(PageIds.Tools, SubPageIds.ToolsLog),
             new PageLocation(PageIds.Setup, SubPageIds.SetupUi));
     }
 

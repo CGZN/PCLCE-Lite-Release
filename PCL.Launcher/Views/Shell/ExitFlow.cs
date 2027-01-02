@@ -17,6 +17,7 @@ internal sealed class ExitFlow
 {
 
     private readonly Window _window;
+    private readonly Action _finishStartupAnimation;
 
     private bool _running;
     private bool _allowClose;
@@ -31,9 +32,10 @@ internal sealed class ExitFlow
     /// <summary>等待单个合成帧的上限，超时视为合成线程停摆。</summary>
     private static readonly TimeSpan FrameTimeout = TimeSpan.FromMilliseconds(250);
 
-    public ExitFlow(Window window)
+    public ExitFlow(Window window, Action finishStartupAnimation)
     {
         _window = window;
+        _finishStartupAnimation = finishStartupAnimation;
         window.Closing += OnClosing;
     }
 
@@ -53,6 +55,7 @@ internal sealed class ExitFlow
                 return;
             }
 
+            _finishStartupAnimation();
             LogWrapper.Info("UI", "收到关闭指令");
             _window.IsHitTestVisible = false;
             await PlayCompositedExitAsync();

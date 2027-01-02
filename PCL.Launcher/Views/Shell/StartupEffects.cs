@@ -1,5 +1,9 @@
 using System.Diagnostics;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Media;
+using Avalonia.Rendering.Composition;
+using Avalonia.Threading;
 using PCL.Core.App;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
@@ -12,7 +16,7 @@ using PCL.UI;
 using PCL.UI.Controls;
 
 
-namespace PCL.Views.Shell;
+using Avalonia.Animation.Easings;namespace PCL.Views.Shell;
 
 public sealed class StartupEffects(
     Window window,
@@ -20,7 +24,10 @@ public sealed class StartupEffects(
     BackgroundLayer background,
     ExtraButtonsPanel extraButtons)
 {
+    private const string WindowAnimationKey = "Startup Window Show";
+    private const int WindowWarmUpTimeoutMilliseconds = 1000;
     private bool _hasRun;
+    private Action? _finishWindowAnimation;
 
     /// <summary>按主题配置计算窗口不透明度，取值范围 0.4–1。</summary>
     public static double WindowTargetOpacity =>
@@ -57,14 +64,131 @@ public sealed class StartupEffects(
             LogWrapper.Error(ex, "UI", "初始化启动页失败");
         }
 
-        ApplyWindowOpacity();
-        window.IsHitTestVisible = true;
+        _ = ShowWindowAsync();
         Basics.RunInNewThread(ShowStartupDialogs, "StartupDialogs");
     }
 
     private void ApplyWindowOpacity()
     {
         window.Opacity = WindowTargetOpacity;
+    }
+
+    internal void FinishWindowAnimation()
+    {
+        if (_finishWindowAnimation is not { } finish) return;
+        AnimationService.CancelAnimationByName(WindowAnimationKey);
+        finish();
+    }
+
+    private async Task ShowWindowAsync()
+    {
+        var root = window.Content as Control;
+        TransformGroup? transform = null;
+        _finishWindowAnimation = Finish;
+        try
+        {
+            root?.Opacity = 1d;
+            if (root is not null)
+                root.CacheMode ??= new BitmapCache();
+            if (root is null || AnimationService.IsInstant)
+            {
+                Finish();
+                return;
+            }
+
+            root.RenderTransformOrigin = RelativePoint.TopLeft;
+            var rotate = new RotateTransform(-4d);
+            var translate = new TranslateTransform(0d, 60d);
+            transform = new TransformGroup();
+            transform.Children.Add(rotate);
+            transform.Children.Add(translate);
+            root.RenderTransform = transform;
+            // 保留实时位图缓存供进场和退场复用；零 alpha 会被剔除，预绘制使用最低非零 alpha。
+            window.Opacity = 1d / 255d;
+            await Dispatcher.UIThread.AwaitWithPriority(WarmUpWindowAsync(root), DispatcherPriority.Loaded);
+
+            if (_finishWindowAnimation is null) return;
+            if (!window.IsVisible || window.WindowState == WindowState.Minimized
+                || !ReferenceEquals(root.RenderTransform, transform))
+            {
+                Finish();
+                return;
+            }
+
+            window.IsHitTestVisible = true;
+            AnimationService.Run(
+                new List<IAnimation>
+                {
+                    new OpacityAnimation(window, WindowTargetOpacity - window.Opacity, 250),
+                    new DoubleAnimation(
+                        value => translate.Y += value,
+                        -translate.Y,
+                        600,
+                        ease: new BackEaseOut()),
+                    new DoubleAnimation(
+                        value => rotate.Angle += value,
+                        -rotate.Angle,
+                        500,
+                        ease: new BackEaseOut()),
+                    new ActionAnimation(
+                        () =>
+                        {
+                            Finish();
+                            LogWrapper.Debug("UI", "窗口进场动画完成");
+                        },
+                        true)
+                },
+                WindowAnimationKey);
+        }
+        catch (Exception ex)
+        {
+            if (_finishWindowAnimation is null) return;
+            Finish();
+            LogWrapper.Warn(ex, "UI", "窗口进场动画失败，直接显示窗口");
+        }
+
+        void Finish()
+        {
+            _finishWindowAnimation = null;
+            if (root is not null)
+            {
+                if (transform is not null)
+                {
+                    if (!ReferenceEquals(root.RenderTransform, transform)) return;
+                    root.RenderTransform = null;
+                }
+            }
+
+            ApplyWindowOpacity();
+            window.IsHitTestVisible = true;
+        }
+    }
+
+    private static async Task WarmUpWindowAsync(Control root)
+    {
+        using var timeout = new CancellationTokenSource(WindowWarmUpTimeoutMilliseconds);
+        try
+        {
+            for (var frame = 0; frame < 2; frame++)
+            {
+                var batch = await Dispatcher.UIThread.InvokeAsync(
+                    () =>
+                    {
+                        root.InvalidateVisual();
+                        return ElementComposition.GetElementVisual(root)?.Compositor.RequestCompositionBatchCommitAsync();
+                    },
+                    DispatcherPriority.Loaded,
+                    timeout.Token);
+                if (batch is null) return;
+                await Dispatcher.UIThread.AwaitWithPriority(
+                    batch.Rendered.WaitAsync(timeout.Token), DispatcherPriority.Loaded);
+            }
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested)
+        {
+            // 预热仅用于降低后续动画的首次绘制开销，超时不应被当作渲染或动画失败。
+            LogWrapper.Debug("UI", "窗口进场动画预热超时，跳过剩余预热并继续播放动画");
+        }
     }
 
     private void ApplyLockWindowSize()

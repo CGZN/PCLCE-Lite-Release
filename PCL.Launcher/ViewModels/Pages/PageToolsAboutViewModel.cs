@@ -11,8 +11,8 @@ using PCL.Network;
 
 namespace PCL;
 
-/// <summary>设置页面「软件信息」页的视图模型。</summary>
-public partial class PageSetupAboutViewModel : ViewModelBase
+/// <summary>工具页面「软件信息」页的视图模型。</summary>
+public partial class PageToolsAboutViewModel : ViewModelBase
 {
     private const string ContributorsApi =
         "https://api.github.com/repos/PCL-Community/PCL2-CE/contributors";

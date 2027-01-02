@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using PCL.Core.App.Localization;
 using PCL.Navigation;
 using PCL.UI.Controls;
+using PCL.Views.Pages.Instance;
 using PCL.Views.Shell;
 
 namespace PCL.Views.Pages.Select;
@@ -257,7 +258,7 @@ public partial class PageSelectRight : MyPageRight, IRefreshable, IShellShortcut
             Tag = instance,
             Type = MyListItem.CheckType.Clickable
         };
-        LocalizedText.TryBind(newItem, "Info", () => instance.Desc);
+        InstanceVersionItem.BindDescription(newItem, () => instance.Desc);
 
         var info = instance.Info;
         var tags = new List<string>
